@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 718" width="1100" height="718" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>K0, K1 and K2 in a TDD radio frame</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b2733"/></marker></defs>
+<rect width="1100" height="718" fill="#fff"/>
+<rect x="112" y="14" width="966" height="34" rx="4" fill="#1b2733" stroke="#1b2733" stroke-width="1" />
+<text x="595" y="37" font-size="18" fill="#fff" font-weight="700" text-anchor="middle" >TDD: 1 radio frame = 10 ms = 10 slots (15 kHz spacing, pattern DDDSU)</text>
+<text x="98" y="72" font-size="16" fill="#5b6875" font-weight="600" text-anchor="end" >Slot</text>
+<text x="158.5" y="72" font-size="19" fill="#1b2733" font-weight="700" text-anchor="middle" >0</text>
+<text x="255.5" y="72" font-size="19" fill="#1b2733" font-weight="700" text-anchor="middle" >1</text>
+<text x="352.5" y="72" font-size="19" fill="#1b2733" font-weight="700" text-anchor="middle" >2</text>
+<text x="449.5" y="72" font-size="19" fill="#1b2733" font-weight="700" text-anchor="middle" >3</text>
+<text x="546.5" y="72" font-size="19" fill="#1b2733" font-weight="700" text-anchor="middle" >4</text>
+<text x="643.5" y="72" font-size="19" fill="#1b2733" font-weight="700" text-anchor="middle" >5</text>
+<text x="740.5" y="72" font-size="19" fill="#1b2733" font-weight="700" text-anchor="middle" >6</text>
+<text x="837.5" y="72" font-size="19" fill="#1b2733" font-weight="700" text-anchor="middle" >7</text>
+<text x="934.5" y="72" font-size="19" fill="#1b2733" font-weight="700" text-anchor="middle" >8</text>
+<text x="1031.5" y="72" font-size="19" fill="#1b2733" font-weight="700" text-anchor="middle" >9</text>
+<text x="98" y="104" font-size="15" fill="#1b2733" font-weight="700" text-anchor="end" >Slot type</text>
+<rect x="112" y="84" width="93" height="30" rx="4" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.6" />
+<text x="158.5" y="105" font-size="17" fill="#1b2733" font-weight="700" text-anchor="middle" >D</text>
+<rect x="209" y="84" width="93" height="30" rx="4" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.6" />
+<text x="255.5" y="105" font-size="17" fill="#1b2733" font-weight="700" text-anchor="middle" >D</text>
+<rect x="306" y="84" width="93" height="30" rx="4" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.6" />
+<text x="352.5" y="105" font-size="17" fill="#1b2733" font-weight="700" text-anchor="middle" >D</text>
+<rect x="403" y="84" width="93" height="30" rx="4" fill="#fff3c4" stroke="#a07800" stroke-width="1.6" />
+<text x="449.5" y="105" font-size="17" fill="#1b2733" font-weight="700" text-anchor="middle" >S</text>
+<rect x="500" y="84" width="93" height="30" rx="4" fill="#d5efe0" stroke="#2a7d55" stroke-width="1.6" />
+<text x="546.5" y="105" font-size="17" fill="#1b2733" font-weight="700" text-anchor="middle" >U</text>
+<rect x="597" y="84" width="93" height="30" rx="4" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.6" />
+<text x="643.5" y="105" font-size="17" fill="#1b2733" font-weight="700" text-anchor="middle" >D</text>
+<rect x="694" y="84" width="93" height="30" rx="4" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.6" />
+<text x="740.5" y="105" font-size="17" fill="#1b2733" font-weight="700" text-anchor="middle" >D</text>
+<rect x="791" y="84" width="93" height="30" rx="4" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.6" />
+<text x="837.5" y="105" font-size="17" fill="#1b2733" font-weight="700" text-anchor="middle" >D</text>
+<rect x="888" y="84" width="93" height="30" rx="4" fill="#fff3c4" stroke="#a07800" stroke-width="1.6" />
+<text x="934.5" y="105" font-size="17" fill="#1b2733" font-weight="700" text-anchor="middle" >S</text>
+<rect x="985" y="84" width="93" height="30" rx="4" fill="#d5efe0" stroke="#2a7d55" stroke-width="1.6" />
+<text x="1031.5" y="105" font-size="17" fill="#1b2733" font-weight="700" text-anchor="middle" >U</text>
+<line x1="10" y1="130" x2="1090" y2="130" stroke="#c3ccd5" stroke-width="1.2" />
+
+<text x="14" y="156" font-size="22" font-weight="700" fill="#1b2733" text-anchor="start">K<tspan font-size="15.4" dy="4">0</tspan><tspan dy="-4"></tspan></text>
+<text x="46" y="155" font-size="17" fill="#5b6875" font-weight="600" text-anchor="start" >PDCCH to PDSCH</text>
+<text x="98" y="238" font-size="15" fill="#1b2733" font-weight="700" text-anchor="end" >One carrier</text>
+<rect x="112" y="206" width="93" height="52" rx="4" fill="#fbfcfd" stroke="#d5dbe1" stroke-width="1.2" />
+<text x="158.5" y="238" font-size="16" fill="#8a949e" font-weight="600" text-anchor="middle" >D</text>
+<rect x="209" y="206" width="93" height="52" rx="4" fill="#fbfcfd" stroke="#d5dbe1" stroke-width="1.2" />
+<text x="255.5" y="238" font-size="16" fill="#8a949e" font-weight="600" text-anchor="middle" >D</text>
+<rect x="306" y="206" width="93" height="52" rx="4" fill="#fbfcfd" stroke="#d5dbe1" stroke-width="1.2" />
+<text x="352.5" y="238" font-size="16" fill="#8a949e" font-weight="600" text-anchor="middle" >D</text>
+<rect x="403" y="206" width="93" height="52" rx="4" fill="#fbfcfd" stroke="#d5dbe1" stroke-width="1.2" />
+<text x="449.5" y="238" font-size="16" fill="#8a949e" font-weight="600" text-anchor="middle" >S</text>
+<rect x="500" y="206" width="93" height="52" rx="4" fill="#fbfcfd" stroke="#d5dbe1" stroke-width="1.2" />
+<text x="546.5" y="238" font-size="16" fill="#8a949e" font-weight="600" text-anchor="middle" >U</text>
+<rect x="597" y="206" width="93" height="52" rx="4" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="2.2" />
+<text x="643.5" y="236.9" font-size="14" fill="#1b2733" font-weight="700" text-anchor="middle" >PDCCH</text>
+<rect x="694" y="206" width="93" height="52" rx="4" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="2.2" />
+<text x="740.5" y="236.9" font-size="14" fill="#1b2733" font-weight="700" text-anchor="middle" >PDSCH</text>
+<rect x="791" y="206" width="93" height="52" rx="4" fill="#fbfcfd" stroke="#d5dbe1" stroke-width="1.2" />
+<text x="837.5" y="238" font-size="16" fill="#8a949e" font-weight="600" text-anchor="middle" >D</text>
+<rect x="888" y="206" width="93" height="52" rx="4" fill="#fbfcfd" stroke="#d5dbe1" stroke-width="1.2" />
+<text x="934.5" y="238" font-size="16" fill="#8a949e" font-weight="600" text-anchor="middle" >S</text>
+<rect x="985" y="206" width="93" height="52" rx="4" fill="#fbfcfd" stroke="#d5dbe1" stroke-width="1.2" />
+<text x="1031.5" y="238" font-size="16" fill="#8a949e" font-weight="600" text-anchor="middle" >U</text>
+<rect x="111" y="205" width="95" height="54" rx="0" fill="#fff" stroke="#fff" stroke-width="1" />
+<rect x="112" y="206" width="34" height="52" rx="4" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="2.2" />
+<rect x="148" y="206" width="57" height="52" rx="4" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="2.2" />
+<text x="129" y="232" font-size="12" font-weight="700" fill="#1b2733" text-anchor="middle" transform="rotate(-90 129 232)" dy="4">PDCCH</text>
+<text x="176" y="237" font-size="14" fill="#1b2733" font-weight="700" text-anchor="middle" >PDSCH</text>
+<path d="M129 206V192H176V205" fill="none" stroke="#1b2733" stroke-width="2.2"  marker-end="url(#a)"/>
+<text x="156" y="184" font-size="17" font-weight="700" fill="#1b2733" text-anchor="middle">K<tspan font-size="11.9" dy="4">0</tspan><tspan dy="-4"> = 0</tspan></text>
+<path d="M643.5 206V192H740.5V205" fill="none" stroke="#1b2733" stroke-width="2.2"  marker-end="url(#a)"/>
+<text x="692" y="184" font-size="17" font-weight="700" fill="#1b2733" text-anchor="middle">K<tspan font-size="11.9" dy="4">0</tspan><tspan dy="-4"> = 1 (example)</tspan></text>
+<line x1="10" y1="278" x2="1090" y2="278" stroke="#c3ccd5" stroke-width="1.2" />
+
+<text x="14" y="304" font-size="22" font-weight="700" fill="#1b2733" text-anchor="start">K<tspan font-size="15.4" dy="4">1</tspan><tspan dy="-4"></tspan></text>
+<text x="46" y="303" font-size="17" fill="#5b6875" font-weight="600" text-anchor="start" >PDSCH to HARQ-ACK, which must wait for an uplink slot</text>
+<text x="98" y="466" font-size="15" fill="#1b2733" font-weight="700" text-anchor="end" >One carrier</text>
+<rect x="112" y="434" width="93" height="52" rx="4" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="2.2" />
+<text x="158.5" y="464.9" font-size="14" fill="#1b2733" font-weight="700" text-anchor="middle" >PDSCH</text>
+<rect x="209" y="434" width="93" height="52" rx="4" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="2.2" />
+<text x="255.5" y="464.9" font-size="14" fill="#1b2733" font-weight="700" text-anchor="middle" >PDSCH</text>
+<rect x="306" y="434" width="93" height="52" rx="4" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="2.2" />
+<text x="352.5" y="464.9" font-size="14" fill="#1b2733" font-weight="700" text-anchor="middle" >PDSCH</text>
+<rect x="403" y="434" width="93" height="52" rx="4" fill="#fff3c4" stroke="#a07800" stroke-width="2.2" />
+<text x="449.5" y="464.9" font-size="14" fill="#1b2733" font-weight="700" text-anchor="middle" >PDSCH</text>
+<rect x="500" y="434" width="93" height="52" rx="4" fill="#d5efe0" stroke="#2a7d55" stroke-width="2.2" />
+<text x="546.5" y="464.9" font-size="14" fill="#1b2733" font-weight="700" text-anchor="middle" >HARQ-ACK</text>
+<rect x="597" y="434" width="93" height="52" rx="4" fill="#fbfcfd" stroke="#d5dbe1" stroke-width="1.2" />
+<text x="643.5" y="466" font-size="16" fill="#8a949e" font-weight="600" text-anchor="middle" >D</text>
+<rect x="694" y="434" width="93" height="52" rx="4" fill="#fbfcfd" stroke="#d5dbe1" stroke-width="1.2" />
+<text x="740.5" y="466" font-size="16" fill="#8a949e" font-weight="600" text-anchor="middle" >D</text>
+<rect x="791" y="434" width="93" height="52" rx="4" fill="#fbfcfd" stroke="#d5dbe1" stroke-width="1.2" />
+<text x="837.5" y="466" font-size="16" fill="#8a949e" font-weight="600" text-anchor="middle" >D</text>
+<rect x="888" y="434" width="93" height="52" rx="4" fill="#fbfcfd" stroke="#d5dbe1" stroke-width="1.2" />
+<text x="934.5" y="466" font-size="16" fill="#8a949e" font-weight="600" text-anchor="middle" >S</text>
+<rect x="985" y="434" width="93" height="52" rx="4" fill="#fbfcfd" stroke="#d5dbe1" stroke-width="1.2" />
+<text x="1031.5" y="466" font-size="16" fill="#8a949e" font-weight="600" text-anchor="middle" >U</text>
+<path d="M158.5 434V339H580V433" fill="none" stroke="#1b2733" stroke-width="2.2"  marker-end="url(#a)"/>
+<text x="206.5" y="332" font-size="16" font-weight="700" fill="#1b2733" text-anchor="middle">K<tspan font-size="11.2" dy="4">1</tspan><tspan dy="-4"> = 4</tspan></text>
+<path d="M255.5 434V366H558V433" fill="none" stroke="#1b2733" stroke-width="2.2"  marker-end="url(#a)"/>
+<text x="303.5" y="359" font-size="16" font-weight="700" fill="#1b2733" text-anchor="middle">K<tspan font-size="11.2" dy="4">1</tspan><tspan dy="-4"> = 3</tspan></text>
+<path d="M352.5 434V393H536V433" fill="none" stroke="#1b2733" stroke-width="2.2"  marker-end="url(#a)"/>
+<text x="400.5" y="386" font-size="16" font-weight="700" fill="#1b2733" text-anchor="middle">K<tspan font-size="11.2" dy="4">1</tspan><tspan dy="-4"> = 2</tspan></text>
+<path d="M449.5 434V420H514V433" fill="none" stroke="#1b2733" stroke-width="2.2"  marker-end="url(#a)"/>
+<text x="483.5" y="413" font-size="16" font-weight="700" fill="#1b2733" text-anchor="middle">K<tspan font-size="11.2" dy="4">1</tspan><tspan dy="-4"> = 1</tspan></text>
+<text x="837.5" y="395.6" font-size="16" fill="#5b6875" font-weight="600" text-anchor="middle" >Slots 5 to 9 repeat the</text>
+<text x="837.5" y="415.6" font-size="16" fill="#5b6875" font-weight="600" text-anchor="middle" >same values (4, 3, 2, 1)</text>
+<line x1="10" y1="504" x2="1090" y2="504" stroke="#c3ccd5" stroke-width="1.2" />
+
+<text x="14" y="530" font-size="22" font-weight="700" fill="#1b2733" text-anchor="start">K<tspan font-size="15.4" dy="4">2</tspan><tspan dy="-4"></tspan></text>
+<text x="46" y="529" font-size="17" fill="#5b6875" font-weight="600" text-anchor="start" >PDCCH (UL grant) to PUSCH, which must land in an uplink slot</text>
+<text x="98" y="640" font-size="15" fill="#1b2733" font-weight="700" text-anchor="end" >One carrier</text>
+<rect x="112" y="608" width="93" height="52" rx="4" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="2.2" />
+<text x="158.5" y="630.15" font-size="14" fill="#1b2733" font-weight="700" text-anchor="middle" >PDCCH</text>
+<text x="158.5" y="647.65" font-size="14" fill="#1b2733" font-weight="700" text-anchor="middle" >UL grant</text>
+<rect x="209" y="608" width="93" height="52" rx="4" fill="#fbfcfd" stroke="#d5dbe1" stroke-width="1.2" />
+<text x="255.5" y="640" font-size="16" fill="#8a949e" font-weight="600" text-anchor="middle" >D</text>
+<rect x="306" y="608" width="93" height="52" rx="4" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="2.2" />
+<text x="352.5" y="630.15" font-size="14" fill="#1b2733" font-weight="700" text-anchor="middle" >PDCCH</text>
+<text x="352.5" y="647.65" font-size="14" fill="#1b2733" font-weight="700" text-anchor="middle" >UL grant</text>
+<rect x="403" y="608" width="93" height="52" rx="4" fill="#fbfcfd" stroke="#d5dbe1" stroke-width="1.2" />
+<text x="449.5" y="640" font-size="16" fill="#8a949e" font-weight="600" text-anchor="middle" >S</text>
+<rect x="500" y="608" width="93" height="52" rx="4" fill="#d5efe0" stroke="#2a7d55" stroke-width="2.2" />
+<text x="546.5" y="638.9" font-size="14" fill="#1b2733" font-weight="700" text-anchor="middle" >PUSCH</text>
+<rect x="597" y="608" width="93" height="52" rx="4" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="2.2" />
+<text x="643.5" y="630.15" font-size="14" fill="#1b2733" font-weight="700" text-anchor="middle" >PDCCH</text>
+<text x="643.5" y="647.65" font-size="14" fill="#1b2733" font-weight="700" text-anchor="middle" >UL grant</text>
+<rect x="694" y="608" width="93" height="52" rx="4" fill="#fbfcfd" stroke="#d5dbe1" stroke-width="1.2" />
+<text x="740.5" y="640" font-size="16" fill="#8a949e" font-weight="600" text-anchor="middle" >D</text>
+<rect x="791" y="608" width="93" height="52" rx="4" fill="#fbfcfd" stroke="#d5dbe1" stroke-width="1.2" />
+<text x="837.5" y="640" font-size="16" fill="#8a949e" font-weight="600" text-anchor="middle" >D</text>
+<rect x="888" y="608" width="93" height="52" rx="4" fill="#fbfcfd" stroke="#d5dbe1" stroke-width="1.2" />
+<text x="934.5" y="640" font-size="16" fill="#8a949e" font-weight="600" text-anchor="middle" >S</text>
+<rect x="985" y="608" width="93" height="52" rx="4" fill="#fbfcfd" stroke="#d5dbe1" stroke-width="1.2" />
+<text x="1031.5" y="640" font-size="16" fill="#8a949e" font-weight="600" text-anchor="middle" >U</text>
+<path d="M158.5 608V564H568V607" fill="none" stroke="#1b2733" stroke-width="2.2"  marker-end="url(#a)"/>
+<text x="255.5" y="557" font-size="17" font-weight="700" fill="#1b2733" text-anchor="middle">K<tspan font-size="11.9" dy="4">2</tspan><tspan dy="-4"> = 4</tspan></text>
+<path d="M352.5 608V592H528V607" fill="none" stroke="#1b2733" stroke-width="2.2"  marker-end="url(#a)"/>
+<text x="439.5" y="585" font-size="17" font-weight="700" fill="#1b2733" text-anchor="middle">K<tspan font-size="11.9" dy="4">2</tspan><tspan dy="-4"> = 2</tspan></text>
+<path d="M643.5 608V592H837.5V604" fill="none" stroke="#b3261e" stroke-width="2.2" stroke-dasharray="6 5" />
+<path d="M826.5 623l22 22m0 -22l-22 22" stroke="#b3261e" stroke-width="3.5"/>
+<rect x="853.5" y="622" width="1" height="1" fill="none"/>
+<text x="740.5" y="585" font-size="17" font-weight="700" fill="#b3261e" text-anchor="middle">K<tspan font-size="11.9" dy="4">2</tspan><tspan dy="-4"> = 2</tspan></text>
+<text x="851.5" y="594" font-size="15" fill="#b3261e" font-weight="700" text-anchor="start" >Slot 7 is downlink: not possible</text>
+<rect x="110" y="680" width="30" height="22" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.5" />
+<text x="150" y="697" font-size="16" fill="#1b2733" font-weight="600" text-anchor="start" >D: downlink</text>
+<rect x="266.6" y="680" width="30" height="22" rx="0" fill="#fff3c4" stroke="#a07800" stroke-width="1.5" />
+<text x="306.6" y="697" font-size="16" fill="#1b2733" font-weight="600" text-anchor="start" >S: special</text>
+<rect x="414.6" y="680" width="30" height="22" rx="0" fill="#d5efe0" stroke="#2a7d55" stroke-width="1.5" />
+<text x="454.6" y="697" font-size="16" fill="#1b2733" font-weight="600" text-anchor="start" >U: uplink</text>
+<rect x="554" y="680" width="30" height="22" rx="0" fill="#fbfcfd" stroke="#d5dbe1" stroke-width="1.5" />
+<text x="594" y="697" font-size="16" fill="#1b2733" font-weight="600" text-anchor="start" >Slot not used in this example</text>
+</svg>

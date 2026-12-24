@@ -5,6 +5,10 @@
 - [Abstract](#abstract)
 - [Figures](#figures) (FIGS. 1–13)
 - [Slot offsets K0, K1 and K2](#slot-offsets-k0-k1-and-k2)
+  - [Slot structure](#slot-structure)
+  - [FDD frame](#fdd-frame)
+  - [TDD frame](#tdd-frame)
+  - [Why K2 matters for resource arbitration](#why-k2-matters-for-resource-arbitration)
 - [Technical field](#technical-field)
 - [Background](#background)
 - [Summary](#summary)
@@ -93,7 +97,74 @@ In NR, the base station uses the PDCCH to tell a device when to receive or send 
 - The patent uses K<sub>2</sub>=2 for regular user traffic and K<sub>2</sub>=4 for aperiodic CSI reports ([0015]).
 - LTE has no parameter called K<sub>2</sub>, but its uplink grant is also sent 4 subframes before the PUSCH, so the patent treats K<sub>2</sub>=4 as common to NR and LTE ([0015], [0074]).
 
-**Why K<sub>2</sub> matters for resource arbitration**
+### Slot structure
+
+One slot has 14 OFDM symbols. The offsets count whole slots, and the symbols inside a slot decide where each channel sits.
+
+<p align="center">
+  <img src="figures/slot-structure.svg" alt="Example symbol layout. Downlink slot: LTE PDCCH in symbols 0 and 1, NR PDCCH in symbol 2, NR PDSCH in symbols 3 to 13. Special slot: the same start, PDSCH to symbol 9, guard period in symbols 10 and 11, uplink in symbols 12 and 13. Uplink slot: PUSCH in symbols 0 to 11 and PUCCH in symbols 12 and 13" width="760">
+  <br>
+  <b>Example layout inside a slot.</b> The first three symbols follow [0013], with symbol 2 given to NR
+</p>
+
+- **Downlink slot (D):** carries the PDCCH and the PDSCH. With K<sub>0</sub>=0, both are in this one slot.
+- **Uplink slot (U):** carries the PUSCH and the PUCCH, so K<sub>1</sub> and K<sub>2</sub> must point to a slot with uplink.
+- **Special slot (S), TDD only:** switches from downlink to uplink, with a guard period in between. The 10 downlink, 2 guard and 2 uplink symbols shown are an example.
+
+### FDD frame
+
+FDD uses two carriers, one for downlink and one for uplink. **Every slot has uplink**, so one fixed value of K<sub>1</sub> or K<sub>2</sub> works from any slot.
+
+<p align="center">
+  <img src="figures/slot-offsets-fdd.svg" alt="FDD frame with 10 slots. K0 = 0 in slot 0 and K0 = 1 from slot 4 to 5. K1 = 4 from slot 0 to 4 and from slot 5 to 9. K2 = 2 from slot 0 to 2 and K2 = 4 from slot 4 to 8" width="760">
+  <br>
+  <b>K<sub>0</sub>, K<sub>1</sub> and K<sub>2</sub> in an FDD frame</b>
+</p>
+
+| Offset | Starts at | Ends at | Delay |
+|---|---|---|---|
+| **K<sub>0</sub>=0** | PDCCH in slot 0 | PDSCH in slot 0+0 = 0 | 0 ms |
+| **K<sub>0</sub>=1** (example) | PDCCH in slot 4 | PDSCH in slot 4+1 = 5 | 1 ms |
+| **K<sub>1</sub>=4** (example) | PDSCH in slot 0 | HARQ-ACK in slot 0+4 = 4 | 4 ms |
+| **K<sub>1</sub>=4** (example) | PDSCH in slot 5 | HARQ-ACK in slot 5+4 = 9 | 4 ms |
+| **K<sub>2</sub>=2** | PDCCH in slot 0 | PUSCH in slot 0+2 = 2 | 2 ms |
+| **K<sub>2</sub>=4** | PDCCH in slot 4 | PUSCH in slot 4+4 = 8 | 4 ms |
+
+### TDD frame
+
+TDD uses one carrier that switches between downlink and uplink. **Only some slots have uplink**, so K<sub>1</sub> and K<sub>2</sub> depend on the slot they start from. This example uses the pattern DDDSU, which repeats every 5 slots, and counts only the U slots as uplink.
+
+<p align="center">
+  <img src="figures/slot-offsets-tdd.svg" alt="TDD frame with 10 slots in the pattern DDDSU DDDSU. K0 = 0 in slot 0 and K0 = 1 from slot 5 to 6. K1 = 4, 3, 2 and 1 from slots 0, 1, 2 and 3 to slot 4. K2 = 4 from slot 0 and K2 = 2 from slot 2 both reach slot 4. K2 = 2 from slot 5 fails because slot 7 is downlink" width="760">
+  <br>
+  <b>K<sub>0</sub>, K<sub>1</sub> and K<sub>2</sub> in a TDD frame</b>
+</p>
+
+| Slot | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Type | **D** | **D** | **D** | **S** | **U** | **D** | **D** | **D** | **S** | **U** |
+| K<sub>1</sub> to the next U slot | 4 | 3 | 2 | 1 | – | 4 | 3 | 2 | 1 | – |
+| K<sub>2</sub> to the next U slot | 4 | 3 | 2 | 1 | – | 4 | 3 | 2 | 1 | – |
+| K<sub>2</sub>=2 possible? | No | No | Yes | No | – | No | No | Yes | No | – |
+| K<sub>2</sub>=4 possible? | Yes | No | No | No | – | Yes | No | No | No | – |
+
+- **K<sub>1</sub>** gets smaller as the uplink slot gets closer, so several PDSCHs can be acknowledged in the same uplink slot.
+- **K<sub>2</sub>=4** works only from slots 0 and 5, and **K<sub>2</sub>=2** works only from slots 2 and 7.
+- Small values such as K<sub>1</sub>=1 also need a device that can process the data in time. If it can't, the network points to a later uplink slot.
+
+**FDD and TDD compared**
+
+| | FDD | TDD (DDDSU example) |
+|---|---|---|
+| Carriers | One DL and one UL | One, shared in time |
+| Uplink slots per frame | 10 of 10 | 2 of 10 (slots 4 and 9) |
+| K<sub>0</sub> | 0 or more, any slot | 0 or more, but the PDSCH must be in a D or S slot |
+| K<sub>1</sub> | One value fits all slots, such as 4 | Changes by slot: 4, 3, 2, 1 |
+| K<sub>2</sub> | 2 or 4 from any slot | Only values that reach a U slot |
+
+> **Note:** The patent does not say whether it uses FDD or TDD. FIGS. 7–13 show uplink and downlink in back-to-back subframes, which matches the FDD timeline. At 30 kHz spacing a slot lasts 0.5 ms and a frame has 20 slots, so the same offset takes half the time: K<sub>2</sub>=4 is 4 ms at 15 kHz and 2 ms at 30 kHz.
+
+### Why K2 matters for resource arbitration
 
 The PUSCH in subframe n+6 can be reached in two ways, as shown in [FIG. 6](#fig-6):
 

@@ -167,37 +167,37 @@ TDD uses one carrier that switches between downlink and uplink. **Only some slot
 
 ### Normal and large K2 in all cells of a gNB
 
-This part shows every uplink grant in one frame, for every cell of an example gNB. The patent does not use the names "normal" and "large"; here they stand for its two K<sub>2</sub> values.
+This part shows every uplink grant in one frame, for every cell of an example gNB. The patent does not use the names "normal" and "large". In the FDD cells they stand for its two K<sub>2</sub> values, as in the table below. In the TDD cells, which run at 30 kHz, "large" means that the grant skips the nearest uplink slots.
 
-| | Normal K<sub>2</sub> | Large K<sub>2</sub> |
+| FDD cells, 15 kHz | Normal K<sub>2</sub> | Large K<sub>2</sub> |
 |---|---|---|
 | Value | 2 slots | 4 slots |
 | Traffic in the patent ([0015]) | Regular user traffic | Aperiodic CSI reports |
-| Grant-to-PUSCH delay at 15 kHz | 2 ms | 4 ms |
+| Grant-to-PUSCH delay | 2 ms | 4 ms |
 | Effect | Lower uplink latency | Higher latency, which is why [0019] rejects it for regular traffic |
 | PUSCH slot for a grant in slot n | n+2 | n+4 |
 
 **Example gNB**
 
-The example has three sectors, each with one FDD cell and one TDD cell. Together the six cells cover normal K<sub>2</sub> only, large K<sub>2</sub> only, and both at once.
+The example has three sectors, each with one FDD cell and one TDD cell. The FDD cells use 15 kHz spacing and cover normal K<sub>2</sub> only, large K<sub>2</sub> only, and both at once. The TDD cells use 30 kHz spacing and large K<sub>2</sub>.
 
 <p align="center">
-  <img src="figures/k2-gnb-cells.svg" alt="Example gNB with six cells in three sectors. Cells 1 to 3 are FDD and cells 4 to 6 are TDD with pattern DDDSU. Cells 1 and 4 use normal K2 = 2, cells 2 and 5 use large K2 = 4, cells 3 and 6 use both" width="760">
+  <img src="figures/k2-gnb-cells.svg" alt="Example gNB with six cells in three sectors. Cells 1 to 3 are FDD at 15 kHz: cell 1 uses normal K2 = 2, cell 2 uses large K2 = 4, cell 3 uses both. Cells 4 to 6 are TDD at 30 kHz with pattern TDD 02 or TDD 04 and large K2" width="760">
   <br>
   <b>Cells in the example gNB</b>
 </p>
 
 | Cell | Sector | Duplex | K<sub>2</sub> | Slots with UL grants | Slots with PUSCH |
 |---|---|---|---|---|---|
-| **Cell 1** | 1 | FDD | Normal (2) | 0 to 9 | 0 to 9 |
-| **Cell 2** | 2 | FDD | Large (4) | 0 to 9 | 0 to 9 |
-| **Cell 3** | 3 | FDD | Normal and large (2 and 4) | 0 to 9 | 0 to 9 |
-| **Cell 4** | 1 | TDD (DDDSU) | Normal (2) | 2, 7 | 4, 9 |
-| **Cell 5** | 2 | TDD (DDDSU) | Large (4) | 0, 5 | 4, 9 |
-| **Cell 6** | 3 | TDD (DDDSU) | Normal and large (2 and 4) | 0, 2, 5, 7 | 4, 9 |
+| **Cell 1** | 1 | FDD, 15 kHz | Normal (2) | 0 to 9 | 0 to 9 |
+| **Cell 2** | 2 | FDD, 15 kHz | Large (4) | 0 to 9 | 0 to 9 |
+| **Cell 3** | 3 | FDD, 15 kHz | Normal and large (2 and 4) | 0 to 9 | 0 to 9 |
+| **Cell 4** | 1 | TDD, 30 kHz | Large (TDD 02: 6 to 9; TDD 04: 11 to 19) | All D and S slots | TDD 02: 4, 9, 14, 19; TDD 04: 4, 5, 14, 15 |
+| **Cell 5** | 2 | TDD, 30 kHz | Large (TDD 02: 6 to 9; TDD 04: 11 to 19) | All D and S slots | TDD 02: 4, 9, 14, 19; TDD 04: 4, 5, 14, 15 |
+| **Cell 6** | 3 | TDD, 30 kHz | Large (TDD 02: 6 to 9; TDD 04: 11 to 19) | All D and S slots | TDD 02: 4, 9, 14, 19; TDD 04: 4, 5, 14, 15 |
 
 - Each cell sends its own grants on its own PDCCH, so K<sub>2</sub> is chosen separately in every cell and for every grant.
-- All cells share the same frame and slot numbering. The TDD cells also use the same DDDSU pattern, so that one cell's downlink does not interfere with another cell's uplink.
+- All cells share the same 10 ms frame. The TDD cells also use the same pattern as each other, so that one cell's downlink does not interfere with another cell's uplink.
 
 **FDD cells**
 
@@ -209,21 +209,56 @@ Every slot can carry a grant and every slot can carry a PUSCH. In Cell 3, each P
   <b>Normal and large K<sub>2</sub> in the FDD cells.</b> N = normal, L = large
 </p>
 
-**TDD cells**
+**TDD cells at 30 kHz with large K<sub>2</sub>**
 
-Only slots 4 and 9 are uplink slots, so only four downlink slots can carry these grants: slots 2 and 7 with normal K<sub>2</sub>, and slots 0 and 5 with large K<sub>2</sub>.
+At 30 kHz, one slot lasts 0.5 ms and a 10 ms frame has 20 slots. Each grant skips the nearest group of uplink slots and uses the group after it. K<sub>2</sub> therefore changes from slot to slot.
+
+| Pattern | Slots | Repeats every | Uplink slots in a frame | Large K<sub>2</sub> |
+|---|---|---|---|---|
+| **TDD 02** | DDDSU | 5 slots (2.5 ms) | 4, 9, 14, 19 | 6 to 9 |
+| **TDD 04** | DDDSUUDDDD | 10 slots (5 ms) | 4, 5, 14, 15 | 11 to 19 |
+
+All TDD cells use the same pattern at the same time, either TDD 02 or TDD 04, so cells 4, 5 and 6 have the same schedule.
 
 <p align="center">
-  <img src="figures/k2-cells-tdd.svg" alt="TDD cells 4 to 6 over slots 0 to 9 with pattern DDDSU. Normal K2: grants in slots 2 and 7 for PUSCH in slots 4 and 9. Large K2: grants in slots 0 and 5 for PUSCH in slots 4 and 9" width="760">
+  <img src="figures/k2-cells-tdd-02.svg" alt="TDD 02, pattern DDDSU at 30 kHz, 20 slots. Slots 0 to 3 grant the PUSCH in slot 9 with K2 = 9, 8, 7 and 6. Slots 5 to 8 grant slot 14, slots 10 to 13 grant slot 19, and slots 15 to 18 grant slot 4 of the next frame with the same K2 values" width="760">
   <br>
-  <b>Normal and large K<sub>2</sub> in the TDD cells.</b> N = normal, L = large
+  <b>TDD 02 with large K<sub>2</sub>.</b> Solid and dashed lines only separate neighboring groups
 </p>
 
-**Scheduling slots for each PUSCH**
+| Grant in slot | Type | PUSCH in slot | K<sub>2</sub> to the nearest U | Large K<sub>2</sub> | Large K<sub>2</sub> delay |
+|---|---|---|---|---|---|
+| 0, 5, 10, 15 | D | 9, 14, 19, 4\* | 4 | **9** | 4.5 ms |
+| 1, 6, 11, 16 | D | 9, 14, 19, 4\* | 3 | **8** | 4 ms |
+| 2, 7, 12, 17 | D | 9, 14, 19, 4\* | 2 | **7** | 3.5 ms |
+| 3, 8, 13, 18 | S | 9, 14, 19, 4\* | 1 | **6** | 3 ms |
 
-These tables use the patent's timing from [0013]–[0015] and [FIG. 6](#fig-6): the scheduler runs 2 slots before the PDCCH, and downlink arbitration runs 1 slot before the scheduler. The uplink resources are arbitrated once for both K<sub>2</sub> values, 7 slots before the PUSCH. An asterisk (*) marks a slot in the previous frame.
+<p align="center">
+  <img src="figures/k2-cells-tdd-04.svg" alt="TDD 04, pattern DDDSUUDDDD at 30 kHz, 20 slots. Slots 0 to 3 grant slots 14 and 15. Slots 6 to 13 grant slots 4 and 5 of the next frame. Slots 16 to 19 grant slots 14 and 15 of the next frame. K2 is between 11 and 19" width="760">
+  <br>
+  <b>TDD 04 with large K<sub>2</sub>.</b> Each grant can use the first or the second uplink slot of the group
+</p>
 
-*FDD cells 1, 2 and 3:*
+| Grant in slot | Type | PUSCH in slot | K<sub>2</sub> to the nearest U | Large K<sub>2</sub> | Large K<sub>2</sub> delay |
+|---|---|---|---|---|---|
+| 0, 10 | D | 14 or 15; 4\* or 5\* | 4 or 5 | **14 or 15** | 7 or 7.5 ms |
+| 1, 11 | D | 14 or 15; 4\* or 5\* | 3 or 4 | **13 or 14** | 6.5 or 7 ms |
+| 2, 12 | D | 14 or 15; 4\* or 5\* | 2 or 3 | **12 or 13** | 6 or 6.5 ms |
+| 3, 13 | S | 14 or 15; 4\* or 5\* | 1 or 2 | **11 or 12** | 5.5 or 6 ms |
+| 6, 16 | D | 4\* or 5\*; 14\* or 15\* | 8 or 9 | **18 or 19** | 9 or 9.5 ms |
+| 7, 17 | D | 4\* or 5\*; 14\* or 15\* | 7 or 8 | **17 or 18** | 8.5 or 9 ms |
+| 8, 18 | D | 4\* or 5\*; 14\* or 15\* | 6 or 7 | **16 or 17** | 8 or 8.5 ms |
+| 9, 19 | D | 4\* or 5\*; 14\* or 15\* | 5 or 6 | **15 or 16** | 7.5 or 8 ms |
+
+The first PUSCH entry in each row belongs to the first grant slot and the second entry to the second grant slot. An asterisk (*) marks a slot in the next frame.
+
+- **TDD 02:** four downlink or special slots share one uplink slot, and the delay is 3 to 4.5 ms.
+- **TDD 04:** eight downlink or special slots share two uplink slots, and the delay is 5.5 to 9.5 ms.
+- All values are within the 3GPP range for K<sub>2</sub> (0 to 32).
+
+**Scheduling slots for each PUSCH in the FDD cells**
+
+This table uses the patent's timing from [0013]–[0015] and [FIG. 6](#fig-6): the scheduler runs 2 slots before the PDCCH, and downlink arbitration runs 1 slot before the scheduler. The uplink resources are arbitrated once for both K<sub>2</sub> values, 7 slots before the PUSCH. An asterisk (*) marks a slot in the previous frame.
 
 | PUSCH slot | UL arbitration | Normal: DL arbitration | Normal: scheduler | Normal: PDCCH | Large: DL arbitration | Large: scheduler | Large: PDCCH |
 |---|---|---|---|---|---|---|---|
@@ -238,18 +273,11 @@ These tables use the patent's timing from [0013]–[0015] and [FIG. 6](#fig-6): 
 | **8** | 1 | 3 | 4 | 6 | 1 | 2 | 4 |
 | **9** | 2 | 4 | 5 | 7 | 2 | 3 | 5 |
 
-*TDD cells 4, 5 and 6:*
-
-| PUSCH slot | UL arbitration | Normal: DL arbitration | Normal: scheduler | Normal: PDCCH | Large: DL arbitration | Large: scheduler | Large: PDCCH |
-|---|---|---|---|---|---|---|---|
-| **4** | 7\* | 9\* | 0 | 2 | 7\* | 8\* | 0 |
-| **9** | 2 | 4 | 5 | 7 | 2 | 3 | 5 |
-
 - For the same PUSCH slot, the normal K<sub>2</sub> steps always happen 2 slots later than the large K<sub>2</sub> steps.
 - For large K<sub>2</sub>, downlink and uplink arbitration fall in the same slot. For normal K<sub>2</sub>, downlink arbitration comes 2 slots after uplink arbitration.
 - Cells that use only one K<sub>2</sub> value use only that value's columns.
 
-> **Note:** The six-cell layout, the choice of K<sub>2</sub> for each cell and the DDDSU pattern are examples and are not from the patent. The patent does not describe TDD, so the TDD table applies its timing to TDD as an illustration. 3GPP allows K<sub>2</sub> up to 32, so a network can also use larger values. For example, in DDDSU a grant in slot 2 can reach slot 9 with K<sub>2</sub>=7.
+> **Note:** The six-cell layout, the choice of K<sub>2</sub> for each cell, and the TDD patterns are examples and are not from the patent, which does not describe TDD. "TDD 02" and "TDD 04" are pattern numbers used in this file, not 3GPP names. The scheduling table covers FDD only, because the patent gives its timing in 1 ms subframes and for K<sub>2</sub> values of 2 and 4.
 
 ### Why K2 matters for resource arbitration
 

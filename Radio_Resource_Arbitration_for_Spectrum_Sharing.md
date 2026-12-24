@@ -133,37 +133,64 @@ FDD uses two carriers, one for downlink and one for uplink. **Every slot has upl
 
 ### TDD frame
 
-TDD uses one carrier that switches between downlink and uplink. **Only some slots have uplink**, so K<sub>1</sub> and K<sub>2</sub> depend on the slot they start from. This example uses the pattern DDDSU, which repeats every 5 slots, and counts only the U slots as uplink.
+TDD uses one carrier that switches between downlink and uplink. **Only some slots have uplink**, so K<sub>1</sub> and K<sub>2</sub> depend on the slot they start from.
+
+These examples use 30 kHz spacing, where one slot lasts 0.5 ms and a 10 ms frame has 20 slots. They show two patterns: TDD 02 (DDDSU) and TDD 04 (DDDSUUDDDD). Only the U slots are counted as uplink.
+
+**TDD 02: DDDSU, repeats every 5 slots (2.5 ms)**
 
 <p align="center">
-  <img src="figures/slot-offsets-tdd.svg" alt="TDD frame with 10 slots in the pattern DDDSU DDDSU. K0 = 0 in slot 0 and K0 = 1 from slot 5 to 6. K1 = 4, 3, 2 and 1 from slots 0, 1, 2 and 3 to slot 4. K2 = 4 from slot 0 and K2 = 2 from slot 2 both reach slot 4. K2 = 2 from slot 5 fails because slot 7 is downlink" width="760">
+  <img src="figures/tdd-frame-02.svg" alt="TDD 02 frame, DDDSU at 30 kHz, 20 slots. K0 = 0 in slot 0 and K0 = 1 from slot 5 to 6. K1 = 4, 3, 2 and 1 to the next uplink slot (4, 9, 14 or 19). K2 = 2 works from slots 2, 7, 12 and 17. K2 = 4 works from slots 0, 5, 10 and 15" width="760">
   <br>
-  <b>K<sub>0</sub>, K<sub>1</sub> and K<sub>2</sub> in a TDD frame</b>
+  <b>K<sub>0</sub>, K<sub>1</sub> and K<sub>2</sub> in a TDD 02 frame</b>
 </p>
 
-| Slot | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Type | **D** | **D** | **D** | **S** | **U** | **D** | **D** | **D** | **S** | **U** |
-| K<sub>1</sub> to the next U slot | 4 | 3 | 2 | 1 | – | 4 | 3 | 2 | 1 | – |
-| K<sub>2</sub> to the next U slot | 4 | 3 | 2 | 1 | – | 4 | 3 | 2 | 1 | – |
-| K<sub>2</sub>=2 possible? | No | No | Yes | No | – | No | No | Yes | No | – |
-| K<sub>2</sub>=4 possible? | Yes | No | No | No | – | Yes | No | No | No | – |
+| Slots | Type | HARQ-ACK in slot | K<sub>1</sub> | K<sub>2</sub>=2 (1 ms) | K<sub>2</sub>=4 (2 ms) |
+|---|---|---|---|---|---|
+| 0, 5, 10, 15 | D | 4, 9, 14, 19 | 4 | No | PUSCH in 4, 9, 14, 19 |
+| 1, 6, 11, 16 | D | 4, 9, 14, 19 | 3 | No | No |
+| 2, 7, 12, 17 | D | 4, 9, 14, 19 | 2 | PUSCH in 4, 9, 14, 19 | No |
+| 3, 8, 13, 18 | S | 4, 9, 14, 19 | 1 | No | No |
+
+**TDD 04: DDDSUUDDDD, repeats every 10 slots (5 ms)**
+
+<p align="center">
+  <img src="figures/tdd-frame-04.svg" alt="TDD 04 frame, DDDSUUDDDD at 30 kHz, 20 slots. K0 = 0 in slot 0 and K0 = 1 from slot 6 to 7. K1 is 4 to 1 from slots 0 to 3, and 8 to 1 from slots 6 to 13. K2 = 2 works from slots 2, 3, 12 and 13. K2 = 4 works from slots 0, 1, 10 and 11" width="760">
+  <br>
+  <b>K<sub>0</sub>, K<sub>1</sub> and K<sub>2</sub> in a TDD 04 frame</b>
+</p>
+
+| Slots | Type | HARQ-ACK in slot | K<sub>1</sub> | K<sub>2</sub>=2 (1 ms) | K<sub>2</sub>=4 (2 ms) |
+|---|---|---|---|---|---|
+| 0, 10 | D | 4, 14 | 4 | No | PUSCH in 4, 14 |
+| 1, 11 | D | 4, 14 | 3 | No | PUSCH in 5, 15 |
+| 2, 12 | D | 4, 14 | 2 | PUSCH in 4, 14 | No |
+| 3, 13 | S | 4, 14 | 1 | PUSCH in 5, 15 | No |
+| 6, 16 | D | 14, 4\* | 8 | No | No |
+| 7, 17 | D | 14, 4\* | 7 | No | No |
+| 8, 18 | D | 14, 4\* | 6 | No | No |
+| 9, 19 | D | 14, 4\* | 5 | No | No |
+
+An asterisk (*) marks a slot in the next frame. In TDD 04, the HARQ-ACK can also use the second uplink slot of the pair, with K<sub>1</sub> one higher.
 
 - **K<sub>1</sub>** gets smaller as the uplink slot gets closer, so several PDSCHs can be acknowledged in the same uplink slot.
-- **K<sub>2</sub>=4** works only from slots 0 and 5, and **K<sub>2</sub>=2** works only from slots 2 and 7.
-- Small values such as K<sub>1</sub>=1 also need a device that can process the data in time. If it can't, the network points to a later uplink slot.
+- **K<sub>2</sub>=2 and K<sub>2</sub>=4** work only from the slots shown. All other downlink slots need a different K<sub>2</sub> to reach an uplink slot.
+- Small values such as K<sub>1</sub>=1 or K<sub>2</sub>=1 also need a device that can process the data in time. If it can't, the network points to a later uplink slot.
+- [Normal and large K2 in all cells of a gNB](#normal-and-large-k2-in-all-cells-of-a-gnb) shows the same two patterns with larger K<sub>2</sub> values.
 
 **FDD and TDD compared**
 
-| | FDD | TDD (DDDSU example) |
-|---|---|---|
-| Carriers | One DL and one UL | One, shared in time |
-| Uplink slots per frame | 10 of 10 | 2 of 10 (slots 4 and 9) |
-| K<sub>0</sub> | 0 or more, any slot | 0 or more, but the PDSCH must be in a D or S slot |
-| K<sub>1</sub> | One value fits all slots, such as 4 | Changes by slot: 4, 3, 2, 1 |
-| K<sub>2</sub> | 2 or 4 from any slot | Only values that reach a U slot |
+| | FDD, 15 kHz | TDD 02, 30 kHz | TDD 04, 30 kHz |
+|---|---|---|---|
+| Carriers | One DL and one UL | One, shared in time | One, shared in time |
+| Slot length | 1 ms | 0.5 ms | 0.5 ms |
+| Uplink slots per frame | 10 of 10 | 4 of 20 (4, 9, 14, 19) | 4 of 20 (4, 5, 14, 15) |
+| K<sub>0</sub> | 0 or more, any slot | PDSCH must be in a D or S slot | PDSCH must be in a D or S slot |
+| K<sub>1</sub> to the nearest uplink | One value fits all slots, such as 4 | 1 to 4, changes by slot | 1 to 8, changes by slot |
+| K<sub>2</sub>=2 | Any slot, 2 ms | Slots 2, 7, 12, 17, 1 ms | Slots 2, 3, 12, 13, 1 ms |
+| K<sub>2</sub>=4 | Any slot, 4 ms | Slots 0, 5, 10, 15, 2 ms | Slots 0, 1, 10, 11, 2 ms |
 
-> **Note:** The patent does not say whether it uses FDD or TDD. FIGS. 7–13 show uplink and downlink in back-to-back subframes, which matches the FDD timeline. At 30 kHz spacing a slot lasts 0.5 ms and a frame has 20 slots, so the same offset takes half the time: K<sub>2</sub>=4 is 4 ms at 15 kHz and 2 ms at 30 kHz.
+> **Note:** The patent does not say whether it uses FDD or TDD. FIGS. 7–13 show uplink and downlink in back-to-back subframes, which matches the FDD timeline. The TDD patterns and the 30 kHz spacing are examples and are not from the patent.
 
 ### Normal and large K2 in all cells of a gNB
 

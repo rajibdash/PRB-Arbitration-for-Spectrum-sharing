@@ -1,5 +1,11 @@
 # Radio Resource Arbitration for Spectrum Sharing
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-2a7d55)](LICENSE)
+[![Radio access: LTE and 5G NR](https://img.shields.io/badge/Radio_access-LTE_%7C_5G_NR-1f5fa8)](#background)
+[![Duplex: FDD and TDD](https://img.shields.io/badge/Duplex-FDD_%7C_TDD-8a2f8f)](#fdd-frame)
+[![Subcarrier spacing: 15 and 30 kHz](https://img.shields.io/badge/Subcarrier_spacing-15_%7C_30_kHz-b8741a)](#slot-structure)
+[![Patent figures: 13](https://img.shields.io/badge/Patent_figures-13-5b6875)](#figures)
+
 This repository documents a method for sharing one radio spectrum between LTE and 5G NR. It contains the full text of the patent with its 13 figures redrawn, and an added explanation of the slot offsets K<sub>0</sub>, K<sub>1</sub> and K<sub>2</sub> for FDD and TDD. It holds documentation only and has no program code.
 
 ## Project structure

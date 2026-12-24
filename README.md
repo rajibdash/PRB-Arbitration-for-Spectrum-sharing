@@ -69,6 +69,7 @@ PRB-Arbitration-for-Spectrum-sharing/
   - [Implementation and scope](#implementation-and-scope)
 - [Claims](#claims)
 - [Transcription notes](#transcription-notes)
+- [Disclaimer](#disclaimer)
 
 ---
 
@@ -1178,3 +1179,13 @@ These points in the original look like errors or inconsistencies. The transcript
 | [0065] | "subframe determining unit 24" | Called "subframe determiner unit 24" elsewhere |
 | [0040], [0041] | Same sentence in both | Duplicated in the original |
 | [0024], [0097], claims 7 and 17 | "of a subframe pattern is performed separately" | Words appear to be missing before "of" |
+
+---
+
+## Disclaimer
+
+- **Purpose:** This document is for education and research only. It is not legal advice and not an official copy of the patent. For any legal or official use, rely on the version published by the United States Patent and Trademark Office (USPTO).
+- **Patent rights:** All rights in the patent belong to their respective owners. Nothing in this repository, including the MIT License, grants a license to use the patented method.
+- **Added content:** The redrawn figures, notes, slot offset section and TDD examples were added for explanation. They are not part of the patent and do not limit or interpret its claims.
+- **Technical accuracy:** The LTE and NR values are simplified examples. Check them against the current 3GPP specifications before using them in a network or product.
+- **No warranty:** The content is provided "as is", without warranty of any kind. It may contain errors.

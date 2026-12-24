@@ -1,12 +1,7 @@
 # Radio Resource Arbitration for Spectrum Sharing
 
-**United States Patent Application Publication US 2024/0323699 A1** (REN et al.), published Sep. 26, 2024
-
-> Markdown transcription of the published application. Paragraph numbers, reference numerals and claim numbers follow the original, and the wording is kept as printed, including its typographical errors. Text marked *Transcription note*, and the Mermaid diagrams and tables under each figure, were added during transcription and are not part of the original document.
-
 ## Contents
 
-- [Bibliographic data](#bibliographic-data)
 - [Abstract](#abstract)
 - [Drawings](#drawings) (FIGS. 1–13)
 - [Technical field](#technical-field)
@@ -19,26 +14,9 @@
 
 ---
 
-## Bibliographic data
-
-| Code | Field | Value |
-|---|---|---|
-| (19) | Country | United States |
-| (12) | Document type | Patent Application Publication (REN et al.) |
-| (10) | Pub. No. | US 2024/0323699 A1 |
-| (43) | Pub. Date | Sep. 26, 2024 |
-| (54) | Title | RADIO RESOURCE ARBITRATION FOR SPECTRUM SHARING |
-| (71) | Applicant | Telefonaktiebolaget LM Ericsson (publ), Stockholm (SE) |
-| (72) | Inventors | Hong REN, Kanata (CA); Christer HENRIKSSON, Norsborg (SE); Patrick SHEEHY, Sollentuna (SE); Steve BENSON, Kanata (CA); Mike RUSSELL, Nepean (CA); Shuming TAN, Täby (SE) |
-| (21) | Appl. No. | 18/575,472 |
-| (22) | PCT Filed | Jul. 7, 2021 |
-| (86) | PCT No. | PCT/IB2021/056107; § 371 (c)(1), (2) Date: Dec. 29, 2023 |
-| (51) | Int. Cl. | H04W 16/14 (2006.01); H04W 72/0446 (2006.01); H04W 72/12 (2006.01); H04W 72/566 (2006.01) |
-| (52) | U.S. Cl. (CPC) | H04W 16/14 (2013.01); H04W 72/0446 (2013.01); H04W 72/1215 (2013.01); H04W 72/566 (2023.01) |
-
 ## Abstract
 
-(57) A method and network node for radio resource arbitration for spectrum sharing are disclosed. According to one aspect, the method includes determining a demand for resources for a first RAT and for a second RAT and performing one of assuming a preferred resource split ratio of 1 to n between the first RAT and the second RAT when both RATs have enough demand, n being an integer greater than 1, and determining a subframe pattern of 1:1:1:2n−1. The method also includes assuming a preferred resource split ratio of n to 1 between the first RAT and the second RAT when both RATs have enough demand, then determining a subframe pattern of n: 1.
+A method and network node for radio resource arbitration for spectrum sharing are disclosed. According to one aspect, the method includes determining a demand for resources for a first RAT and for a second RAT and performing one of assuming a preferred resource split ratio of 1 to n between the first RAT and the second RAT when both RATs have enough demand, n being an integer greater than 1, and determining a subframe pattern of 1:1:1:2n−1. The method also includes assuming a preferred resource split ratio of n to 1 between the first RAT and the second RAT when both RATs have enough demand, then determining a subframe pattern of n: 1.
 
 *Representative drawing on the front page: the flowchart of [FIG. 5](#fig-5).*
 

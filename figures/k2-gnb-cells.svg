@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 372" width="1100" height="372" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Example gNB with three FDD cells and three TDD cells</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b2733"/></marker></defs>
+<rect width="1100" height="372" fill="#fff"/>
+<rect x="10" y="10" width="1080" height="352" rx="10" fill="#f8fafc" stroke="#1b2733" stroke-width="2" />
+<text x="30" y="42" font-size="22" fill="#1b2733" font-weight="700" text-anchor="start" >gNB (example)</text>
+<rect x="250" y="22" width="820" height="34" rx="4" fill="#1b2733" stroke="#1b2733" stroke-width="1" />
+<text x="660" y="45" font-size="17" fill="#fff" font-weight="700" text-anchor="middle" >Common frame and slot timing for all cells: 10 ms frame, slots 0 to 9</text>
+<rect x="30" y="72" width="340" height="276" rx="8" fill="#fff" stroke="#5b6875" stroke-width="1.5" />
+<text x="200" y="98" font-size="18" fill="#1b2733" font-weight="700" text-anchor="middle" >Sector 1</text>
+<rect x="44" y="110" width="312" height="108" rx="6" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.8" />
+<text x="58" y="138" font-size="19" fill="#1b2733" font-weight="700" text-anchor="start" >Cell 1: FDD</text>
+<text x="58" y="162" font-size="16" fill="#5b6875" font-weight="600" text-anchor="start" >DL carrier + UL carrier</text>
+<rect x="58" y="174" width="138" height="32" rx="5" fill="#fff" stroke="#1f5fa8" stroke-width="2" />
+<text x="127" y="196" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle" >Normal K2 = 2</text>
+<rect x="44" y="228" width="312" height="108" rx="6" fill="#fff3c4" stroke="#a07800" stroke-width="1.8" />
+<text x="58" y="256" font-size="19" fill="#1b2733" font-weight="700" text-anchor="start" >Cell 4: TDD</text>
+<text x="58" y="280" font-size="16" fill="#5b6875" font-weight="600" text-anchor="start" >One carrier, DDDSU</text>
+<rect x="58" y="292" width="138" height="32" rx="5" fill="#fff" stroke="#1f5fa8" stroke-width="2" />
+<text x="127" y="314" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle" >Normal K2 = 2</text>
+<rect x="380" y="72" width="340" height="276" rx="8" fill="#fff" stroke="#5b6875" stroke-width="1.5" />
+<text x="550" y="98" font-size="18" fill="#1b2733" font-weight="700" text-anchor="middle" >Sector 2</text>
+<rect x="394" y="110" width="312" height="108" rx="6" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.8" />
+<text x="408" y="138" font-size="19" fill="#1b2733" font-weight="700" text-anchor="start" >Cell 2: FDD</text>
+<text x="408" y="162" font-size="16" fill="#5b6875" font-weight="600" text-anchor="start" >DL carrier + UL carrier</text>
+<rect x="408" y="174" width="138" height="32" rx="5" fill="#fff" stroke="#8a2f8f" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="477" y="196" font-size="16" fill="#8a2f8f" font-weight="700" text-anchor="middle" >Large K2 = 4</text>
+<rect x="394" y="228" width="312" height="108" rx="6" fill="#fff3c4" stroke="#a07800" stroke-width="1.8" />
+<text x="408" y="256" font-size="19" fill="#1b2733" font-weight="700" text-anchor="start" >Cell 5: TDD</text>
+<text x="408" y="280" font-size="16" fill="#5b6875" font-weight="600" text-anchor="start" >One carrier, DDDSU</text>
+<rect x="408" y="292" width="138" height="32" rx="5" fill="#fff" stroke="#8a2f8f" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="477" y="314" font-size="16" fill="#8a2f8f" font-weight="700" text-anchor="middle" >Large K2 = 4</text>
+<rect x="730" y="72" width="340" height="276" rx="8" fill="#fff" stroke="#5b6875" stroke-width="1.5" />
+<text x="900" y="98" font-size="18" fill="#1b2733" font-weight="700" text-anchor="middle" >Sector 3</text>
+<rect x="744" y="110" width="312" height="108" rx="6" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.8" />
+<text x="758" y="138" font-size="19" fill="#1b2733" font-weight="700" text-anchor="start" >Cell 3: FDD</text>
+<text x="758" y="162" font-size="16" fill="#5b6875" font-weight="600" text-anchor="start" >DL carrier + UL carrier</text>
+<rect x="758" y="174" width="138" height="32" rx="5" fill="#fff" stroke="#1f5fa8" stroke-width="2" />
+<text x="827" y="196" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle" >Normal K2 = 2</text>
+<rect x="904" y="174" width="138" height="32" rx="5" fill="#fff" stroke="#8a2f8f" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="973" y="196" font-size="16" fill="#8a2f8f" font-weight="700" text-anchor="middle" >Large K2 = 4</text>
+<rect x="744" y="228" width="312" height="108" rx="6" fill="#fff3c4" stroke="#a07800" stroke-width="1.8" />
+<text x="758" y="256" font-size="19" fill="#1b2733" font-weight="700" text-anchor="start" >Cell 6: TDD</text>
+<text x="758" y="280" font-size="16" fill="#5b6875" font-weight="600" text-anchor="start" >One carrier, DDDSU</text>
+<rect x="758" y="292" width="138" height="32" rx="5" fill="#fff" stroke="#1f5fa8" stroke-width="2" />
+<text x="827" y="314" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle" >Normal K2 = 2</text>
+<rect x="904" y="292" width="138" height="32" rx="5" fill="#fff" stroke="#8a2f8f" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="973" y="314" font-size="16" fill="#8a2f8f" font-weight="700" text-anchor="middle" >Large K2 = 4</text>
+</svg>

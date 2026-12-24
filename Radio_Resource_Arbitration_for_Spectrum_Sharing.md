@@ -116,20 +116,33 @@ One slot has 14 OFDM symbols. The offsets count whole slots, and the symbols ins
 
 FDD uses two carriers, one for downlink and one for uplink. **Every slot has uplink**, so one fixed value of K<sub>1</sub> or K<sub>2</sub> works from any slot.
 
+This example uses 15 kHz spacing, where one slot lasts 1 ms and a 10 ms frame has 10 slots. One slot is then the same as one subframe in the patent.
+
 <p align="center">
-  <img src="figures/slot-offsets-fdd.svg" alt="FDD frame with 10 slots. K0 = 0 in slot 0 and K0 = 1 from slot 4 to 5. K1 = 4 from slot 0 to 4 and from slot 5 to 9. K2 = 2 from slot 0 to 2 and K2 = 4 from slot 4 to 8" width="760">
+  <img src="figures/fdd-frame.svg" alt="FDD frame at 15 kHz, 10 slots. K0 = 0 in slot 0 and K0 = 1 from slot 4 to 5. K1 = 4 from every slot n to slot n+4. K2 = 2 from every slot n to slot n+2 and K2 = 4 from every slot n to slot n+4" width="760">
   <br>
   <b>K<sub>0</sub>, K<sub>1</sub> and K<sub>2</sub> in an FDD frame</b>
 </p>
 
-| Offset | Starts at | Ends at | Delay |
-|---|---|---|---|
-| **K<sub>0</sub>=0** | PDCCH in slot 0 | PDSCH in slot 0+0 = 0 | 0 ms |
-| **K<sub>0</sub>=1** (example) | PDCCH in slot 4 | PDSCH in slot 4+1 = 5 | 1 ms |
-| **K<sub>1</sub>=4** (example) | PDSCH in slot 0 | HARQ-ACK in slot 0+4 = 4 | 4 ms |
-| **K<sub>1</sub>=4** (example) | PDSCH in slot 5 | HARQ-ACK in slot 5+4 = 9 | 4 ms |
-| **K<sub>2</sub>=2** | PDCCH in slot 0 | PUSCH in slot 0+2 = 2 | 2 ms |
-| **K<sub>2</sub>=4** | PDCCH in slot 4 | PUSCH in slot 4+4 = 8 | 4 ms |
+| Slot | PDSCH with K<sub>0</sub>=0 | HARQ-ACK with K<sub>1</sub>=4 | PUSCH with K<sub>2</sub>=2 | PUSCH with K<sub>2</sub>=4 |
+|---|---|---|---|---|
+| **0** | Slot 0 | Slot 4 | Slot 2 | Slot 4 |
+| **1** | Slot 1 | Slot 5 | Slot 3 | Slot 5 |
+| **2** | Slot 2 | Slot 6 | Slot 4 | Slot 6 |
+| **3** | Slot 3 | Slot 7 | Slot 5 | Slot 7 |
+| **4** | Slot 4 | Slot 8 | Slot 6 | Slot 8 |
+| **5** | Slot 5 | Slot 9 | Slot 7 | Slot 9 |
+| **6** | Slot 6 | Slot 0\* | Slot 8 | Slot 0\* |
+| **7** | Slot 7 | Slot 1\* | Slot 9 | Slot 1\* |
+| **8** | Slot 8 | Slot 2\* | Slot 0\* | Slot 2\* |
+| **9** | Slot 9 | Slot 3\* | Slot 1\* | Slot 3\* |
+| **Delay** | 0 ms | 4 ms | 2 ms | 4 ms |
+
+An asterisk (*) marks a slot in the next frame. K<sub>0</sub>=0, K<sub>2</sub>=2 and K<sub>2</sub>=4 are the patent's values. K<sub>1</sub>=4 and the K<sub>0</sub>=1 case in the diagram are examples.
+
+- **K<sub>0</sub>=0** puts the PDCCH and the PDSCH in the same slot. K<sub>0</sub>=1 would move the PDSCH to the next slot.
+- **K<sub>1</sub>=4** sends each HARQ-ACK 4 ms after its PDSCH, so every uplink slot answers exactly one downlink slot.
+- **K<sub>2</sub>=2 and K<sub>2</sub>=4** can be used at the same time. Each uplink slot can then carry a PUSCH granted 2 slots earlier and a PUSCH granted 4 slots earlier.
 
 ### TDD frame
 

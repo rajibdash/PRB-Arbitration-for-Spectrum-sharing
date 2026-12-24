@@ -4,6 +4,7 @@
 
 - [Abstract](#abstract)
 - [Figures](#figures) (FIGS. 1–13)
+- [Slot offsets K0, K1 and K2](#slot-offsets-k0-k1-and-k2)
 - [Technical field](#technical-field)
 - [Background](#background)
 - [Summary](#summary)
@@ -55,6 +56,63 @@ Each figure appears next to the paragraph that describes it. Select a figure num
 
 ---
 
+## Slot Offsets K0, K1 and K2
+
+> **Note:** This section was added as an explanation and is not part of the patent. The patent defines K<sub>0</sub> and K<sub>2</sub> in [0012]. It never mentions K<sub>1</sub>, so K<sub>1</sub> is described here from the 3GPP NR specifications.
+
+In NR, the base station uses the PDCCH to tell a device when to receive or send data. A slot offset is the number of slots between two linked transmissions. K<sub>0</sub> and K<sub>2</sub> are counted from the PDCCH, and K<sub>1</sub> is counted from the PDSCH.
+
+<p align="center">
+  <img src="figures/slot-offsets.svg" alt="Slot timeline. Downlink: PDCCH and PDSCH in slot n (K0 = 0), HARQ-ACK on PUCCH in slot n+4 (K1 = 4, example). Uplink: PDCCH grant in slot n, PUSCH in slot n+2 (K2 = 2) or slot n+4 (K2 = 4)" width="760">
+  <br>
+  <b>Slot offsets on a timeline.</b> K<sub>0</sub> and K<sub>2</sub> use the patent's values; K<sub>1</sub>=4 is only an example
+</p>
+
+| Offset | Counted from | Counted to | Used for | Value in the patent | Range in 3GPP NR |
+|---|---|---|---|---|---|
+| **K<sub>0</sub>** | PDCCH (DL assignment) | PDSCH (DL data) | Receiving downlink data | 0 | 0 to 32 |
+| **K<sub>1</sub>** | PDSCH (DL data) | HARQ-ACK, usually on the PUCCH | Confirming downlink data | Not mentioned | 0 to 15 |
+| **K<sub>2</sub>** | PDCCH (UL grant) | PUSCH (UL data) | Sending uplink data | 2 or 4 | 0 to 32 |
+
+*The ranges are the basic RRC parameters `k0`, `dl-DataToUL-ACK` and `k2` in 3GPP TS 38.331. Later releases add extended ranges.*
+
+**K<sub>0</sub>: from downlink assignment to downlink data**
+
+- If the PDCCH is in slot n, the PDSCH is in slot n + K<sub>0</sub>.
+- The patent assumes K<sub>0</sub>=0, so the assignment and the data are in the same slot ([0014], [0072]).
+
+**K<sub>1</sub>: from downlink data to its acknowledgement**
+
+- If the PDSCH is in slot m, the device reports in slot m + K<sub>1</sub> whether it decoded the data. The report is called HARQ-ACK.
+- Measured from the PDCCH in slot n, the report is therefore in slot n + K<sub>0</sub> + K<sub>1</sub>.
+- The report uses uplink resources, but the patent does not discuss K<sub>1</sub> or include it in its arbitration timing.
+
+**K<sub>2</sub>: from uplink grant to uplink data**
+
+- If the PDCCH is in slot n, the PUSCH is in slot n + K<sub>2</sub>.
+- The patent uses K<sub>2</sub>=2 for regular user traffic and K<sub>2</sub>=4 for aperiodic CSI reports ([0015]).
+- LTE has no parameter called K<sub>2</sub>, but its uplink grant is also sent 4 subframes before the PUSCH, so the patent treats K<sub>2</sub>=4 as common to NR and LTE ([0015], [0074]).
+
+**Why K<sub>2</sub> matters for resource arbitration**
+
+The PUSCH in subframe n+6 can be reached in two ways, as shown in [FIG. 6](#fig-6):
+
+| Step | K<sub>2</sub>=4 | K<sub>2</sub>=2 |
+|---|---|---|
+| UL resource arbitration for the PUSCH | n−1 | n−1 (shared with K<sub>2</sub>=4) |
+| DL resource arbitration for the PDCCH | n−1 | n+1 |
+| Scheduling | n | n+2 |
+| PDCCH with the UL grant | n+2 | n+4 |
+| PUSCH | n+6 | n+6 |
+
+- With K<sub>2</sub>=4, NR needs DL and UL resources in the **same** arbitration subframe ([0081]).
+- With K<sub>2</sub>=2, NR needs DL resources **2 subframes after** the UL arbitration ([0083]). That gap is the difference between the two K<sub>2</sub> values, 4 − 2 = 2.
+- This is why the DL pattern follows the UL pattern with a delay of 2 subframes in [FIGS. 7](#fig-7) to [13](#fig-13).
+
+The patent counts these offsets in subframes. That matches slots when the NR subcarrier spacing is 15 kHz, where one slot lasts 1 ms, the same as one subframe.
+
+---
+
 ## Technical Field
 
 **[0001]** Wireless communication and in particular, to radio resource arbitration for spectrum sharing.
@@ -96,6 +154,8 @@ Each figure appears next to the paragraph that describes it. Select a figure num
 **[0011]** For spectrum sharing, the resource blocks (RBs) in the same spectrum are shared between LTE and NR. The RBs can be divided based at least in part on estimated demand from LTE and NR, and this is referred to as resource arbitration. The resource arbitration needs to be done for both downlink (DL) and uplink (UL).
 
 **[0012]** For NR PDSCH transmission, NR introduces a slot offset, K<sub>0</sub>, which is the offset in terms of slot between the DL assignment that schedule the PDSCH and the actual PDSCH transmission. Similarly, there is a slot offset for PUSCH transmission, K<sub>2</sub>, which is the offset in terms of slot between the UL grant that schedule the PUSCH and the actual PUSCH transmission.
+
+> **Note:** [Slot offsets K0, K1 and K2](#slot-offsets-k0-k1-and-k2) explains these offsets with a timeline.
 
 **[0013]** For spectrum sharing, one solution is to perform resource arbitration one subframe before the scheduling. Then ,NR and LTE schedulers can perform scheduling independently with the resource blocks (RBs) assigned by resource arbitration. The first two orthogonal frequency division multiplexed (OFDM) symbols are always reserved for the LTE PDCCH. The third OFDM symbol can be given to the LTE PDCCH or the NR PDCCH depending on the DL resource arbitration. When the third symbol is also given to LTE, then LTE can use up to 3 symbols for the PDCCH. If the third symbol is not given to LTE, the NR PDCCH can use the symbol for all RBs or only certain RBs. The DL RBs assigned to NR include RBs intended for both the NR PDSCH and the NR PDCCH. The DL RBs assigned to LTE include only RBs intended for the LTE PDSCH.
 

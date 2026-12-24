@@ -1,0 +1,349 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1062" width="1000" height="1062" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Overview of radio resource arbitration between LTE and NR</title>
+<defs><marker id="a1f5fa8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f5fa8"/></marker></defs>
+<rect width="1000" height="1062" fill="#fff"/>
+<rect x="10" y="10" width="480" height="338" rx="10" fill="#fff" stroke="#c5ced8" stroke-width="1.5"/>
+<circle cx="40" cy="41" r="15" fill="#1b2733"/>
+<text x="40" y="47" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="65" y="48" font-size="20" fill="#1b2733" font-weight="700" text-anchor="start">Share one spectrum every subframe</text>
+<rect x="62" y="78" width="50" height="190" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.5"/>
+<text x="87" y="179" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">NR</text>
+<rect x="112" y="78" width="50" height="57" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.5"/>
+<rect x="112" y="135" width="50" height="133" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.5"/>
+<text x="137" y="112.5" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">NR</text>
+<text x="137" y="207.5" font-size="16" fill="#7a4a08" font-weight="700" text-anchor="middle">LTE</text>
+<rect x="162" y="78" width="50" height="190" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.5"/>
+<text x="187" y="179" font-size="16" fill="#7a4a08" font-weight="700" text-anchor="middle">LTE</text>
+<rect x="212" y="78" width="50" height="114" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.5"/>
+<rect x="212" y="192" width="50" height="76" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.5"/>
+<text x="237" y="141" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">NR</text>
+<text x="237" y="236" font-size="16" fill="#7a4a08" font-weight="700" text-anchor="middle">LTE</text>
+<rect x="262" y="78" width="50" height="190" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.5"/>
+<text x="287" y="179" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">NR</text>
+<rect x="312" y="78" width="50" height="190" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.5"/>
+<text x="337" y="179" font-size="16" fill="#7a4a08" font-weight="700" text-anchor="middle">LTE</text>
+<rect x="362" y="78" width="50" height="85.5" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.5"/>
+<rect x="362" y="163.5" width="50" height="104.5" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.5"/>
+<text x="387" y="126.75" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">NR</text>
+<text x="387" y="221.75" font-size="16" fill="#7a4a08" font-weight="700" text-anchor="middle">LTE</text>
+<rect x="412" y="78" width="50" height="133" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.5"/>
+<rect x="412" y="211" width="50" height="57" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.5"/>
+<text x="437" y="150.5" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">NR</text>
+<text x="437" y="245.5" font-size="16" fill="#7a4a08" font-weight="700" text-anchor="middle">LTE</text>
+<text transform="translate(44 173.0) rotate(-90)" font-size="16" fill="#5b6875" text-anchor="middle">Frequency</text>
+<text x="262" y="292" font-size="16" fill="#5b6875" font-weight="400" text-anchor="middle">Time: one column is one 1 ms subframe</text>
+<text x="262" y="320" font-size="16" fill="#1b2733" font-weight="400" text-anchor="middle">Example split between LTE and NR</text>
+<rect x="510" y="10" width="480" height="338" rx="10" fill="#fff" stroke="#c5ced8" stroke-width="1.5"/>
+<circle cx="540" cy="41" r="15" fill="#1b2733"/>
+<text x="540" y="47" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="565" y="48" font-size="20" fill="#1b2733" font-weight="700" text-anchor="start">Choose who has priority</text>
+<text x="530" y="76" font-size="16" fill="#5b6875" font-weight="400" text-anchor="start">Preferred split when both RATs have enough demand:</text>
+<text x="530" y="113" font-size="16" fill="#1b2733" font-weight="700" text-anchor="start">NR:LTE = 1:1</text>
+<text x="530" y="133" font-size="16" fill="#5b6875" font-weight="400" text-anchor="start">pattern 1:1</text>
+<rect x="665" y="96" width="37" height="38" rx="3" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.5"/>
+<text x="683.5" y="121" font-size="15" fill="#1f5fa8" font-weight="700" text-anchor="middle">NR</text>
+<rect x="704" y="96" width="37" height="38" rx="3" fill="#f8cf95" stroke="#b8741a" stroke-width="1.5"/>
+<text x="722.5" y="121" font-size="15" fill="#7a4a08" font-weight="700" text-anchor="middle">LTE</text>
+<rect x="743" y="96" width="37" height="38" rx="3" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.5"/>
+<text x="761.5" y="121" font-size="15" fill="#1f5fa8" font-weight="700" text-anchor="middle">NR</text>
+<rect x="782" y="96" width="37" height="38" rx="3" fill="#f8cf95" stroke="#b8741a" stroke-width="1.5"/>
+<text x="800.5" y="121" font-size="15" fill="#7a4a08" font-weight="700" text-anchor="middle">LTE</text>
+<rect x="821" y="96" width="37" height="38" rx="3" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.5"/>
+<text x="839.5" y="121" font-size="15" fill="#1f5fa8" font-weight="700" text-anchor="middle">NR</text>
+<rect x="860" y="96" width="37" height="38" rx="3" fill="#f8cf95" stroke="#b8741a" stroke-width="1.5"/>
+<text x="878.5" y="121" font-size="15" fill="#7a4a08" font-weight="700" text-anchor="middle">LTE</text>
+<rect x="899" y="96" width="37" height="38" rx="3" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.5"/>
+<text x="917.5" y="121" font-size="15" fill="#1f5fa8" font-weight="700" text-anchor="middle">NR</text>
+<rect x="938" y="96" width="37" height="38" rx="3" fill="#f8cf95" stroke="#b8741a" stroke-width="1.5"/>
+<text x="956.5" y="121" font-size="15" fill="#7a4a08" font-weight="700" text-anchor="middle">LTE</text>
+<text x="530" y="171" font-size="16" fill="#1b2733" font-weight="700" text-anchor="start">NR:LTE = 1:3</text>
+<text x="530" y="191" font-size="16" fill="#5b6875" font-weight="400" text-anchor="start">pattern 1:1:1:5</text>
+<rect x="665" y="154" width="37" height="38" rx="3" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.5"/>
+<text x="683.5" y="179" font-size="15" fill="#1f5fa8" font-weight="700" text-anchor="middle">NR</text>
+<rect x="704" y="154" width="37" height="38" rx="3" fill="#f8cf95" stroke="#b8741a" stroke-width="1.5"/>
+<text x="722.5" y="179" font-size="15" fill="#7a4a08" font-weight="700" text-anchor="middle">LTE</text>
+<rect x="743" y="154" width="37" height="38" rx="3" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.5"/>
+<text x="761.5" y="179" font-size="15" fill="#1f5fa8" font-weight="700" text-anchor="middle">NR</text>
+<rect x="782" y="154" width="37" height="38" rx="3" fill="#f8cf95" stroke="#b8741a" stroke-width="1.5"/>
+<text x="800.5" y="179" font-size="15" fill="#7a4a08" font-weight="700" text-anchor="middle">LTE</text>
+<rect x="821" y="154" width="37" height="38" rx="3" fill="#f8cf95" stroke="#b8741a" stroke-width="1.5"/>
+<text x="839.5" y="179" font-size="15" fill="#7a4a08" font-weight="700" text-anchor="middle">LTE</text>
+<rect x="860" y="154" width="37" height="38" rx="3" fill="#f8cf95" stroke="#b8741a" stroke-width="1.5"/>
+<text x="878.5" y="179" font-size="15" fill="#7a4a08" font-weight="700" text-anchor="middle">LTE</text>
+<rect x="899" y="154" width="37" height="38" rx="3" fill="#f8cf95" stroke="#b8741a" stroke-width="1.5"/>
+<text x="917.5" y="179" font-size="15" fill="#7a4a08" font-weight="700" text-anchor="middle">LTE</text>
+<rect x="938" y="154" width="37" height="38" rx="3" fill="#f8cf95" stroke="#b8741a" stroke-width="1.5"/>
+<text x="956.5" y="179" font-size="15" fill="#7a4a08" font-weight="700" text-anchor="middle">LTE</text>
+<text x="530" y="229" font-size="16" fill="#1b2733" font-weight="700" text-anchor="start">NR:LTE = 3:1</text>
+<text x="530" y="249" font-size="16" fill="#5b6875" font-weight="400" text-anchor="start">pattern 3:1</text>
+<rect x="665" y="212" width="37" height="38" rx="3" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.5"/>
+<text x="683.5" y="237" font-size="15" fill="#1f5fa8" font-weight="700" text-anchor="middle">NR</text>
+<rect x="704" y="212" width="37" height="38" rx="3" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.5"/>
+<text x="722.5" y="237" font-size="15" fill="#1f5fa8" font-weight="700" text-anchor="middle">NR</text>
+<rect x="743" y="212" width="37" height="38" rx="3" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.5"/>
+<text x="761.5" y="237" font-size="15" fill="#1f5fa8" font-weight="700" text-anchor="middle">NR</text>
+<rect x="782" y="212" width="37" height="38" rx="3" fill="#f8cf95" stroke="#b8741a" stroke-width="1.5"/>
+<text x="800.5" y="237" font-size="15" fill="#7a4a08" font-weight="700" text-anchor="middle">LTE</text>
+<rect x="821" y="212" width="37" height="38" rx="3" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.5"/>
+<text x="839.5" y="237" font-size="15" fill="#1f5fa8" font-weight="700" text-anchor="middle">NR</text>
+<rect x="860" y="212" width="37" height="38" rx="3" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.5"/>
+<text x="878.5" y="237" font-size="15" fill="#1f5fa8" font-weight="700" text-anchor="middle">NR</text>
+<rect x="899" y="212" width="37" height="38" rx="3" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.5"/>
+<text x="917.5" y="237" font-size="15" fill="#1f5fa8" font-weight="700" text-anchor="middle">NR</text>
+<rect x="938" y="212" width="37" height="38" rx="3" fill="#f8cf95" stroke="#b8741a" stroke-width="1.5"/>
+<text x="956.5" y="237" font-size="15" fill="#7a4a08" font-weight="700" text-anchor="middle">LTE</text>
+<text x="530" y="284" font-size="16" fill="#1b2733" font-weight="400" text-anchor="start">In general: 1:n uses 1:1:1:2n−1, and n:1 uses n:1 (n &gt; 1).</text>
+<text x="530" y="308" font-size="16" fill="#1b2733" font-weight="400" text-anchor="start">Resources one RAT does not need go to the other.</text>
+<text x="530" y="332" font-size="16" fill="#1b2733" font-weight="400" text-anchor="start">The DL pattern follows the UL pattern 2 subframes later.</text>
+<rect x="10" y="364" width="980" height="268" rx="10" fill="#fff" stroke="#c5ced8" stroke-width="1.5"/>
+<circle cx="40" cy="395" r="15" fill="#1b2733"/>
+<text x="40" y="401" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="65" y="402" font-size="20" fill="#1b2733" font-weight="700" text-anchor="start">Arbitrate, schedule, grant, then transmit</text>
+<rect x="130" y="416" width="105" height="28" rx="0" fill="#f3f5f8" stroke="#c5ced8" stroke-width="1"/>
+<text x="182.5" y="436" font-size="16" fill="#1b2733" font-weight="700" text-anchor="middle">n−1</text>
+<rect x="235" y="416" width="105" height="28" rx="0" fill="#f3f5f8" stroke="#c5ced8" stroke-width="1"/>
+<text x="287.5" y="436" font-size="16" fill="#1b2733" font-weight="700" text-anchor="middle">n</text>
+<rect x="340" y="416" width="105" height="28" rx="0" fill="#f3f5f8" stroke="#c5ced8" stroke-width="1"/>
+<text x="392.5" y="436" font-size="16" fill="#1b2733" font-weight="700" text-anchor="middle">n+1</text>
+<rect x="445" y="416" width="105" height="28" rx="0" fill="#f3f5f8" stroke="#c5ced8" stroke-width="1"/>
+<text x="497.5" y="436" font-size="16" fill="#1b2733" font-weight="700" text-anchor="middle">n+2</text>
+<rect x="550" y="416" width="105" height="28" rx="0" fill="#f3f5f8" stroke="#c5ced8" stroke-width="1"/>
+<text x="602.5" y="436" font-size="16" fill="#1b2733" font-weight="700" text-anchor="middle">n+3</text>
+<rect x="655" y="416" width="105" height="28" rx="0" fill="#f3f5f8" stroke="#c5ced8" stroke-width="1"/>
+<text x="707.5" y="436" font-size="16" fill="#1b2733" font-weight="700" text-anchor="middle">n+4</text>
+<rect x="760" y="416" width="105" height="28" rx="0" fill="#f3f5f8" stroke="#c5ced8" stroke-width="1"/>
+<text x="812.5" y="436" font-size="16" fill="#1b2733" font-weight="700" text-anchor="middle">n+5</text>
+<rect x="865" y="416" width="105" height="28" rx="0" fill="#f3f5f8" stroke="#c5ced8" stroke-width="1"/>
+<text x="917.5" y="436" font-size="16" fill="#1b2733" font-weight="700" text-anchor="middle">n+6</text>
+<text x="118" y="436" font-size="16" fill="#5b6875" font-weight="400" text-anchor="end">Subframe</text>
+<text x="118" y="495" font-size="17" fill="#1b2733" font-weight="700" text-anchor="end">K<tspan dy="4" font-size="12">2</tspan><tspan dy="-4">&#8203;</tspan> = 4</text>
+<rect x="134" y="464" width="97" height="50" rx="5" fill="#e9edf2" stroke="#5b6875" stroke-width="1.5"/>
+<text x="182.5" y="485.5" font-size="16" fill="#1b2733" font-weight="700" text-anchor="middle">DL and UL</text>
+<text x="182.5" y="504.5" font-size="16" fill="#1b2733" font-weight="700" text-anchor="middle">arbitration</text>
+<rect x="239" y="464" width="97" height="50" rx="5" fill="#e9edf2" stroke="#5b6875" stroke-width="1.5"/>
+<text x="287.5" y="495" font-size="16" fill="#1b2733" font-weight="700" text-anchor="middle">Scheduler</text>
+<rect x="449" y="464" width="97" height="50" rx="5" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.5"/>
+<text x="497.5" y="485.5" font-size="16" fill="#1b2733" font-weight="700" text-anchor="middle">PDCCH</text>
+<text x="497.5" y="504.5" font-size="16" fill="#1b2733" font-weight="700" text-anchor="middle">UL grant</text>
+<rect x="869" y="464" width="97" height="50" rx="5" fill="#d5efe0" stroke="#2a7d55" stroke-width="1.5"/>
+<text x="917.5" y="495" font-size="16" fill="#1b2733" font-weight="700" text-anchor="middle">PUSCH</text>
+<path d="M548 494H866" stroke="#1f5fa8" stroke-width="2.2" fill="none" marker-end="url(#a1f5fa8)"/>
+<text x="707.5" y="484" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">K<tspan dy="4" font-size="12">2</tspan><tspan dy="-4">&#8203;</tspan> = 4</text>
+<text x="118" y="573" font-size="17" fill="#1b2733" font-weight="700" text-anchor="end">K<tspan dy="4" font-size="12">2</tspan><tspan dy="-4">&#8203;</tspan> = 2</text>
+<rect x="134" y="542" width="97" height="50" rx="5" fill="#e9edf2" stroke="#5b6875" stroke-width="1.5"/>
+<text x="182.5" y="563.5" font-size="16" fill="#1b2733" font-weight="700" text-anchor="middle">UL</text>
+<text x="182.5" y="582.5" font-size="16" fill="#1b2733" font-weight="700" text-anchor="middle">arbitration</text>
+<rect x="344" y="542" width="97" height="50" rx="5" fill="#e9edf2" stroke="#5b6875" stroke-width="1.5"/>
+<text x="392.5" y="563.5" font-size="16" fill="#1b2733" font-weight="700" text-anchor="middle">DL</text>
+<text x="392.5" y="582.5" font-size="16" fill="#1b2733" font-weight="700" text-anchor="middle">arbitration</text>
+<rect x="449" y="542" width="97" height="50" rx="5" fill="#e9edf2" stroke="#5b6875" stroke-width="1.5"/>
+<text x="497.5" y="573" font-size="16" fill="#1b2733" font-weight="700" text-anchor="middle">Scheduler</text>
+<rect x="659" y="542" width="97" height="50" rx="5" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.5"/>
+<text x="707.5" y="563.5" font-size="16" fill="#1b2733" font-weight="700" text-anchor="middle">PDCCH</text>
+<text x="707.5" y="582.5" font-size="16" fill="#1b2733" font-weight="700" text-anchor="middle">UL grant</text>
+<rect x="869" y="542" width="97" height="50" rx="5" fill="#d5efe0" stroke="#2a7d55" stroke-width="1.5"/>
+<text x="917.5" y="573" font-size="16" fill="#1b2733" font-weight="700" text-anchor="middle">PUSCH</text>
+<path d="M758 572H866" stroke="#1f5fa8" stroke-width="2.2" fill="none" marker-end="url(#a1f5fa8)"/>
+<text x="812.5" y="562" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">K<tspan dy="4" font-size="12">2</tspan><tspan dy="-4">&#8203;</tspan> = 2</text>
+<text x="500" y="618" font-size="16" fill="#1b2733" font-weight="400" text-anchor="middle">One UL arbitration covers both: NR demand for K<tspan dy="4" font-size="12">2</tspan><tspan dy="-4">&#8203;</tspan> = 2 and K<tspan dy="4" font-size="12">2</tspan><tspan dy="-4">&#8203;</tspan> = 4, 7 subframes before the PUSCH.</text>
+<rect x="10" y="648" width="980" height="404" rx="10" fill="#fff" stroke="#c5ced8" stroke-width="1.5"/>
+<circle cx="40" cy="679" r="15" fill="#1b2733"/>
+<text x="40" y="685" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<text x="65" y="686" font-size="20" fill="#1b2733" font-weight="700" text-anchor="start">Slot offsets in FDD and TDD frames (10 ms)</text>
+<text x="30" y="714" font-size="17" fill="#1b2733" font-weight="400" text-anchor="start"><tspan font-weight="700">K<tspan dy="4" font-size="12">0</tspan><tspan dy="-4">&#8203;</tspan></tspan>: PDCCH to PDSCH</text>
+<text x="290" y="714" font-size="17" fill="#1b2733" font-weight="400" text-anchor="start"><tspan font-weight="700">K<tspan dy="4" font-size="12">1</tspan><tspan dy="-4">&#8203;</tspan></tspan>: PDSCH to HARQ-ACK</text>
+<text x="590" y="714" font-size="17" fill="#1b2733" font-weight="400" text-anchor="start"><tspan font-weight="700">K<tspan dy="4" font-size="12">2</tspan><tspan dy="-4">&#8203;</tspan></tspan>: PDCCH to PUSCH</text>
+<text x="756" y="746" font-size="16" fill="#5b6875" font-weight="400" text-anchor="start">Offsets in slots</text>
+<text x="170" y="746" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">0</text>
+<text x="230" y="746" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">1</text>
+<text x="290" y="746" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">2</text>
+<text x="350" y="746" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">3</text>
+<text x="410" y="746" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">4</text>
+<text x="470" y="746" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">5</text>
+<text x="530" y="746" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">6</text>
+<text x="590" y="746" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">7</text>
+<text x="650" y="746" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">8</text>
+<text x="710" y="746" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">9</text>
+<rect x="140" y="753" width="60" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="170" y="775" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="200" y="753" width="60" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="230" y="775" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="260" y="753" width="60" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="290" y="775" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="320" y="753" width="60" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="350" y="775" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="380" y="753" width="60" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="410" y="775" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="440" y="753" width="60" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="470" y="775" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="500" y="753" width="60" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="530" y="775" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="560" y="753" width="60" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="590" y="775" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="620" y="753" width="60" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="650" y="775" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="680" y="753" width="60" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="710" y="775" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="140" y="787" width="60" height="32" rx="0" fill="#d5efe0" stroke="#2a7d55" stroke-width="1.2"/>
+<text x="170" y="809" font-size="16" fill="#2a7d55" font-weight="700" text-anchor="middle">U</text>
+<rect x="200" y="787" width="60" height="32" rx="0" fill="#d5efe0" stroke="#2a7d55" stroke-width="1.2"/>
+<text x="230" y="809" font-size="16" fill="#2a7d55" font-weight="700" text-anchor="middle">U</text>
+<rect x="260" y="787" width="60" height="32" rx="0" fill="#d5efe0" stroke="#2a7d55" stroke-width="1.2"/>
+<text x="290" y="809" font-size="16" fill="#2a7d55" font-weight="700" text-anchor="middle">U</text>
+<rect x="320" y="787" width="60" height="32" rx="0" fill="#d5efe0" stroke="#2a7d55" stroke-width="1.2"/>
+<text x="350" y="809" font-size="16" fill="#2a7d55" font-weight="700" text-anchor="middle">U</text>
+<rect x="380" y="787" width="60" height="32" rx="0" fill="#d5efe0" stroke="#2a7d55" stroke-width="1.2"/>
+<text x="410" y="809" font-size="16" fill="#2a7d55" font-weight="700" text-anchor="middle">U</text>
+<rect x="440" y="787" width="60" height="32" rx="0" fill="#d5efe0" stroke="#2a7d55" stroke-width="1.2"/>
+<text x="470" y="809" font-size="16" fill="#2a7d55" font-weight="700" text-anchor="middle">U</text>
+<rect x="500" y="787" width="60" height="32" rx="0" fill="#d5efe0" stroke="#2a7d55" stroke-width="1.2"/>
+<text x="530" y="809" font-size="16" fill="#2a7d55" font-weight="700" text-anchor="middle">U</text>
+<rect x="560" y="787" width="60" height="32" rx="0" fill="#d5efe0" stroke="#2a7d55" stroke-width="1.2"/>
+<text x="590" y="809" font-size="16" fill="#2a7d55" font-weight="700" text-anchor="middle">U</text>
+<rect x="620" y="787" width="60" height="32" rx="0" fill="#d5efe0" stroke="#2a7d55" stroke-width="1.2"/>
+<text x="650" y="809" font-size="16" fill="#2a7d55" font-weight="700" text-anchor="middle">U</text>
+<rect x="680" y="787" width="60" height="32" rx="0" fill="#d5efe0" stroke="#2a7d55" stroke-width="1.2"/>
+<text x="710" y="809" font-size="16" fill="#2a7d55" font-weight="700" text-anchor="middle">U</text>
+<text x="30" y="782" font-size="17" fill="#1b2733" font-weight="700" text-anchor="start">FDD</text>
+<text x="30" y="802" font-size="16" fill="#5b6875" font-weight="400" text-anchor="start">15 kHz</text>
+<text x="132" y="775" font-size="14" fill="#5b6875" font-weight="400" text-anchor="end">DL</text>
+<text x="132" y="809" font-size="14" fill="#5b6875" font-weight="400" text-anchor="end">UL</text>
+<text x="756" y="772" font-size="16" fill="#1b2733" font-weight="400" text-anchor="start">K<tspan dy="4" font-size="12">0</tspan><tspan dy="-4">&#8203;</tspan> = 0, K<tspan dy="4" font-size="12">1</tspan><tspan dy="-4">&#8203;</tspan> = 4</text>
+<text x="756" y="794" font-size="16" fill="#1b2733" font-weight="400" text-anchor="start">K<tspan dy="4" font-size="12">2</tspan><tspan dy="-4">&#8203;</tspan> = 2 or 4, any slot</text>
+<text x="155" y="850" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">0</text>
+<text x="185" y="850" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">1</text>
+<text x="215" y="850" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">2</text>
+<text x="245" y="850" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">3</text>
+<text x="275" y="850" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">4</text>
+<text x="305" y="850" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">5</text>
+<text x="335" y="850" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">6</text>
+<text x="365" y="850" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">7</text>
+<text x="395" y="850" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">8</text>
+<text x="425" y="850" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">9</text>
+<text x="455" y="850" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">10</text>
+<text x="485" y="850" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">11</text>
+<text x="515" y="850" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">12</text>
+<text x="545" y="850" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">13</text>
+<text x="575" y="850" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">14</text>
+<text x="605" y="850" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">15</text>
+<text x="635" y="850" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">16</text>
+<text x="665" y="850" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">17</text>
+<text x="695" y="850" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">18</text>
+<text x="725" y="850" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">19</text>
+<rect x="140" y="857" width="30" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="155" y="879" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="170" y="857" width="30" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="185" y="879" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="200" y="857" width="30" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="215" y="879" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="230" y="857" width="30" height="32" rx="0" fill="#fff3c4" stroke="#a07800" stroke-width="1.2"/>
+<text x="245" y="879" font-size="16" fill="#6b4f00" font-weight="700" text-anchor="middle">S</text>
+<rect x="260" y="857" width="30" height="32" rx="0" fill="#d5efe0" stroke="#2a7d55" stroke-width="1.2"/>
+<text x="275" y="879" font-size="16" fill="#2a7d55" font-weight="700" text-anchor="middle">U</text>
+<rect x="290" y="857" width="30" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="305" y="879" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="320" y="857" width="30" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="335" y="879" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="350" y="857" width="30" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="365" y="879" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="380" y="857" width="30" height="32" rx="0" fill="#fff3c4" stroke="#a07800" stroke-width="1.2"/>
+<text x="395" y="879" font-size="16" fill="#6b4f00" font-weight="700" text-anchor="middle">S</text>
+<rect x="410" y="857" width="30" height="32" rx="0" fill="#d5efe0" stroke="#2a7d55" stroke-width="1.2"/>
+<text x="425" y="879" font-size="16" fill="#2a7d55" font-weight="700" text-anchor="middle">U</text>
+<rect x="440" y="857" width="30" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="455" y="879" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="470" y="857" width="30" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="485" y="879" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="500" y="857" width="30" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="515" y="879" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="530" y="857" width="30" height="32" rx="0" fill="#fff3c4" stroke="#a07800" stroke-width="1.2"/>
+<text x="545" y="879" font-size="16" fill="#6b4f00" font-weight="700" text-anchor="middle">S</text>
+<rect x="560" y="857" width="30" height="32" rx="0" fill="#d5efe0" stroke="#2a7d55" stroke-width="1.2"/>
+<text x="575" y="879" font-size="16" fill="#2a7d55" font-weight="700" text-anchor="middle">U</text>
+<rect x="590" y="857" width="30" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="605" y="879" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="620" y="857" width="30" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="635" y="879" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="650" y="857" width="30" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="665" y="879" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="680" y="857" width="30" height="32" rx="0" fill="#fff3c4" stroke="#a07800" stroke-width="1.2"/>
+<text x="695" y="879" font-size="16" fill="#6b4f00" font-weight="700" text-anchor="middle">S</text>
+<rect x="710" y="857" width="30" height="32" rx="0" fill="#d5efe0" stroke="#2a7d55" stroke-width="1.2"/>
+<text x="725" y="879" font-size="16" fill="#2a7d55" font-weight="700" text-anchor="middle">U</text>
+<text x="30" y="868" font-size="17" fill="#1b2733" font-weight="700" text-anchor="start">TDD 02</text>
+<text x="30" y="888" font-size="16" fill="#5b6875" font-weight="400" text-anchor="start">30 kHz</text>
+<text x="756" y="868" font-size="16" fill="#1b2733" font-weight="400" text-anchor="start">K<tspan dy="4" font-size="12">0</tspan><tspan dy="-4">&#8203;</tspan> = 0, K<tspan dy="4" font-size="12">1</tspan><tspan dy="-4">&#8203;</tspan> = 1 to 4</text>
+<text x="756" y="890" font-size="16" fill="#1b2733" font-weight="400" text-anchor="start">Large K<tspan dy="4" font-size="12">2</tspan><tspan dy="-4">&#8203;</tspan> = 6 to 9</text>
+<text x="155" y="921" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">0</text>
+<text x="185" y="921" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">1</text>
+<text x="215" y="921" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">2</text>
+<text x="245" y="921" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">3</text>
+<text x="275" y="921" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">4</text>
+<text x="305" y="921" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">5</text>
+<text x="335" y="921" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">6</text>
+<text x="365" y="921" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">7</text>
+<text x="395" y="921" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">8</text>
+<text x="425" y="921" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">9</text>
+<text x="455" y="921" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">10</text>
+<text x="485" y="921" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">11</text>
+<text x="515" y="921" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">12</text>
+<text x="545" y="921" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">13</text>
+<text x="575" y="921" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">14</text>
+<text x="605" y="921" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">15</text>
+<text x="635" y="921" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">16</text>
+<text x="665" y="921" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">17</text>
+<text x="695" y="921" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">18</text>
+<text x="725" y="921" font-size="14" fill="#5b6875" font-weight="400" text-anchor="middle">19</text>
+<rect x="140" y="928" width="30" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="155" y="950" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="170" y="928" width="30" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="185" y="950" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="200" y="928" width="30" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="215" y="950" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="230" y="928" width="30" height="32" rx="0" fill="#fff3c4" stroke="#a07800" stroke-width="1.2"/>
+<text x="245" y="950" font-size="16" fill="#6b4f00" font-weight="700" text-anchor="middle">S</text>
+<rect x="260" y="928" width="30" height="32" rx="0" fill="#d5efe0" stroke="#2a7d55" stroke-width="1.2"/>
+<text x="275" y="950" font-size="16" fill="#2a7d55" font-weight="700" text-anchor="middle">U</text>
+<rect x="290" y="928" width="30" height="32" rx="0" fill="#d5efe0" stroke="#2a7d55" stroke-width="1.2"/>
+<text x="305" y="950" font-size="16" fill="#2a7d55" font-weight="700" text-anchor="middle">U</text>
+<rect x="320" y="928" width="30" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="335" y="950" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="350" y="928" width="30" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="365" y="950" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="380" y="928" width="30" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="395" y="950" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="410" y="928" width="30" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="425" y="950" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="440" y="928" width="30" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="455" y="950" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="470" y="928" width="30" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="485" y="950" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="500" y="928" width="30" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="515" y="950" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="530" y="928" width="30" height="32" rx="0" fill="#fff3c4" stroke="#a07800" stroke-width="1.2"/>
+<text x="545" y="950" font-size="16" fill="#6b4f00" font-weight="700" text-anchor="middle">S</text>
+<rect x="560" y="928" width="30" height="32" rx="0" fill="#d5efe0" stroke="#2a7d55" stroke-width="1.2"/>
+<text x="575" y="950" font-size="16" fill="#2a7d55" font-weight="700" text-anchor="middle">U</text>
+<rect x="590" y="928" width="30" height="32" rx="0" fill="#d5efe0" stroke="#2a7d55" stroke-width="1.2"/>
+<text x="605" y="950" font-size="16" fill="#2a7d55" font-weight="700" text-anchor="middle">U</text>
+<rect x="620" y="928" width="30" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="635" y="950" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="650" y="928" width="30" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="665" y="950" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="680" y="928" width="30" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="695" y="950" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<rect x="710" y="928" width="30" height="32" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="725" y="950" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="middle">D</text>
+<text x="30" y="939" font-size="17" fill="#1b2733" font-weight="700" text-anchor="start">TDD 04</text>
+<text x="30" y="959" font-size="16" fill="#5b6875" font-weight="400" text-anchor="start">30 kHz</text>
+<text x="756" y="939" font-size="16" fill="#1b2733" font-weight="400" text-anchor="start">K<tspan dy="4" font-size="12">0</tspan><tspan dy="-4">&#8203;</tspan> = 0, K<tspan dy="4" font-size="12">1</tspan><tspan dy="-4">&#8203;</tspan> = 1 to 8</text>
+<text x="756" y="961" font-size="16" fill="#1b2733" font-weight="400" text-anchor="start">Large K<tspan dy="4" font-size="12">2</tspan><tspan dy="-4">&#8203;</tspan> = 11 to 19</text>
+<rect x="30" y="979" width="20" height="20" rx="3" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.5"/>
+<text x="58" y="995" font-size="16" fill="#1b2733" font-weight="400" text-anchor="start">Downlink (D)</text>
+<rect x="180" y="979" width="20" height="20" rx="3" fill="#fff3c4" stroke="#a07800" stroke-width="1.5"/>
+<text x="208" y="995" font-size="16" fill="#1b2733" font-weight="400" text-anchor="start">Special (S)</text>
+<rect x="320" y="979" width="20" height="20" rx="3" fill="#d5efe0" stroke="#2a7d55" stroke-width="1.5"/>
+<text x="348" y="995" font-size="16" fill="#1b2733" font-weight="400" text-anchor="start">Uplink (U)</text>
+<text x="460" y="995" font-size="16" fill="#5b6875" font-weight="400" text-anchor="start">Large K<tspan dy="4" font-size="12">2</tspan><tspan dy="-4">&#8203;</tspan>: the grant skips the nearest uplink slots</text>
+<text x="30" y="1034" font-size="16" fill="#5b6875" font-weight="400" text-anchor="start">Panels 1 to 3 follow the patent. K<tspan dy="4" font-size="12">1</tspan><tspan dy="-4">&#8203;</tspan>, 30 kHz spacing and the TDD patterns are added examples.</text>
+</svg>

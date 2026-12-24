@@ -6,6 +6,12 @@
 [![Subcarrier spacing: 15 and 30 kHz](https://img.shields.io/badge/Subcarrier_spacing-15_%7C_30_kHz-b8741a)](#slot-structure)
 [![Patent figures: 13](https://img.shields.io/badge/Patent_figures-13-5b6875)](#figures)
 
+<p align="center">
+  <img src="figures/overview.svg" alt="Overview in four panels. 1: LTE and NR share one spectrum, split again in every 1 ms subframe. 2: The preferred NR to LTE split sets the priority pattern: 1:1 uses 1:1, 1:3 uses 1:1:1:5 and 3:1 uses 3:1. 3: Timing for a PUSCH in subframe n+6. With K2 = 4, DL and UL arbitration are in n-1, the scheduler in n and the PDCCH in n+2. With K2 = 2, UL arbitration is in n-1, DL arbitration in n+1, the scheduler in n+2 and the PDCCH in n+4. 4: Slots in a 10 ms frame for FDD at 15 kHz, TDD 02 (DDDSU) and TDD 04 (DDDSUUDDDD) at 30 kHz, with their K0, K1 and K2 values" width="100%">
+  <br>
+  <b>Overview.</b> Details: <a href="#background">1. Spectrum sharing</a> · <a href="#subframe-priority-patterns">2. Priority patterns</a> · <a href="#timing-and-uldl-coordination">3. Timing</a> · <a href="#slot-offsets-k0-k1-and-k2">4. Slot offsets</a>
+</p>
+
 This repository documents a method for sharing one radio spectrum between LTE and 5G NR. It contains the full text of the patent with its 13 figures redrawn, and an added explanation of the slot offsets K<sub>0</sub>, K<sub>1</sub> and K<sub>2</sub> for FDD and TDD. It holds documentation only and has no program code.
 
 ## Project structure
@@ -16,6 +22,7 @@ PRB-Arbitration-for-Spectrum-sharing/
 ├── LICENSE                    MIT License
 ├── .gitignore
 └── figures/
+    ├── overview.svg               Overview image at the top
     ├── fig-01.svg … fig-13.svg    Patent figures, redrawn
     ├── fig-01.png … fig-13.png    Patent figures, original scans
     ├── slot-offsets.svg           K0, K1 and K2 on a timeline

@@ -3,12 +3,21 @@
 ## Contents
 
 - [Abstract](#abstract)
-- [Drawings](#drawings) (FIGS. 1–13)
+- [Figures](#figures) (FIGS. 1–13)
 - [Technical field](#technical-field)
 - [Background](#background)
 - [Summary](#summary)
 - [Brief description of the drawings](#brief-description-of-the-drawings)
 - [Detailed description](#detailed-description)
+  - [Terminology](#terminology)
+  - [System architecture](#system-architecture)
+  - [Network node and wireless device](#network-node-and-wireless-device)
+  - [Arbitration process](#arbitration-process)
+  - [Timing and UL/DL coordination](#timing-and-uldl-coordination)
+  - [Subframe priority patterns](#subframe-priority-patterns)
+  - [Priority groups and dynamic biasing](#priority-groups-and-dynamic-biasing)
+  - [Method and network node aspects](#method-and-network-node-aspects)
+  - [Implementation and scope](#implementation-and-scope)
 - [Claims](#claims)
 - [Transcription notes](#transcription-notes)
 
@@ -22,35 +31,90 @@ A method and network node for radio resource arbitration for spectrum sharing ar
 
 ---
 
-## Drawings
+## Figures
 
-*Transcription note:* each figure is a clean redraw of the patent drawing. Expand "Original scanned drawing" under a figure to compare it with the original. NR is blue and LTE is orange throughout.
+Each figure appears next to the paragraph that describes it. Select a figure number to jump to it.
+
+| Figure | Shows | Follows |
+|---|---|---|
+| [FIG. 1](#fig-1) | Known spectrum sharing between LTE and NR | [0010] |
+| [FIG. 2](#fig-2) | Uplink scheduling and transmission timing for LTE and NR | [0015] |
+| [FIG. 3](#fig-3) | Example network architecture | [0051] |
+| [FIG. 4](#fig-4) | Network node in communication with a wireless device | [0054] |
+| [FIG. 5](#fig-5) | Example process for radio resource arbitration | [0065] |
+| [FIG. 6](#fig-6) | Arbitration timing for K<sub>2</sub>=4 and K<sub>2</sub>=2 | [0075] |
+| [FIG. 7](#fig-7) | First example of LTE/NR scheduling: pattern 1:1 ("fair" policy) | [0085] |
+| [FIG. 8](#fig-8) | Second example: pattern 1:3 | [0086] |
+| [FIG. 9](#fig-9) | Third example: pattern 1:1:1:5 | [0087] |
+| [FIG. 10](#fig-10) | Fourth example: pattern 1:2 | [0088] |
+| [FIG. 11](#fig-11) | Fifth example: pattern 1:1:1:3 | [0089] |
+| [FIG. 12](#fig-12) | Sixth example: pattern 2:1 | [0091] |
+| [FIG. 13](#fig-13) | Seventh example: pattern 3:1 | [0091] |
+
+> **Note:** The figures are clean redraws of the patent drawings, with NR in blue and LTE in orange. Open "Original scanned drawing" under a figure to compare it with the original. Notes like this one, the table and Mermaid versions, and the subheadings in the Detailed Description were added during transcription.
+
+---
+
+## Technical Field
+
+**[0001]** Wireless communication and in particular, to radio resource arbitration for spectrum sharing.
+
+## Background
+
+**[0002]** The Third Generation Partnership Project (3GPP) has developed and is developing standards for Fourth Generation (4G) (also referred to as Long Term Evolution (LTE)) and Fifth Generation (5G) (also referred to as New Radio (NR)) wireless communication systems. Such systems provide, among other features, broadband communication between network nodes, such as base stations, and mobile wireless devices (WD), as well as communication between network nodes and between WDs. Sixth Generation (6G) wireless communication systems are also under development.
+
+**[0003]** Wireless communication systems according to the 3GPP may include the following channels:
+
+- **[0004]** A physical downlink control channel, PDCCH;
+- **[0005]** A physical uplink control channel, PUCCH;
+- **[0006]** A physical downlink shared channel, PDSCH;
+- **[0007]** A physical uplink shared channel, PUSCH;
+- **[0008]** A physical broadcast channel, PBCH; and
+- **[0009]** A physical random access channel, PRACH.
+
+**[0010]** Wireless operators around the world have already begun to deploy NR. When NR penetration is low at the beginning of the deployment, allocating a dedicated spectrum to NR can be a waste of radio resources when the spectrum cannot be fully utilized by NR. Spectrum sharing provides the capability to allow NR and LTE to share the same spectrum. It enables operators to introduce NR while serving LTE users in the same spectrum. [FIG. 1](#fig-1) illustrates one option of spectrum sharing. In this case, radio resources are dynamically allocated to NR and LTE in each subframe (with duration of 1 msec).
 
 <a id="fig-1"></a>
-### FIG. 1: Known spectrum sharing between LTE and NR
 
-<img src="figures/fig-01.svg" alt="FIG. 1: Dynamic spectrum sharing. Frequency versus time in 1 ms subframes, with resources divided between LTE (orange) and NR (blue)" width="800">
+<p align="center">
+  <img src="figures/fig-01.svg" alt="FIG. 1: Dynamic spectrum sharing. Frequency versus time in 1 ms subframes, with resources divided between LTE (orange) and NR (blue)" width="760">
+  <br>
+  <b>FIG. 1.</b> Known spectrum sharing between LTE and NR
+</p>
+
+> **Note:** The chart is titled "Dynamic Spectrum Sharing". The vertical axis is frequency and the horizontal axis is time, divided into 1 ms subframes. Orange areas are LTE and blue areas are NR (hatched and white in the original), with bar positions measured from the scan. Some subframes go entirely to one RAT, and others are split in frequency between LTE and NR.
 
 <details>
 <summary>Original scanned drawing</summary>
 
-<img src="figures/fig-01.png" alt="FIG. 1 as printed in the patent" width="600">
+<p align="center">
+  <img src="figures/fig-01.png" alt="FIG. 1 as printed in the patent" width="600">
+</p>
 
 </details>
 
-*Transcription note:* the chart is titled "Dynamic Spectrum Sharing". The vertical axis is frequency and the horizontal axis is time, divided into 1 ms subframes. Orange areas are LTE and blue areas are NR (hatched and white in the original), with bar positions measured from the scan. Some subframes go entirely to one RAT, and others are split in frequency between LTE and NR.
+**[0011]** For spectrum sharing, the resource blocks (RBs) in the same spectrum are shared between LTE and NR. The RBs can be divided based at least in part on estimated demand from LTE and NR, and this is referred to as resource arbitration. The resource arbitration needs to be done for both downlink (DL) and uplink (UL).
+
+**[0012]** For NR PDSCH transmission, NR introduces a slot offset, K<sub>0</sub>, which is the offset in terms of slot between the DL assignment that schedule the PDSCH and the actual PDSCH transmission. Similarly, there is a slot offset for PUSCH transmission, K<sub>2</sub>, which is the offset in terms of slot between the UL grant that schedule the PUSCH and the actual PUSCH transmission.
+
+**[0013]** For spectrum sharing, one solution is to perform resource arbitration one subframe before the scheduling. Then ,NR and LTE schedulers can perform scheduling independently with the resource blocks (RBs) assigned by resource arbitration. The first two orthogonal frequency division multiplexed (OFDM) symbols are always reserved for the LTE PDCCH. The third OFDM symbol can be given to the LTE PDCCH or the NR PDCCH depending on the DL resource arbitration. When the third symbol is also given to LTE, then LTE can use up to 3 symbols for the PDCCH. If the third symbol is not given to LTE, the NR PDCCH can use the symbol for all RBs or only certain RBs. The DL RBs assigned to NR include RBs intended for both the NR PDSCH and the NR PDCCH. The DL RBs assigned to LTE include only RBs intended for the LTE PDSCH.
+
+**[0014]** For LTE DL, the DL assignment on the PDCCH and the actual PDSCH are transmitted in the same subframe. For NR DL, when K<sub>0</sub>=0, the DL assignment on the PDCCH and the actual PDSCH are also transmitted in the same subframe. Note the actual scheduling at the NR base station (gNB) and the LTE base station (eNB) happens before the PDCCH/PDSCH transmission. Assume NR and LTE DL scheduling is 2 subframes before the PDCCH/PDSCH transmission, then DL resource arbitration should be performed 3 subframes before the PDCCH/PDSCH transmission.
+
+**[0015]** The situation for UL is much more complicated. For LTE UL, the UL grant on the PDCCH is transmitted 4 subframes before the PUSCH transmission. For LTE random access message 3, the UL grant is carried on the PDSCH and is transmitted 6 subframes before the PUSCH transmission. For NR UL, K<sub>2</sub> can take different values for different type of traffic. For example, K<sub>2</sub> can be 2 for regular user traffic and be 4 for aperiodic channel state information (CSI, A-CSI) reports. Also, the UL grant for random access message 3 is carried on the PDSCH and is transmitted 4 subframes before the PUSCH transmission. Assuming NR and LTE UL scheduling is 2 subframes before the PDCCH transmission (for the UL grant), the actual PUSCH transmission can be in different subframes, depending on the delay between the UL grant and the PUSCH transmission. See [FIG. 2](#fig-2). This makes the UL resource arbitration quite difficult.
 
 <a id="fig-2"></a>
-### FIG. 2: Spectrum sharing between LTE and NR (UL scheduling and transmission timing)
 
-<img src="figures/fig-02.svg" alt="FIG. 2: Timing of LTE and NR UL scheduling, PDCCH/PDSCH and PUSCH over subframes n to n+8" width="800">
+<p align="center">
+  <img src="figures/fig-02.svg" alt="FIG. 2: Timing of LTE and NR UL scheduling, PDCCH/PDSCH and PUSCH over subframes n to n+8" width="760">
+  <br>
+  <b>FIG. 2.</b> Uplink scheduling and transmission timing for LTE and NR
+</p>
+
+> **Note:** The drawing labels the NR entry at n+6 "NR PDCCH". Paragraph [0015] describes a PUSCH four subframes after the grant (K<sub>2</sub>=4), so "NR PUSCH" appears to have been intended.
 
 <details>
-<summary>Original scanned drawing</summary>
-
-<img src="figures/fig-02.png" alt="FIG. 2 as printed in the patent" width="600">
-
-</details>
+<summary>Table version</summary>
 
 | RAT | n | n+1 | n+2 | n+3 | n+4 | n+5 | n+6 | n+7 | n+8 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -59,19 +123,115 @@ A method and network node for radio resource arbitration for spectrum sharing ar
 | **NR** (upper) | NR UL scheduler | | NR PDCCH | | NR PUSCH | | | | |
 | **NR** (lower) | | | NR PDCCH | | | | NR PDCCH | | |
 
-*Transcription note:* the drawing labels the NR entry at n+6 "NR PDCCH". Paragraph [0015] describes a PUSCH four subframes after the grant (K<sub>2</sub>=4), so "NR PUSCH" appears to have been intended.
-
-<a id="fig-3"></a>
-### FIG. 3: Example network architecture
-
-<img src="figures/fig-03.svg" alt="FIG. 3: Communication system 10 with access network 12, core network 14, network nodes 16a to 16c, coverage areas 18a to 18c, connection 20, wireless devices 22a and 22b, and subframe determiner unit 24" width="800">
+</details>
 
 <details>
 <summary>Original scanned drawing</summary>
 
-<img src="figures/fig-03.png" alt="FIG. 3 as printed in the patent" width="600">
+<p align="center">
+  <img src="figures/fig-02.png" alt="FIG. 2 as printed in the patent" width="600">
+</p>
 
 </details>
+
+**[0016]** Another problem is the coordination between UL resource arbitration and DL resource arbitration. The NR PUSCH, needs UL RBs and also needs DL RBs to carry the UL grant (PDCCH) for the PUSCH. Even when UL RBs are assigned to NR, when there is no NR PDCCH resource for the UL grant, no NR UL data can be transmitted. Thus, the lack of coordination would lead to poor NR UL throughput and radio resource waste.
+
+**[0017]** In addition, wireless service providers want to have the capability to favor either NR or LTE when DL/UL RBs are divided. Basically, wireless service provider would like to give either NR or LTE higher priority in more subframes when dividing RBs. This is referred to as policy-based biasing. This biasing can further complicate the coordination issue.
+
+**[0018]** One simple solution to the problem is to divide the RBs in a subframe based at least in part on the ratio of the NR and LTE demand. For example, when NR demands 50 DL RBs while LTE demands 100 DL RBs, The DL RBs are divided based at least in part on a ratio of 1:2. This will ensure NR gets some DL RBs as long as it has demand. There are some problems with this solution. First, it requires more PDCCH capacity. When the whole subframe is assigned to LTE, it may be possible to empty a buffer of one wireless device (WD). When the RBs in the subframe are split, the WD's buffer cannot be completely emptied. The WD needs to be scheduled later, which means more PDCCH resources for the WD. Secondly, DL RBs are not utilized efficiently when DL RB allocation is at RBG (RB group) level. Since NR and LTE RBG boundaries are not aligned, some DL RBs are wasted.
+
+**[0019]** Another simple solution is to use K<sub>2</sub>=4 for NR regular user traffic. Of course, this would cause increased NR UL latency and it is not a good solution.
+
+## Summary
+
+**[0020]** Some embodiments advantageously provide a method and system for radio resource arbitration for spectrum sharing.
+
+**[0021]** According to one aspect, a method in a network node for arbitration of radio resources to share the radio resources between different radio access technologies, RATs. The method includes determining a demand for resources for a first RAT and for a second RAT; and performing one of: assuming a preferred resource split ratio of 1 to n between the first RAT and the second RAT when both RATs have enough demand, n being an integer greater than 1, and determining a subframe pattern of 1:1:1:2n−1, a subframe pattern of 1:1:1:2n−1 meaning that the first RAT has higher priority than the second RAT to obtain radio resources in one subframe, followed by a subframe for which the second RAT has higher priority than the first RAT to obtain radio resources, followed by a subframe for which the first RAT has higher priority than the second RAT to obtain radio resources, followed by 2n−1 consecutive subframes for which the second RAT has higher priority than the first RAT to obtain radio resources; assuming a preferred resource split ratio of n to 1 between the first RAT and the second RAT when both RATs have enough demand, then determining a subframe pattern of n:1, a subframe pattern of n: 1 meaning that the first RAT has higher priority to obtain radio resources in n consecutive subframes, followed by a subframe for which the second RAT has higher priority to obtain radio resources; and assuming a preferred resource split ratio of 1 to 1 between the first RAT and the second RAT when both RATs have enough demand, then determining a subframe pattern of 1:1, a subframe pattern of 1:1 meaning that the first RAT has higher priority to obtain radio resources in a subframe, followed by a subframe for which the second RAT has higher priority to obtain radio resources.
+
+**[0022]** According to this aspect, in some embodiments, the first RAT is New Radio, NR, and the second RAT is Long Term Evolution, LTE. In some embodiments, resource blocks of a subframe are assigned to communications of the higher priority RAT before remaining resource blocks of the subframe are assigned to communications of the lower priority RAT. In some embodiments, a subframe pattern repeats with some exceptions. In some embodiments, a subframe patterns can change dynamically. In some embodiments, the demand for resources for the first RAT is estimated for each of a plurality of first traffic priority groups and the demand for resources for the second RAT is estimated for each of a plurality of second traffic priority groups. In some embodiments, a subframe pattern is performed separately for downlink transmissions and uplink transmissions. In some embodiments, a first number of time slots between a time of a downlink assignment for a downlink transmission and a time of the downlink transmission is zero and a second number of time slots between a time of an uplink assignment for an uplink transmission and a time of the uplink transmission is one of 2 and 4. In some embodiments, the method also includes determining a subframe pattern for uplink transmissions followed by determining a subframe pattern for downlink transmissions. In some embodiments, a time between a subframe pattern for uplink transmissions and a subframe pattern for downlink transmissions is based at least in part on at least one of: a delay between resource arbitration and downlink or uplink transmission scheduling; a delay between scheduling and transmission of a downlink assignment or uplink grant on a physical downlink control channel, PDCCH; a delay between transmission of a downlink assignment and a corresponding physical downlink shared channel, PDSCH transmission; a delay between transmission of an uplink grant and a corresponding physical uplink shared channel, PUSCH, transmission; and a time when uplink radio resources are arbitrated when multiple k2 values are supported.
+
+**[0023]** According to another aspect, a network node configured for arbitration of radio resources to share the radio resources between different radio access technologies, RATs. The network node includes: processing circuitry configured to: determine a demand for resources for a first RAT and for a second RAT; and perform one of: assuming a preferred resource split ratio of 1 to n between the first RAT and the second RAT when both RATs have enough demand, n being an integer greater than 1, and determining a subframe pattern of 1:1:1:2n−1, a subframe pattern of 1:1:1:2n−1 meaning that the first RAT has higher priority than the second RAT to obtain radio resources in one subframe, followed by a subframe for which the second RAT has higher priority than the first RAT to obtain radio resources, followed by a subframe for which the first RAT has higher priority than the second RAT to obtain radio resources, followed by 2n−1 consecutive subframes for which the second RAT has higher priority than the first RAT to obtain radio resources; assuming a preferred resource split ratio of n to 1 between the first RAT and the second RAT when both RATs have enough demand, then determining a subframe pattern of n: 1, a subframe pattern of n:1 meaning that the first RAT has higher priority to obtain radio resources in n consecutive subframes, followed by a subframe for which the second RAT has higher priority to obtain radio resources; and assuming a preferred resource split ratio of 1 to 1 between the first RAT and the second RAT when both RATs have enough demand, then determining a subframe pattern of 1:1, a subframe pattern of 1:1 meaning that the first RAT has higher priority to obtain radio resources in a subframe, followed by a subframe for which the second RAT has higher priority to obtain radio resources.
+
+**[0024]** According to this aspect, in some embodiments, the first RAT is New Radio, NR, and the second RAT is Long Term Evolution, LTE. In some embodiments, resource blocks of a subframe are assigned to communications of the higher priority RAT before remaining resource blocks of the subframe are assigned to communications of the lower priority RAT. In some embodiments, a subframe pattern repeats with some exceptions. In some embodiments, a subframe patterns can change dynamically. In some embodiments, the demand for resources for the first RAT is estimated for each of a plurality of first traffic priority groups and the demand for resources for the second RAT is estimated for each of a plurality of second traffic priority groups. In some embodiments, of a subframe pattern is performed separately for downlink transmissions and uplink transmissions. In some embodiments, a first number of time slots between a time of a downlink assignment for a downlink transmission and a time of the downlink transmission is zero and a second number of time slots between a time of an uplink assignment for an uplink transmission and a time of the uplink transmission is one of 2 and 4. In some embodiments, the processing circuitry is further configured to determine a subframe pattern for uplink transmissions followed by determining a subframe pattern for downlink transmissions. In some embodiments, a time between a subframe pattern for uplink transmissions and a subframe pattern for downlink transmissions is based at least on at least one of: a delay between resource arbitration and downlink or uplink transmission scheduling; a delay between scheduling and transmission of a downlink assignment or uplink grant on a physical downlink control channel, PDCCH; a delay between transmission of a downlink assignment and a corresponding physical downlink shared channel, PDSCH transmission; a delay between transmission of an uplink grant and a corresponding physical uplink shared channel, PUSCH, transmission; and a time when uplink radio resources are arbitrated when multiple k2 values are supported.
+
+## Brief Description of the Drawings
+
+**[0025]** A more complete understanding of the present embodiments, and the attendant advantages and features thereof, will be more readily understood by reference to the following detailed description when considered in conjunction with the accompanying drawings wherein:
+
+- **[0026]** [FIG. 1](#fig-1) is an illustration of known spectrum sharing between LTE and NR;
+- **[0027]** [FIG. 2](#fig-2) is an illustration of spectrum sharing between LTE and NR according to principles set forth herein;
+- **[0028]** [FIG. 3](#fig-3) is a schematic diagram of an example network architecture illustrating a communication system according to principles disclosed herein;
+- **[0029]** [FIG. 4](#fig-4) is a block diagram of a network node in communication with a wireless device over a wireless connection according to some embodiments of the present disclosure;
+- **[0030]** [FIG. 5](#fig-5) is a flowchart of an example process in a network node for radio resource arbitration for spectrum sharing;
+- **[0031]** [FIG. 6](#fig-6) is an illustration of spectrum sharing between LTE and NR according to principles set forth herein;
+- **[0032]** [FIG. 7](#fig-7) is an illustration of a first example of LTE/NR scheduling;
+- **[0033]** [FIG. 8](#fig-8) is an illustration of a second example of LTE/NR scheduling;
+- **[0034]** [FIG. 9](#fig-9) is an illustration of a third example of LTE/NR scheduling;
+- **[0035]** [FIG. 10](#fig-10) is an illustration of a fourth example of LTE/NR scheduling;
+- **[0036]** [FIG. 11](#fig-11) is an illustration of a fifth example of LTE/NR scheduling;
+- **[0037]** [FIG. 12](#fig-12) is an illustration of a sixth example of LTE/NR scheduling; and
+- **[0038]** [FIG. 13](#fig-13) is an illustration of a seventh example of LTE/NR scheduling.
+
+## Detailed Description
+
+### Terminology
+
+**[0039]** Before describing in detail example embodiments, it is noted that the embodiments reside primarily in combinations of apparatus components and processing steps related to radio resource arbitration for spectrum sharing. Accordingly, components have been represented where appropriate by conventional symbols in the drawings, showing only those specific details that are pertinent to understanding the embodiments so as not to obscure the disclosure with details that will be readily apparent to those of ordinary skill in the art having the benefit of the description herein.
+
+**[0040]** As used herein, relational terms, such as "first" and "second," "top" and "bottom," and the like, may be used solely to distinguish one entity or element from another entity or element without necessarily requiring or implying any physical or logical relationship or order between such entities or elements.
+
+**[0041]** As used herein, relational terms, such as "first" and "second," "top" and "bottom," and the like, may be used solely to distinguish one entity or element from another entity or element without necessarily requiring or implying any physical or logical relationship or order between such entities or elements. The terminology used herein is for the purpose of describing particular embodiments only and is not intended to be limiting of the concepts described herein. As used herein, the singular forms "a", "an" and "the" are intended to include the plural forms as well, unless the context clearly indicates otherwise. It will be further understood that the terms "comprises," "comprising," "includes" and/or "including" when used herein, specify the presence of stated features, integers, steps, operations, elements, and/or components, but do not preclude the presence or addition of one or more other features, integers, steps, operations, elements, components, and/or groups thereof.
+
+**[0042]** In embodiments described herein, the joining term, "in communication with" and the like, may be used to indicate electrical or data communication, which may be accomplished by physical contact, induction, electromagnetic radiation, radio signaling, infrared signaling or optical signaling, for example. One having ordinary skill in the art will appreciate that multiple components may interoperate and modifications and variations are possible of achieving the electrical and data communication.
+
+**[0043]** In some embodiments described herein, the term "coupled," "connected," and the like, may be used herein to indicate a connection, although not necessarily directly, and may include wired and/or wireless connections.
+
+**[0044]** The terminology used herein is for the purpose of describing particular embodiments only and is not intended to be limiting of the concepts described herein. As used herein, the singular forms "a", "an" and "the" are intended to include the plural forms as well, unless the context clearly indicates otherwise. It will be further understood that the terms "comprises," "comprising." "includes" and/or "including" when used herein, specify the presence of stated features, integers, steps, operations, elements, and/or components, but do not preclude the presence or addition of one or more other features, integers, steps, operations, elements, components, and/or groups thereof.
+
+**[0045]** The term "network node" used herein can be any kind of network node comprised in a radio network which may further comprise any of base station (BS), radio base station, base transceiver station (BTS), base station controller (BSC), radio network controller (RNC), g Node B (gNB), evolved Node B (eNB or eNodeB), Node B, multi-standard radio (MSR) radio node such as MSR BS, multi-cell/multicast coordination entity (MCE), relay node, donor node controlling relay, radio access point (AP), transmission points, transmission nodes, Remote Radio Unit (RRU) Remote Radio Head (RRH), a core network node (e.g., mobile management entity (MME), self-organizing network (SON) node, a coordinating node, positioning node, MDT node, etc.), an external node (e.g., 3rd party node, a node external to the current network), nodes in distributed antenna system (DAS), a spectrum access system (SAS) node, an element management system (EMS), etc. The network node may also comprise test equipment. The term "radio node" used herein may be used to also denote a wireless device (WD) such as a wireless device (WD) or a radio network node.
+
+**[0046]** In some embodiments, the non-limiting terms wireless device (WD) or a user equipment (UE) are used interchangeably. The WD herein can be any type of wireless device capable of communicating with a network node or another WD over radio signals, such as wireless device (WD). The WD may also be a radio communication device, target device, device to device (D2D) WD, machine type WD or WD capable of machine to machine communication (M2M), low-cost and/or low-complexity WD, a sensor equipped with WD, Tablet, mobile terminals, smart phone, laptop embedded equipped (LEE), laptop mounted equipment (LME), USB dongles, Customer Premises Equipment (CPE), an Internet of Things (IoT) device, or a Narrowband IoT (NB-IoT) device etc.
+
+**[0047]** Also, in some embodiments the generic term "radio network node" is used. It can be any kind of a radio network node which may comprise any of base station, radio base station, base transceiver station, base station controller, network controller, RNC, evolved Node B (eNB), Node B, gNB, Multi-cell/multicast Coordination Entity (MCE), relay node, access point, radio access point, Remote Radio Unit (RRU) Remote Radio Head (RRH).
+
+**[0048]** Note that although terminology from one particular wireless system, such as, for example, 3GPP LTE and/or New Radio (NR), may be used in this disclosure, this should not be seen as limiting the scope of the disclosure to only the aforementioned system. Other wireless systems, including without limitation Wide Band Code Division Multiple Access (WCDMA), Worldwide Interoperability for Microwave Access (WiMax), Ultra Mobile Broadband (UMB) and Global System for Mobile Communications (GSM), may also benefit from exploiting the ideas covered within this disclosure.
+
+**[0049]** Note further, that functions described herein as being performed by a wireless device or a network node may be distributed over a plurality of wireless devices and/or network nodes. In other words, it is contemplated that the functions of the network node and wireless device described herein are not limited to performance by a single physical device and, in fact, can be distributed among several physical devices.
+
+**[0050]** Unless otherwise defined, all terms (including technical and scientific terms) used herein have the same meaning as commonly understood by one of ordinary skill in the art to which this disclosure belongs. It will be further understood that terms used herein should be interpreted as having a meaning that is consistent with their meaning in the context of this specification and the relevant art and will not be interpreted in an idealized or overly formal sense unless expressly so defined herein.
+
+### System architecture
+
+**[0051]** Referring again to the drawing figures, in which like elements are referred to by like reference numerals, there is shown in [FIG. 3](#fig-3) a schematic diagram of a communication system **10**, according to an embodiment, such as a 3GPP-type cellular network that may support standards such as LTE and/or NR (5G), which comprises an access network **12**, such as a radio access network, and a core network **14**. The access network **12** comprises a plurality of network nodes **16***a*, **16***b*, **16***c* (referred to collectively as network nodes **16**), such as NBs, eNBs, gNBs or other types of wireless access points, each defining a corresponding coverage area **18***a*, **18***b*, **18***c* (referred to collectively as coverage areas **18**). Each network node **16***a*, **16***b*, **16***c* is connectable to the core network **14** over a wired or wireless connection **20**. A first wireless device (WD) **22***a* located in coverage area **18***a* is configured to wirelessly connect to, or be paged by, the corresponding network node **16***a*. A second WD **22***b* in coverage area **18***b* is wirelessly connectable to the corresponding network node **16***b*. While a plurality of WDs **22***a*, **22***b* (collectively referred to as wireless devices **22**) are illustrated in this example, the disclosed embodiments are equally applicable to a situation where a sole WD is in the coverage area or where a sole WD is connecting to the corresponding network node **16**. Note that although only two WDs **22** and three network nodes **16** are shown for convenience, the communication system may include many more WDs **22** and network nodes **16**.
+
+<a id="fig-3"></a>
+
+<p align="center">
+  <img src="figures/fig-03.svg" alt="FIG. 3: Communication system 10 with access network 12, core network 14, network nodes 16a to 16c, coverage areas 18a to 18c, connection 20, wireless devices 22a and 22b, and subframe determiner unit 24" width="760">
+  <br>
+  <b>FIG. 3.</b> Example network architecture
+</p>
+
+> **Note:** The original draws the core network 14 inside the outline of the access network 12. The redraw places them side by side, because [0051] describes them as separate parts of the communication system 10.
+
+<details>
+<summary>Reference numerals</summary>
+
+| Numeral | Element |
+|---|---|
+| 10 | Communication system |
+| 12 | Access network |
+| 14 | Core network |
+| 16a, 16b, 16c | Network nodes |
+| 18a, 18b, 18c | Coverage areas |
+| 20 | Wired or wireless connection between network node and core network |
+| 22a, 22b | Wireless devices (WDs) |
+| 24 | Subframe determiner unit |
+
+</details>
+
+<details>
+<summary>Mermaid version (editable)</summary>
 
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 25, "rankSpacing": 40, "subGraphTitleMargin": {"top": 4, "bottom": 10}}}}%%
@@ -117,30 +277,35 @@ flowchart TB
     class CA,CB,CC area
 ```
 
-*Transcription note:* the original draws the core network 14 inside the outline of the access network 12. The redraw places them side by side, because [0051] describes them as separate parts of the communication system 10.
-
-| Numeral | Element |
-|---|---|
-| 10 | Communication system |
-| 12 | Access network |
-| 14 | Core network |
-| 16a, 16b, 16c | Network nodes |
-| 18a, 18b, 18c | Coverage areas |
-| 20 | Wired or wireless connection between network node and core network |
-| 22a, 22b | Wireless devices (WDs) |
-| 24 | Subframe determiner unit |
-
-<a id="fig-4"></a>
-### FIG. 4: Network node in communication with a wireless device
-
-<img src="figures/fig-04.svg" alt="FIG. 4: Block diagram of wireless device 22 and network node 16 connected by wireless connection 32" width="800">
+</details>
 
 <details>
 <summary>Original scanned drawing</summary>
 
-<img src="figures/fig-04.png" alt="FIG. 4 as printed in the patent" width="600">
+<p align="center">
+  <img src="figures/fig-03.png" alt="FIG. 3 as printed in the patent" width="600">
+</p>
 
 </details>
+
+**[0052]** Also, it is contemplated that a WD **22** can be in simultaneous communication and/or configured to separately communicate with more than one network node **16** and more than one type of network node **16**. For example, a WD **22** can have dual connectivity with a network node **16** that supports LTE and the same or a different network node **16** that supports NR. As an example, WD **22** can be in communication with an eNB for LTE/E-UTRAN and a gNB for NR/NG-RAN.
+
+**[0053]** A network node **16** (eNB or gNB) is configured to include a subframe determiner unit determining a subframe pattern of 1:1:1:2n−1 or a subframe pattern of n:1.
+
+### Network node and wireless device
+
+**[0054]** Example implementations, in accordance with an embodiment, of the WD **22** and network node **16** discussed in the preceding paragraphs will now be described with reference to [FIG. 4](#fig-4).
+
+<a id="fig-4"></a>
+
+<p align="center">
+  <img src="figures/fig-04.svg" alt="FIG. 4: Block diagram of wireless device 22 and network node 16 connected by wireless connection 32" width="760">
+  <br>
+  <b>FIG. 4.</b> Network node in communication with a wireless device
+</p>
+
+<details>
+<summary>Mermaid version (editable)</summary>
 
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 15, "rankSpacing": 28, "padding": 8, "subGraphTitleMargin": {"top": 2, "bottom": 6}}}}%%
@@ -196,291 +361,16 @@ flowchart LR
     class WRI,WPC,NRI,NPC,NPROC inner
 ```
 
-<a id="fig-5"></a>
-### FIG. 5: Example process in a network node for radio resource arbitration
-
-<img src="figures/fig-05.svg" alt="FIG. 5: Flowchart with blocks S100, S102, S104 and S106" width="800">
+</details>
 
 <details>
 <summary>Original scanned drawing</summary>
 
-<img src="figures/fig-05.png" alt="FIG. 5 as printed in the patent" width="600">
+<p align="center">
+  <img src="figures/fig-04.png" alt="FIG. 4 as printed in the patent" width="600">
+</p>
 
 </details>
-
-```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 620}}}%%
-flowchart TD
-    B(["BEGIN"]) --> S100
-    S100["<b>S100</b><br/>Determine a demand for resources for a first RAT and for a second RAT; and perform one of:"]
-    S100 --> S102
-    S102["<b>S102</b><br/>Assuming a preferred resource split ratio of 1 to n between the first RAT and the second RAT when both RATs have enough demand, n being an integer greater than 1, then determine a subframe pattern of 1:1:1:2n−1, a subframe pattern of 1:1:1:2n−1 meaning that the first RAT has higher priority than the second RAT to obtain radio resources in one subframe, followed by a subframe for which the second RAT has higher priority than the first RAT to obtain radio resources, followed by a subframe for which the first RAT has higher priority than the second RAT to obtain radio resources, followed by 2n−1 consecutive subframes for which the second RAT has higher priority that the first RAT to obtain radio resources"]
-    S102 --> S104
-    S104["<b>S104</b><br/>Assuming a preferred resource split ratio of n to 1 between the first RAT and the second RAT when both RATs have enough demand, then determine a subframe pattern of n:1, a subframe pattern of n:1 meaning that the first RAT has higher priority to obtain radio resources in n consecutive subframes, followed by a subframe for which the second RAT has higher priority to obtain radio resources"]
-    S104 --> S106
-    S106["<b>S106</b><br/>Assuming a preferred resource split ratio of 1 to 1 between the first RAT and the second RAT when both RATs have enough demand, then determine a subframe pattern of 1:1, a subframe pattern of 1:1 meaning that the first RAT has higher priority to obtain radio resources in a subframe, followed by a subframe for which the second RAT has higher priority to obtain radio resources"]
-    S106 --> E(["END"])
-    classDef step fill:#dbe8f6,stroke:#1f5fa8,color:#1b2733
-    classDef term fill:#e9edf2,stroke:#5b6875,color:#1b2733
-    class S100,S102,S104,S106 step
-    class B,E term
-```
-
-*Transcription note:* the blocks are drawn in sequence, but S100 reads "perform one of", so S102, S104 and S106 are alternatives.
-
-<a id="fig-6"></a>
-### FIG. 6: Spectrum sharing between LTE and NR (arbitration timing for K<sub>2</sub>=4 and K<sub>2</sub>=2)
-
-<img src="figures/fig-06.svg" alt="FIG. 6: Timing of DL and UL resource arbitration, scheduling and transmission over subframes n-1 to n+6" width="800">
-
-<details>
-<summary>Original scanned drawing</summary>
-
-<img src="figures/fig-06.png" alt="FIG. 6 as printed in the patent" width="600">
-
-</details>
-
-| | n−1 | n | n+1 | n+2 | n+3 | n+4 | n+5 | n+6 |
-|---|---|---|---|---|---|---|---|---|
-| *(unlabeled row)* | DL resource arbitration | DL NR/LTE scheduler | | NR/LTE PDCCH PDSCH | | | | |
-| **K2=4** | UL resource arbitration | UL NR/LTE scheduler | | | | | | NR/LTE PUSCH |
-| **K2=2** | | | | NR DL/UL scheduler | | NR PDCCH | | NR PUSCH |
-
-### FIGS. 7–13: Subframe priority patterns
-
-*Transcription note:* each cell in the tables names the RAT that has **higher priority** in that subframe. The subframe numbers 1–10 were added for reference, because the drawings do not number the columns. The unlabeled arrow above the grid in the original FIG. 7 is left out of the redraw. In every drawing the DL pattern follows the UL pattern with a delay of 2 subframes.
-
-| Figure | NR:LTE ratio | Pattern | Coordination within the same subframe and between different subframes |
-|---|---|---|---|
-| [FIG. 7](#fig-7) | 1:1 | 1:1 | Both |
-| [FIG. 8](#fig-8) | 1:3 | 1:3 | Between different subframes only |
-| [FIG. 9](#fig-9) | 1:3 | 1:1:1:5 | Both |
-| [FIG. 10](#fig-10) | 1:2 | 1:2 | Not both |
-| [FIG. 11](#fig-11) | 1:2 | 1:1:1:3 | Both |
-| [FIG. 12](#fig-12) | 2:1 | 2:1 | Pattern "can be employed" ([0091]) |
-| [FIG. 13](#fig-13) | 3:1 | 3:1 | Pattern "can be employed" ([0091]) |
-
-<a id="fig-7"></a>
-#### FIG. 7: First example of LTE/NR scheduling (1:1, "fair" policy)
-
-<img src="figures/fig-07.svg" alt="FIG. 7: Alternating NR and LTE priority in UL, with DL following 2 subframes later" width="800">
-
-<details>
-<summary>Original scanned drawing</summary>
-
-<img src="figures/fig-07.png" alt="FIG. 7 as printed in the patent" width="600">
-
-</details>
-
-| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| **UL** | **NR** | LTE | **NR** | LTE | **NR** | LTE | **NR** | LTE | **NR** | LTE |
-| **DL** | | | **NR** | LTE | **NR** | LTE | **NR** | LTE | **NR** | |
-
-<a id="fig-8"></a>
-#### FIG. 8: Second example of LTE/NR scheduling (1:3)
-
-<img src="figures/fig-08.svg" alt="FIG. 8: One NR subframe followed by three LTE subframes" width="800">
-
-<details>
-<summary>Original scanned drawing</summary>
-
-<img src="figures/fig-08.png" alt="FIG. 8 as printed in the patent" width="600">
-
-</details>
-
-| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| **UL** | **NR** | LTE | LTE | LTE | **NR** | LTE | LTE | LTE | **NR** | LTE |
-| **DL** | | | **NR** | LTE | LTE | LTE | **NR** | LTE | LTE | LTE |
-
-<a id="fig-9"></a>
-#### FIG. 9: Third example of LTE/NR scheduling (1:1:1:5)
-
-<img src="figures/fig-09.svg" alt="FIG. 9: Pattern of 1 NR, 1 LTE, 1 NR and 5 LTE subframes" width="800">
-
-<details>
-<summary>Original scanned drawing</summary>
-
-<img src="figures/fig-09.png" alt="FIG. 9 as printed in the patent" width="600">
-
-</details>
-
-| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| **UL** | **NR** | LTE | **NR** | LTE | LTE | LTE | LTE | LTE | **NR** | LTE |
-| **DL** | | | **NR** | LTE | **NR** | LTE | LTE | LTE | LTE | LTE |
-
-<a id="fig-10"></a>
-#### FIG. 10: Fourth example of LTE/NR scheduling (1:2)
-
-<img src="figures/fig-10.svg" alt="FIG. 10: One NR subframe followed by two LTE subframes" width="800">
-
-<details>
-<summary>Original scanned drawing</summary>
-
-<img src="figures/fig-10.png" alt="FIG. 10 as printed in the patent" width="600">
-
-</details>
-
-| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| **UL** | **NR** | LTE | LTE | **NR** | LTE | LTE | **NR** | LTE | LTE | **NR** |
-| **DL** | | | **NR** | LTE | LTE | **NR** | LTE | LTE | **NR** | LTE |
-
-<a id="fig-11"></a>
-#### FIG. 11: Fifth example of LTE/NR scheduling (1:1:1:3)
-
-<img src="figures/fig-11.svg" alt="FIG. 11: Pattern of 1 NR, 1 LTE, 1 NR and 3 LTE subframes" width="800">
-
-<details>
-<summary>Original scanned drawing</summary>
-
-<img src="figures/fig-11.png" alt="FIG. 11 as printed in the patent" width="600">
-
-</details>
-
-| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| **UL** | **NR** | LTE | **NR** | LTE | LTE | LTE | **NR** | LTE | **NR** | LTE |
-| **DL** | | | **NR** | LTE | **NR** | LTE | LTE | LTE | **NR** | LTE |
-
-<a id="fig-12"></a>
-#### FIG. 12: Sixth example of LTE/NR scheduling (2:1)
-
-<img src="figures/fig-12.svg" alt="FIG. 12: Two NR subframes followed by one LTE subframe" width="800">
-
-<details>
-<summary>Original scanned drawing</summary>
-
-<img src="figures/fig-12.png" alt="FIG. 12 as printed in the patent" width="600">
-
-</details>
-
-| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| **UL** | **NR** | **NR** | LTE | **NR** | **NR** | LTE | **NR** | **NR** | LTE | **NR** |
-| **DL** | | | **NR** | **NR** | LTE | **NR** | **NR** | LTE | **NR** | **NR** |
-
-<a id="fig-13"></a>
-#### FIG. 13: Seventh example of LTE/NR scheduling (3:1)
-
-<img src="figures/fig-13.svg" alt="FIG. 13: Three NR subframes followed by one LTE subframe" width="800">
-
-<details>
-<summary>Original scanned drawing</summary>
-
-<img src="figures/fig-13.png" alt="FIG. 13 as printed in the patent" width="600">
-
-</details>
-
-| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| **UL** | **NR** | **NR** | **NR** | LTE | **NR** | **NR** | **NR** | LTE | **NR** | **NR** |
-| **DL** | | | **NR** | **NR** | **NR** | LTE | **NR** | **NR** | **NR** | LTE |
-
----
-
-## Technical Field
-
-**[0001]** Wireless communication and in particular, to radio resource arbitration for spectrum sharing.
-
-## Background
-
-**[0002]** The Third Generation Partnership Project (3GPP) has developed and is developing standards for Fourth Generation (4G) (also referred to as Long Term Evolution (LTE)) and Fifth Generation (5G) (also referred to as New Radio (NR)) wireless communication systems. Such systems provide, among other features, broadband communication between network nodes, such as base stations, and mobile wireless devices (WD), as well as communication between network nodes and between WDs. Sixth Generation (6G) wireless communication systems are also under development.
-
-**[0003]** Wireless communication systems according to the 3GPP may include the following channels:
-
-- **[0004]** A physical downlink control channel, PDCCH;
-- **[0005]** A physical uplink control channel, PUCCH;
-- **[0006]** A physical downlink shared channel, PDSCH;
-- **[0007]** A physical uplink shared channel, PUSCH;
-- **[0008]** A physical broadcast channel, PBCH; and
-- **[0009]** A physical random access channel, PRACH.
-
-**[0010]** Wireless operators around the world have already begun to deploy NR. When NR penetration is low at the beginning of the deployment, allocating a dedicated spectrum to NR can be a waste of radio resources when the spectrum cannot be fully utilized by NR. Spectrum sharing provides the capability to allow NR and LTE to share the same spectrum. It enables operators to introduce NR while serving LTE users in the same spectrum. [FIG. 1](#fig-1) illustrates one option of spectrum sharing. In this case, radio resources are dynamically allocated to NR and LTE in each subframe (with duration of 1 msec).
-
-**[0011]** For spectrum sharing, the resource blocks (RBs) in the same spectrum are shared between LTE and NR. The RBs can be divided based at least in part on estimated demand from LTE and NR, and this is referred to as resource arbitration. The resource arbitration needs to be done for both downlink (DL) and uplink (UL).
-
-**[0012]** For NR PDSCH transmission, NR introduces a slot offset, K<sub>0</sub>, which is the offset in terms of slot between the DL assignment that schedule the PDSCH and the actual PDSCH transmission. Similarly, there is a slot offset for PUSCH transmission, K<sub>2</sub>, which is the offset in terms of slot between the UL grant that schedule the PUSCH and the actual PUSCH transmission.
-
-**[0013]** For spectrum sharing, one solution is to perform resource arbitration one subframe before the scheduling. Then ,NR and LTE schedulers can perform scheduling independently with the resource blocks (RBs) assigned by resource arbitration. The first two orthogonal frequency division multiplexed (OFDM) symbols are always reserved for the LTE PDCCH. The third OFDM symbol can be given to the LTE PDCCH or the NR PDCCH depending on the DL resource arbitration. When the third symbol is also given to LTE, then LTE can use up to 3 symbols for the PDCCH. If the third symbol is not given to LTE, the NR PDCCH can use the symbol for all RBs or only certain RBs. The DL RBs assigned to NR include RBs intended for both the NR PDSCH and the NR PDCCH. The DL RBs assigned to LTE include only RBs intended for the LTE PDSCH.
-
-**[0014]** For LTE DL, the DL assignment on the PDCCH and the actual PDSCH are transmitted in the same subframe. For NR DL, when K<sub>0</sub>=0, the DL assignment on the PDCCH and the actual PDSCH are also transmitted in the same subframe. Note the actual scheduling at the NR base station (gNB) and the LTE base station (eNB) happens before the PDCCH/PDSCH transmission. Assume NR and LTE DL scheduling is 2 subframes before the PDCCH/PDSCH transmission, then DL resource arbitration should be performed 3 subframes before the PDCCH/PDSCH transmission.
-
-**[0015]** The situation for UL is much more complicated. For LTE UL, the UL grant on the PDCCH is transmitted 4 subframes before the PUSCH transmission. For LTE random access message 3, the UL grant is carried on the PDSCH and is transmitted 6 subframes before the PUSCH transmission. For NR UL, K<sub>2</sub> can take different values for different type of traffic. For example, K<sub>2</sub> can be 2 for regular user traffic and be 4 for aperiodic channel state information (CSI, A-CSI) reports. Also, the UL grant for random access message 3 is carried on the PDSCH and is transmitted 4 subframes before the PUSCH transmission. Assuming NR and LTE UL scheduling is 2 subframes before the PDCCH transmission (for the UL grant), the actual PUSCH transmission can be in different subframes, depending on the delay between the UL grant and the PUSCH transmission. See [FIG. 2](#fig-2). This makes the UL resource arbitration quite difficult.
-
-**[0016]** Another problem is the coordination between UL resource arbitration and DL resource arbitration. The NR PUSCH, needs UL RBs and also needs DL RBs to carry the UL grant (PDCCH) for the PUSCH. Even when UL RBs are assigned to NR, when there is no NR PDCCH resource for the UL grant, no NR UL data can be transmitted. Thus, the lack of coordination would lead to poor NR UL throughput and radio resource waste.
-
-**[0017]** In addition, wireless service providers want to have the capability to favor either NR or LTE when DL/UL RBs are divided. Basically, wireless service provider would like to give either NR or LTE higher priority in more subframes when dividing RBs. This is referred to as policy-based biasing. This biasing can further complicate the coordination issue.
-
-**[0018]** One simple solution to the problem is to divide the RBs in a subframe based at least in part on the ratio of the NR and LTE demand. For example, when NR demands 50 DL RBs while LTE demands 100 DL RBs, The DL RBs are divided based at least in part on a ratio of 1:2. This will ensure NR gets some DL RBs as long as it has demand. There are some problems with this solution. First, it requires more PDCCH capacity. When the whole subframe is assigned to LTE, it may be possible to empty a buffer of one wireless device (WD). When the RBs in the subframe are split, the WD's buffer cannot be completely emptied. The WD needs to be scheduled later, which means more PDCCH resources for the WD. Secondly, DL RBs are not utilized efficiently when DL RB allocation is at RBG (RB group) level. Since NR and LTE RBG boundaries are not aligned, some DL RBs are wasted.
-
-**[0019]** Another simple solution is to use K<sub>2</sub>=4 for NR regular user traffic. Of course, this would cause increased NR UL latency and it is not a good solution.
-
-## Summary
-
-**[0020]** Some embodiments advantageously provide a method and system for radio resource arbitration for spectrum sharing.
-
-**[0021]** According to one aspect, a method in a network node for arbitration of radio resources to share the radio resources between different radio access technologies, RATs. The method includes determining a demand for resources for a first RAT and for a second RAT; and performing one of: assuming a preferred resource split ratio of 1 to n between the first RAT and the second RAT when both RATs have enough demand, n being an integer greater than 1, and determining a subframe pattern of 1:1:1:2n−1, a subframe pattern of 1:1:1:2n−1 meaning that the first RAT has higher priority than the second RAT to obtain radio resources in one subframe, followed by a subframe for which the second RAT has higher priority than the first RAT to obtain radio resources, followed by a subframe for which the first RAT has higher priority than the second RAT to obtain radio resources, followed by 2n−1 consecutive subframes for which the second RAT has higher priority than the first RAT to obtain radio resources; assuming a preferred resource split ratio of n to 1 between the first RAT and the second RAT when both RATs have enough demand, then determining a subframe pattern of n:1, a subframe pattern of n: 1 meaning that the first RAT has higher priority to obtain radio resources in n consecutive subframes, followed by a subframe for which the second RAT has higher priority to obtain radio resources; and assuming a preferred resource split ratio of 1 to 1 between the first RAT and the second RAT when both RATs have enough demand, then determining a subframe pattern of 1:1, a subframe pattern of 1:1 meaning that the first RAT has higher priority to obtain radio resources in a subframe, followed by a subframe for which the second RAT has higher priority to obtain radio resources.
-
-**[0022]** According to this aspect, in some embodiments, the first RAT is New Radio, NR, and the second RAT is Long Term Evolution, LTE. In some embodiments, resource blocks of a subframe are assigned to communications of the higher priority RAT before remaining resource blocks of the subframe are assigned to communications of the lower priority RAT. In some embodiments, a subframe pattern repeats with some exceptions. In some embodiments, a subframe patterns can change dynamically. In some embodiments, the demand for resources for the first RAT is estimated for each of a plurality of first traffic priority groups and the demand for resources for the second RAT is estimated for each of a plurality of second traffic priority groups. In some embodiments, a subframe pattern is performed separately for downlink transmissions and uplink transmissions. In some embodiments, a first number of time slots between a time of a downlink assignment for a downlink transmission and a time of the downlink transmission is zero and a second number of time slots between a time of an uplink assignment for an uplink transmission and a time of the uplink transmission is one of 2 and 4. In some embodiments, the method also includes determining a subframe pattern for uplink transmissions followed by determining a subframe pattern for downlink transmissions. In some embodiments, a time between a subframe pattern for uplink transmissions and a subframe pattern for downlink transmissions is based at least in part on at least one of: a delay between resource arbitration and downlink or uplink transmission scheduling; a delay between scheduling and transmission of a downlink assignment or uplink grant on a physical downlink control channel, PDCCH; a delay between transmission of a downlink assignment and a corresponding physical downlink shared channel, PDSCH transmission; a delay between transmission of an uplink grant and a corresponding physical uplink shared channel, PUSCH, transmission; and a time when uplink radio resources are arbitrated when multiple k2 values are supported.
-
-**[0023]** According to another aspect, a network node configured for arbitration of radio resources to share the radio resources between different radio access technologies, RATs. The network node includes: processing circuitry configured to: determine a demand for resources for a first RAT and for a second RAT; and perform one of: assuming a preferred resource split ratio of 1 to n between the first RAT and the second RAT when both RATs have enough demand, n being an integer greater than 1, and determining a subframe pattern of 1:1:1:2n−1, a subframe pattern of 1:1:1:2n−1 meaning that the first RAT has higher priority than the second RAT to obtain radio resources in one subframe, followed by a subframe for which the second RAT has higher priority than the first RAT to obtain radio resources, followed by a subframe for which the first RAT has higher priority than the second RAT to obtain radio resources, followed by 2n−1 consecutive subframes for which the second RAT has higher priority than the first RAT to obtain radio resources; assuming a preferred resource split ratio of n to 1 between the first RAT and the second RAT when both RATs have enough demand, then determining a subframe pattern of n: 1, a subframe pattern of n:1 meaning that the first RAT has higher priority to obtain radio resources in n consecutive subframes, followed by a subframe for which the second RAT has higher priority to obtain radio resources; and assuming a preferred resource split ratio of 1 to 1 between the first RAT and the second RAT when both RATs have enough demand, then determining a subframe pattern of 1:1, a subframe pattern of 1:1 meaning that the first RAT has higher priority to obtain radio resources in a subframe, followed by a subframe for which the second RAT has higher priority to obtain radio resources.
-
-**[0024]** According to this aspect, in some embodiments, the first RAT is New Radio, NR, and the second RAT is Long Term Evolution, LTE. In some embodiments, resource blocks of a subframe are assigned to communications of the higher priority RAT before remaining resource blocks of the subframe are assigned to communications of the lower priority RAT. In some embodiments, a subframe pattern repeats with some exceptions. In some embodiments, a subframe patterns can change dynamically. In some embodiments, the demand for resources for the first RAT is estimated for each of a plurality of first traffic priority groups and the demand for resources for the second RAT is estimated for each of a plurality of second traffic priority groups. In some embodiments, of a subframe pattern is performed separately for downlink transmissions and uplink transmissions. In some embodiments, a first number of time slots between a time of a downlink assignment for a downlink transmission and a time of the downlink transmission is zero and a second number of time slots between a time of an uplink assignment for an uplink transmission and a time of the uplink transmission is one of 2 and 4. In some embodiments, the processing circuitry is further configured to determine a subframe pattern for uplink transmissions followed by determining a subframe pattern for downlink transmissions. In some embodiments, a time between a subframe pattern for uplink transmissions and a subframe pattern for downlink transmissions is based at least on at least one of: a delay between resource arbitration and downlink or uplink transmission scheduling; a delay between scheduling and transmission of a downlink assignment or uplink grant on a physical downlink control channel, PDCCH; a delay between transmission of a downlink assignment and a corresponding physical downlink shared channel, PDSCH transmission; a delay between transmission of an uplink grant and a corresponding physical uplink shared channel, PUSCH, transmission; and a time when uplink radio resources are arbitrated when multiple k2 values are supported.
-
-## Brief Description of the Drawings
-
-**[0025]** A more complete understanding of the present embodiments, and the attendant advantages and features thereof, will be more readily understood by reference to the following detailed description when considered in conjunction with the accompanying drawings wherein:
-
-- **[0026]** [FIG. 1](#fig-1) is an illustration of known spectrum sharing between LTE and NR;
-- **[0027]** [FIG. 2](#fig-2) is an illustration of spectrum sharing between LTE and NR according to principles set forth herein;
-- **[0028]** [FIG. 3](#fig-3) is a schematic diagram of an example network architecture illustrating a communication system according to principles disclosed herein;
-- **[0029]** [FIG. 4](#fig-4) is a block diagram of a network node in communication with a wireless device over a wireless connection according to some embodiments of the present disclosure;
-- **[0030]** [FIG. 5](#fig-5) is a flowchart of an example process in a network node for radio resource arbitration for spectrum sharing;
-- **[0031]** [FIG. 6](#fig-6) is an illustration of spectrum sharing between LTE and NR according to principles set forth herein;
-- **[0032]** [FIG. 7](#fig-7) is an illustration of a first example of LTE/NR scheduling;
-- **[0033]** [FIG. 8](#fig-8) is an illustration of a second example of LTE/NR scheduling;
-- **[0034]** [FIG. 9](#fig-9) is an illustration of a third example of LTE/NR scheduling;
-- **[0035]** [FIG. 10](#fig-10) is an illustration of a fourth example of LTE/NR scheduling;
-- **[0036]** [FIG. 11](#fig-11) is an illustration of a fifth example of LTE/NR scheduling;
-- **[0037]** [FIG. 12](#fig-12) is an illustration of a sixth example of LTE/NR scheduling; and
-- **[0038]** [FIG. 13](#fig-13) is an illustration of a seventh example of LTE/NR scheduling.
-
-## Detailed Description
-
-**[0039]** Before describing in detail example embodiments, it is noted that the embodiments reside primarily in combinations of apparatus components and processing steps related to radio resource arbitration for spectrum sharing. Accordingly, components have been represented where appropriate by conventional symbols in the drawings, showing only those specific details that are pertinent to understanding the embodiments so as not to obscure the disclosure with details that will be readily apparent to those of ordinary skill in the art having the benefit of the description herein.
-
-**[0040]** As used herein, relational terms, such as "first" and "second," "top" and "bottom," and the like, may be used solely to distinguish one entity or element from another entity or element without necessarily requiring or implying any physical or logical relationship or order between such entities or elements.
-
-**[0041]** As used herein, relational terms, such as "first" and "second," "top" and "bottom," and the like, may be used solely to distinguish one entity or element from another entity or element without necessarily requiring or implying any physical or logical relationship or order between such entities or elements. The terminology used herein is for the purpose of describing particular embodiments only and is not intended to be limiting of the concepts described herein. As used herein, the singular forms "a", "an" and "the" are intended to include the plural forms as well, unless the context clearly indicates otherwise. It will be further understood that the terms "comprises," "comprising," "includes" and/or "including" when used herein, specify the presence of stated features, integers, steps, operations, elements, and/or components, but do not preclude the presence or addition of one or more other features, integers, steps, operations, elements, components, and/or groups thereof.
-
-**[0042]** In embodiments described herein, the joining term, "in communication with" and the like, may be used to indicate electrical or data communication, which may be accomplished by physical contact, induction, electromagnetic radiation, radio signaling, infrared signaling or optical signaling, for example. One having ordinary skill in the art will appreciate that multiple components may interoperate and modifications and variations are possible of achieving the electrical and data communication.
-
-**[0043]** In some embodiments described herein, the term "coupled," "connected," and the like, may be used herein to indicate a connection, although not necessarily directly, and may include wired and/or wireless connections.
-
-**[0044]** The terminology used herein is for the purpose of describing particular embodiments only and is not intended to be limiting of the concepts described herein. As used herein, the singular forms "a", "an" and "the" are intended to include the plural forms as well, unless the context clearly indicates otherwise. It will be further understood that the terms "comprises," "comprising." "includes" and/or "including" when used herein, specify the presence of stated features, integers, steps, operations, elements, and/or components, but do not preclude the presence or addition of one or more other features, integers, steps, operations, elements, components, and/or groups thereof.
-
-**[0045]** The term "network node" used herein can be any kind of network node comprised in a radio network which may further comprise any of base station (BS), radio base station, base transceiver station (BTS), base station controller (BSC), radio network controller (RNC), g Node B (gNB), evolved Node B (eNB or eNodeB), Node B, multi-standard radio (MSR) radio node such as MSR BS, multi-cell/multicast coordination entity (MCE), relay node, donor node controlling relay, radio access point (AP), transmission points, transmission nodes, Remote Radio Unit (RRU) Remote Radio Head (RRH), a core network node (e.g., mobile management entity (MME), self-organizing network (SON) node, a coordinating node, positioning node, MDT node, etc.), an external node (e.g., 3rd party node, a node external to the current network), nodes in distributed antenna system (DAS), a spectrum access system (SAS) node, an element management system (EMS), etc. The network node may also comprise test equipment. The term "radio node" used herein may be used to also denote a wireless device (WD) such as a wireless device (WD) or a radio network node.
-
-**[0046]** In some embodiments, the non-limiting terms wireless device (WD) or a user equipment (UE) are used interchangeably. The WD herein can be any type of wireless device capable of communicating with a network node or another WD over radio signals, such as wireless device (WD). The WD may also be a radio communication device, target device, device to device (D2D) WD, machine type WD or WD capable of machine to machine communication (M2M), low-cost and/or low-complexity WD, a sensor equipped with WD, Tablet, mobile terminals, smart phone, laptop embedded equipped (LEE), laptop mounted equipment (LME), USB dongles, Customer Premises Equipment (CPE), an Internet of Things (IoT) device, or a Narrowband IoT (NB-IoT) device etc.
-
-**[0047]** Also, in some embodiments the generic term "radio network node" is used. It can be any kind of a radio network node which may comprise any of base station, radio base station, base transceiver station, base station controller, network controller, RNC, evolved Node B (eNB), Node B, gNB, Multi-cell/multicast Coordination Entity (MCE), relay node, access point, radio access point, Remote Radio Unit (RRU) Remote Radio Head (RRH).
-
-**[0048]** Note that although terminology from one particular wireless system, such as, for example, 3GPP LTE and/or New Radio (NR), may be used in this disclosure, this should not be seen as limiting the scope of the disclosure to only the aforementioned system. Other wireless systems, including without limitation Wide Band Code Division Multiple Access (WCDMA), Worldwide Interoperability for Microwave Access (WiMax), Ultra Mobile Broadband (UMB) and Global System for Mobile Communications (GSM), may also benefit from exploiting the ideas covered within this disclosure.
-
-**[0049]** Note further, that functions described herein as being performed by a wireless device or a network node may be distributed over a plurality of wireless devices and/or network nodes. In other words, it is contemplated that the functions of the network node and wireless device described herein are not limited to performance by a single physical device and, in fact, can be distributed among several physical devices.
-
-**[0050]** Unless otherwise defined, all terms (including technical and scientific terms) used herein have the same meaning as commonly understood by one of ordinary skill in the art to which this disclosure belongs. It will be further understood that terms used herein should be interpreted as having a meaning that is consistent with their meaning in the context of this specification and the relevant art and will not be interpreted in an idealized or overly formal sense unless expressly so defined herein.
-
-**[0051]** Referring again to the drawing figures, in which like elements are referred to by like reference numerals, there is shown in [FIG. 3](#fig-3) a schematic diagram of a communication system **10**, according to an embodiment, such as a 3GPP-type cellular network that may support standards such as LTE and/or NR (5G), which comprises an access network **12**, such as a radio access network, and a core network **14**. The access network **12** comprises a plurality of network nodes **16***a*, **16***b*, **16***c* (referred to collectively as network nodes **16**), such as NBs, eNBs, gNBs or other types of wireless access points, each defining a corresponding coverage area **18***a*, **18***b*, **18***c* (referred to collectively as coverage areas **18**). Each network node **16***a*, **16***b*, **16***c* is connectable to the core network **14** over a wired or wireless connection **20**. A first wireless device (WD) **22***a* located in coverage area **18***a* is configured to wirelessly connect to, or be paged by, the corresponding network node **16***a*. A second WD **22***b* in coverage area **18***b* is wirelessly connectable to the corresponding network node **16***b*. While a plurality of WDs **22***a*, **22***b* (collectively referred to as wireless devices **22**) are illustrated in this example, the disclosed embodiments are equally applicable to a situation where a sole WD is in the coverage area or where a sole WD is connecting to the corresponding network node **16**. Note that although only two WDs **22** and three network nodes **16** are shown for convenience, the communication system may include many more WDs **22** and network nodes **16**.
-
-**[0052]** Also, it is contemplated that a WD **22** can be in simultaneous communication and/or configured to separately communicate with more than one network node **16** and more than one type of network node **16**. For example, a WD **22** can have dual connectivity with a network node **16** that supports LTE and the same or a different network node **16** that supports NR. As an example, WD **22** can be in communication with an eNB for LTE/E-UTRAN and a gNB for NR/NG-RAN.
-
-**[0053]** A network node **16** (eNB or gNB) is configured to include a subframe determiner unit determining a subframe pattern of 1:1:1:2n−1 or a subframe pattern of n:1.
-
-**[0054]** Example implementations, in accordance with an embodiment, of the WD **22** and network node **16** discussed in the preceding paragraphs will now be described with reference to [FIG. 4](#fig-4).
 
 **[0055]** The communication system **10** includes a network node **16** provided in a communication system **10** and including hardware **28** enabling it to communicate with the WD **22**. The hardware **28** may include a radio interface **30** for setting up and maintaining at least a wireless connection **32** with a WD **22** located in a coverage area **18** served by the network node **16**. The radio interface **30** may be formed as or may include, for example, one or more RF transmitters, one or more RF receivers, and/or one or more RF transceivers. The radio interface **30** includes an array of antennas **34** to radiate and receive signal(s) carrying electromagnetic waves.
 
@@ -502,7 +392,51 @@ flowchart TD
 
 **[0064]** Although [FIGS. 3](#fig-3) and [4](#fig-4) show various "units" such as subframe determiner unit **24** as being within a respective processor, it is contemplated that these units may be implemented such that a portion of the unit is stored in a corresponding memory within the processing circuitry. In other words, the units may be implemented in hardware or in a combination of hardware and software within the processing circuitry.
 
+### Arbitration process
+
 **[0065]** [FIG. 5](#fig-5) is a flowchart of an example process in a network node **16** for radio resource arbitration for spectrum sharing. One or more blocks described herein may be performed by one or more elements of network node **16** such as by one or more of processing circuitry **36** (including the subframe determining unit **24**), processor **38**, and/or radio interface **30**. Network node **16** such as via processing circuitry **36** and/or processor **38** and/or radio interface **30** is configured to determine a demand for resources for a first RAT and for a second RAT, (Block **S100**) and performing one of: assuming a preferred resource split ratio of 1 to n between the first RAT and the second RAT when both RATs have enough demand, n being an integer greater than 1, and determining a subframe pattern of 1:1:1:2n−1, a subframe pattern of 1:1:1:2n−1 meaning that the first RAT has higher priority than the second RAT to obtain radio resources in one subframe, followed by a subframe for which the second RAT has higher priority than the first RAT to obtain radio resources, followed by a subframe for which the first RAT has higher priority than the second RAT to obtain radio resources, followed by 2n−1 consecutive subframes for which the second RAT has higher priority than the first RAT to obtain radio resources (Block **S102**). The process also includes assuming a preferred resource split ratio of n to 1 between the first RAT and the second RAT when both RATs have enough demand, then determining a subframe pattern of n:1, a subframe pattern of n:1 meaning that the first RAT has higher priority to obtain radio resources in n consecutive subframes, followed by a subframe for which the second RAT has higher priority to obtain radio resources (Block **S104**). The process further includes, assuming a preferred resource split ratio of 1 to 1 between the first RAT and the second RAT when both RATs have enough demand, then determining a subframe pattern of 1:1, a subframe pattern of 1:1 meaning that the first RAT has higher priority to obtain radio resources in a subframe, followed by a subframe for which the second RAT has higher priority to obtain radio resources (Block **S106**).
+
+<a id="fig-5"></a>
+
+<p align="center">
+  <img src="figures/fig-05.svg" alt="FIG. 5: Flowchart with blocks S100, S102, S104 and S106" width="760">
+  <br>
+  <b>FIG. 5.</b> Example process for radio resource arbitration
+</p>
+
+> **Note:** The blocks are drawn in sequence, but S100 reads "perform one of", so S102, S104 and S106 are alternatives.
+
+<details>
+<summary>Mermaid version (editable)</summary>
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 620}}}%%
+flowchart TD
+    B(["BEGIN"]) --> S100
+    S100["<b>S100</b><br/>Determine a demand for resources for a first RAT and for a second RAT; and perform one of:"]
+    S100 --> S102
+    S102["<b>S102</b><br/>Assuming a preferred resource split ratio of 1 to n between the first RAT and the second RAT when both RATs have enough demand, n being an integer greater than 1, then determine a subframe pattern of 1:1:1:2n−1, a subframe pattern of 1:1:1:2n−1 meaning that the first RAT has higher priority than the second RAT to obtain radio resources in one subframe, followed by a subframe for which the second RAT has higher priority than the first RAT to obtain radio resources, followed by a subframe for which the first RAT has higher priority than the second RAT to obtain radio resources, followed by 2n−1 consecutive subframes for which the second RAT has higher priority that the first RAT to obtain radio resources"]
+    S102 --> S104
+    S104["<b>S104</b><br/>Assuming a preferred resource split ratio of n to 1 between the first RAT and the second RAT when both RATs have enough demand, then determine a subframe pattern of n:1, a subframe pattern of n:1 meaning that the first RAT has higher priority to obtain radio resources in n consecutive subframes, followed by a subframe for which the second RAT has higher priority to obtain radio resources"]
+    S104 --> S106
+    S106["<b>S106</b><br/>Assuming a preferred resource split ratio of 1 to 1 between the first RAT and the second RAT when both RATs have enough demand, then determine a subframe pattern of 1:1, a subframe pattern of 1:1 meaning that the first RAT has higher priority to obtain radio resources in a subframe, followed by a subframe for which the second RAT has higher priority to obtain radio resources"]
+    S106 --> E(["END"])
+    classDef step fill:#dbe8f6,stroke:#1f5fa8,color:#1b2733
+    classDef term fill:#e9edf2,stroke:#5b6875,color:#1b2733
+    class S100,S102,S104,S106 step
+    class B,E term
+```
+
+</details>
+
+<details>
+<summary>Original scanned drawing</summary>
+
+<p align="center">
+  <img src="figures/fig-05.png" alt="FIG. 5 as printed in the patent" width="600">
+</p>
+
+</details>
 
 **[0066]** Having described the general process flow of arrangements of the disclosure and having provided examples of hardware and software arrangements for implementing the processes and functions of the disclosure, the sections below provide details and examples of arrangements for radio resource arbitration for spectrum sharing.
 
@@ -511,6 +445,8 @@ flowchart TD
 - **[0068]** Improve throughput and user experience;
 - **[0069]** Minimize resource waste; and/or
 - **[0070]** Minimize starvation of any types of traffic.
+
+### Timing and UL/DL coordination
 
 **[0071]** In this disclosure, a spectrum sharing (SS) cell refers to a cell that provide both LTE and NR services. Both LTE and NR signals and channels can be transmitted by the SS cell.
 
@@ -522,6 +458,34 @@ flowchart TD
 
 **[0075]** For the LTE PUSCH for LTE message 3, there is a largest delay between UL scheduling and the corresponding PUSCH transmission. In this case, LTE is assigned the resources needed to carry LTE message 3. For the NR PUSCH with K<sub>2</sub>=2, demand is taken into account when performing resource arbitration for the PUSCH with K<sub>2</sub>=4. Basically, for UL resource arbitration, the demand can be from multiple K<sub>2</sub> values. This ensures that the NR UL traffic with K<sub>2</sub>=2 is not starved. This also means that not all UL RBs assigned to NR will be used immediately for the PUSCH with K<sub>2</sub>=4. Most of the RBs are likely used later for the PUSCH with K<sub>2</sub>=2. See [FIG. 6](#fig-6). Please note the figure is for the specific K<sub>2</sub> values mentioned here. The principles described here apply to other K<sub>2</sub> values.
 
+<a id="fig-6"></a>
+
+<p align="center">
+  <img src="figures/fig-06.svg" alt="FIG. 6: Timing of DL and UL resource arbitration, scheduling and transmission over subframes n-1 to n+6" width="760">
+  <br>
+  <b>FIG. 6.</b> Arbitration timing for K<sub>2</sub>=4 and K<sub>2</sub>=2
+</p>
+
+<details>
+<summary>Table version</summary>
+
+| | n−1 | n | n+1 | n+2 | n+3 | n+4 | n+5 | n+6 |
+|---|---|---|---|---|---|---|---|---|
+| *(unlabeled row)* | DL resource arbitration | DL NR/LTE scheduler | | NR/LTE PDCCH PDSCH | | | | |
+| **K2=4** | UL resource arbitration | UL NR/LTE scheduler | | | | | | NR/LTE PUSCH |
+| **K2=2** | | | | NR DL/UL scheduler | | NR PDCCH | | NR PUSCH |
+
+</details>
+
+<details>
+<summary>Original scanned drawing</summary>
+
+<p align="center">
+  <img src="figures/fig-06.png" alt="FIG. 6 as printed in the patent" width="600">
+</p>
+
+</details>
+
 **[0076]** There are other potential issues to consider:
 
 - **[0077]** In subframe n−1, when some UL RBs are assigned to NR but no DL RBs are assigned to NR, no NR UL traffic with K<sub>2</sub>=4 can be scheduled in subframe n since there are no DL RBs to carry the UL grant for K<sub>2</sub>=4; and
@@ -531,31 +495,240 @@ flowchart TD
 
 - **[0080]** Coordination within the same subframe;
 
-**[0081]** In any subframe, when UL RBs are assigned to NR intended for traffic with K<sub>2</sub>=4, DL resource arbitration should try to assign some DL RBs to NR so that UL grant for K<sub>2</sub>=4 can be transmitted.
+  **[0081]** In any subframe, when UL RBs are assigned to NR intended for traffic with K<sub>2</sub>=4, DL resource arbitration should try to assign some DL RBs to NR so that UL grant for K<sub>2</sub>=4 can be transmitted.
 
 - **[0082]** Coordination between different subframes.
 
-**[0083]** In a subframe, when UL resource division determines to assign some UL RBs to NR and it is known that some of the RBs are intended for traffic with K<sub>2</sub>=2, the DL resource division 2 subframes later may try to assign NR some DL RBs to carry the UL grant.
+  **[0083]** In a subframe, when UL resource division determines to assign some UL RBs to NR and it is known that some of the RBs are intended for traffic with K<sub>2</sub>=2, the DL resource division 2 subframes later may try to assign NR some DL RBs to carry the UL grant.
 
 **[0084]** If DL RBs and UL RBs can be assigned to the NR in any subframe, then the coordination principles set forth herein can be followed. However, there are additional restrictions.
 
+### Subframe priority patterns
+
 **[0085]** For spectrum sharing, wireless operators want to control the resources assigned to NR relative to LTE when both NR and LTE have large demand. For example, one option is to assign roughly equal amounts of resources to NR and LTE. This may be referred to as a "fair" policy. This can be achieved by assign about equal amount of subframes to NR and LTE. Let's start from one subframe. In this subframe, NR traffic has higher priority. This subframe will be assigned to NR when NR has enough traffic to fill the whole subframe. When NR traffic can't fill the whole subframe, the remaining RBs can be assigned to LTE. Then LTE traffic has higher priority in the next subframe. This subframe will be assigned to LTE when LTE has enough traffic to fill the whole subframe. Similarly, when LTE traffic can't fill the whole subframe, the remaining RBs can be assigned to NR. This process goes on for the following subframes. With this option, it is easy to follow the coordination rules above. Specifically, the UL always alternate between NR and LTE. The DL can follow the UL pattern but with a delay of 2 subframes. [FIG. 7](#fig-7) shows NR traffic has higher priority in NR subframes. But this doesn't mean those subframes are assigned entirely to NR. They are assigned to NR when NR has enough traffic. When NR doesn't have enough traffic, a certain number of RBs are assigned to NR based at least in part on NR demand. Also, [FIG. 7](#fig-7) shows resource arbitration, which happens a few subframe earlier than the actual PDSCH or PUSCH transmissions over the air. The pattern in [FIG. 7](#fig-7) allows UL/DL coordination within the same subframe as well as between different subframes. The DL pattern may be slightly different from the UL pattern due to multimedia broadcast multicast service over single frequency network (MBSFN) subframes. In MBSFN subframes, it is possible that only NR DL traffic can be transmitted. In this case, LTE subframes and NR subframes would not alternate all the time. One may see 3 NR subframes in a row since the pattern is punctured by MBSFN subframes, for example.
+
+<a id="fig-7"></a>
+
+<p align="center">
+  <img src="figures/fig-07.svg" alt="FIG. 7: Alternating NR and LTE priority in UL, with DL following 2 subframes later" width="760">
+  <br>
+  <b>FIG. 7.</b> First example of LTE/NR scheduling: pattern 1:1 ("fair" policy)
+</p>
+
+> **Note (FIGS. 7–13):** Each cell names the RAT that has **higher priority** in that subframe. The subframe numbers 1–10 were added for reference, because the drawings do not number the columns. The unlabeled arrow above the grid in the original FIG. 7 is left out of the redraw. In every drawing the DL pattern follows the UL pattern with a delay of 2 subframes.
+
+<details>
+<summary>Table version</summary>
+
+| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **UL** | **NR** | LTE | **NR** | LTE | **NR** | LTE | **NR** | LTE | **NR** | LTE |
+| **DL** | | | **NR** | LTE | **NR** | LTE | **NR** | LTE | **NR** | |
+
+</details>
+
+<details>
+<summary>Original scanned drawing</summary>
+
+<p align="center">
+  <img src="figures/fig-07.png" alt="FIG. 7 as printed in the patent" width="600">
+</p>
+
+</details>
 
 **[0086]** Sometimes operators want to give LTE more resources. For example, the operators may want to split resources between NR and LTE in a ratio of about 1:3. In this case, a pattern of 1 NR subframe followed by 3 consecutive LTE subframes is not good. See [FIG. 8](#fig-8). One can see that this pattern allows coordination between different subframes, but it fails to coordinate within the same subframe. One can shift the DL pattern to enable coordination within the same subframe, but then the coordination between different subframes is lost.
 
+<a id="fig-8"></a>
+
+<p align="center">
+  <img src="figures/fig-08.svg" alt="FIG. 8: One NR subframe followed by three LTE subframes" width="760">
+  <br>
+  <b>FIG. 8.</b> Second example: pattern 1:3
+</p>
+
+<details>
+<summary>Table version</summary>
+
+| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **UL** | **NR** | LTE | LTE | LTE | **NR** | LTE | LTE | LTE | **NR** | LTE |
+| **DL** | | | **NR** | LTE | LTE | LTE | **NR** | LTE | LTE | LTE |
+
+</details>
+
+<details>
+<summary>Original scanned drawing</summary>
+
+<p align="center">
+  <img src="figures/fig-08.png" alt="FIG. 8 as printed in the patent" width="600">
+</p>
+
+</details>
+
 **[0087]** An example of a pattern to solve the coordination issue in this case is shown in [FIG. 9](#fig-9). The pattern is 1:1:1:5 (1 NR subframe, followed by 1 LTE subframe, followed by 1 NR subframe and then followed by 5 LTE subframes). This pattern satisfies the NR to LTE resource ratio of 1:3 and it allows coordination within the same subframe as well as coordination between different subframes. Unlike the "fair" case where in-subframe coordination is achieved in every other subframe, the in-subframe coordination is achieved every 8 subframes. This means that NR UL traffic with K<sub>2</sub>=4 may be delayed by up to 8 ms. The impact due to this is not significant in most cases. Similarly, when there are some MBSFN subframes and they can only be used for NR DL, the DL subframe pattern may be different from 1:1:1:5 at times.
+
+<a id="fig-9"></a>
+
+<p align="center">
+  <img src="figures/fig-09.svg" alt="FIG. 9: Pattern of 1 NR, 1 LTE, 1 NR and 5 LTE subframes" width="760">
+  <br>
+  <b>FIG. 9.</b> Third example: pattern 1:1:1:5
+</p>
+
+<details>
+<summary>Table version</summary>
+
+| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **UL** | **NR** | LTE | **NR** | LTE | LTE | LTE | LTE | LTE | **NR** | LTE |
+| **DL** | | | **NR** | LTE | **NR** | LTE | LTE | LTE | LTE | LTE |
+
+</details>
+
+<details>
+<summary>Original scanned drawing</summary>
+
+<p align="center">
+  <img src="figures/fig-09.png" alt="FIG. 9 as printed in the patent" width="600">
+</p>
+
+</details>
 
 **[0088]** A similar issue may arise when operators want to split resources between NR and LTE in a ratio of about 1:2. In this case, a pattern of 1 NR subframe followed by 2 consecutive LTE subframes does not work, as shown in [FIG. 10](#fig-10). This pattern does not allow coordination both within a subframe and across different subframes.
 
+<a id="fig-10"></a>
+
+<p align="center">
+  <img src="figures/fig-10.svg" alt="FIG. 10: One NR subframe followed by two LTE subframes" width="760">
+  <br>
+  <b>FIG. 10.</b> Fourth example: pattern 1:2
+</p>
+
+<details>
+<summary>Table version</summary>
+
+| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **UL** | **NR** | LTE | LTE | **NR** | LTE | LTE | **NR** | LTE | LTE | **NR** |
+| **DL** | | | **NR** | LTE | LTE | **NR** | LTE | LTE | **NR** | LTE |
+
+</details>
+
+<details>
+<summary>Original scanned drawing</summary>
+
+<p align="center">
+  <img src="figures/fig-10.png" alt="FIG. 10 as printed in the patent" width="600">
+</p>
+
+</details>
+
 **[0089]** In this case, the pattern in [FIG. 11](#fig-11) may be employed. The pattern is 1:1:1:3 (1 NR subframe, followed by 1 LTE subframe, followed by 1 NR subframe and then followed by 3 LTE subframes).
+
+<a id="fig-11"></a>
+
+<p align="center">
+  <img src="figures/fig-11.svg" alt="FIG. 11: Pattern of 1 NR, 1 LTE, 1 NR and 3 LTE subframes" width="760">
+  <br>
+  <b>FIG. 11.</b> Fifth example: pattern 1:1:1:3
+</p>
+
+<details>
+<summary>Table version</summary>
+
+| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **UL** | **NR** | LTE | **NR** | LTE | LTE | LTE | **NR** | LTE | **NR** | LTE |
+| **DL** | | | **NR** | LTE | **NR** | LTE | LTE | LTE | **NR** | LTE |
+
+</details>
+
+<details>
+<summary>Original scanned drawing</summary>
+
+<p align="center">
+  <img src="figures/fig-11.png" alt="FIG. 11 as printed in the patent" width="600">
+</p>
+
+</details>
 
 **[0090]** In summary, when operators want to split resources between NR and LTE in a ratio of about 1:n (n>1), the pattern that allows UL and DL coordination is 1:1:1:2n−1 (1 NR subframe, followed by 1 LTE subframe, followed by 1 NR subframe and then followed by (2n−1) LTE subframes). Please note, although the proposed pattern allows coordination both within a subframe and across different subframes, the distance between two subframes in which NR has higher priority in both UL and DL increases with n. This means the UL traffic with K<sub>2</sub>=4 may be delayed and the delay may increase with n. It is also noted that the DL pattern may be different from 1:1:1:2n−1 when MBSFN subframes are encountered.
 
 **[0091]** On the other hand, when operators want to split resources between NR and LTE in a ratio of about n:1 (n>1), the pattern of n:1 (n NR subframe, followed by 1 LTE subframe) can be employed. The patterns for 2:1 and 3:1 are shown in [FIGS. 12](#fig-12) and [13](#fig-13).
 
+<a id="fig-12"></a>
+
+<p align="center">
+  <img src="figures/fig-12.svg" alt="FIG. 12: Two NR subframes followed by one LTE subframe" width="760">
+  <br>
+  <b>FIG. 12.</b> Sixth example: pattern 2:1
+</p>
+
+<details>
+<summary>Table version</summary>
+
+| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **UL** | **NR** | **NR** | LTE | **NR** | **NR** | LTE | **NR** | **NR** | LTE | **NR** |
+| **DL** | | | **NR** | **NR** | LTE | **NR** | **NR** | LTE | **NR** | **NR** |
+
+</details>
+
+<details>
+<summary>Original scanned drawing</summary>
+
+<p align="center">
+  <img src="figures/fig-12.png" alt="FIG. 12 as printed in the patent" width="600">
+</p>
+
+</details>
+
+<a id="fig-13"></a>
+
+<p align="center">
+  <img src="figures/fig-13.svg" alt="FIG. 13: Three NR subframes followed by one LTE subframe" width="760">
+  <br>
+  <b>FIG. 13.</b> Seventh example: pattern 3:1
+</p>
+
+<details>
+<summary>Table version</summary>
+
+| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **UL** | **NR** | **NR** | **NR** | LTE | **NR** | **NR** | **NR** | LTE | **NR** | **NR** |
+| **DL** | | | **NR** | **NR** | **NR** | LTE | **NR** | **NR** | **NR** | LTE |
+
+</details>
+
+<details>
+<summary>Original scanned drawing</summary>
+
+<p align="center">
+  <img src="figures/fig-13.png" alt="FIG. 13 as printed in the patent" width="600">
+</p>
+
+</details>
+
+**Comparison of the patterns in FIGS. 7–13** *(added in transcription)*
+
+| Figure | NR:LTE ratio | Pattern | Coordination within the same subframe and between different subframes |
+|---|---|---|---|
+| [FIG. 7](#fig-7) | 1:1 | 1:1 | Both |
+| [FIG. 8](#fig-8) | 1:3 | 1:3 | Between different subframes only |
+| [FIG. 9](#fig-9) | 1:3 | 1:1:1:5 | Both |
+| [FIG. 10](#fig-10) | 1:2 | 1:2 | Not both |
+| [FIG. 11](#fig-11) | 1:2 | 1:1:1:3 | Both |
+| [FIG. 12](#fig-12) | 2:1 | 2:1 | Pattern "can be employed" ([0091]) |
+| [FIG. 13](#fig-13) | 3:1 | 3:1 | Pattern "can be employed" ([0091]) |
+
+### Priority groups and dynamic biasing
+
 **[0092]** Both LTE and NR traffic can be divided into multiple priority groups. The demand can be estimated for each priority group. The biasing policy can be applied to one or more priority groups.
 
 **[0093]** The biasing can be dynamically changed. For example, the quality of service (QoS) for each priority group can be monitored in real time. Based on the achieved QoS for one or more priority groups, a given biasing may be selected.
+
+### Method and network node aspects
 
 **[0094]** According to one aspect, a method in a network node **16** for arbitration of radio resources to share the radio resources between different radio access technologies, RATs. The method includes determining, via the processing circuitry **68**, a demand for resources for a first RAT and for a second RAT; and performing one of: assuming a preferred resource split ratio of 1 to n between the first RAT and the second RAT when both RATs have enough demand, n being an integer greater than 1, and determining a subframe pattern of 1:1:1:2n−1, a subframe pattern of 1:1:1:2n−1 meaning that the first RAT has higher priority than the second RAT to obtain radio resources in one subframe, followed by a subframe for which the second RAT has higher priority than the first RAT to obtain radio resources, followed by a subframe for which the first RAT has higher priority than the second RAT to obtain radio resources, followed by 2n−1 consecutive subframes for which the second RAT has higher priority than the first RAT to obtain radio resources; assuming a preferred resource split ratio of n to 1 between the first RAT and the second RAT when both RATs have enough demand, then determining a subframe pattern of n:1, a subframe pattern of n:1 meaning that the first RAT has higher priority to obtain radio resources in n consecutive subframes, followed by a subframe for which the second RAT has higher priority to obtain radio resources; and assuming a preferred resource split ratio of 1 to 1 between the first RAT and the second RAT when both RATs have enough demand, then determining a subframe pattern of 1:1, a subframe pattern of 1:1 meaning that the first RAT has higher priority to obtain radio resources in a subframe, followed by a subframe for which the second RAT has higher priority to obtain radio resources
 
@@ -564,6 +737,8 @@ flowchart TD
 **[0096]** According to another aspect, a network node **16** configured for arbitration of radio resources to share the radio resources between different radio access technologies, RATs. The network node **16** includes: processing circuitry **68** configured to: determine a demand for resources for a first RAT and for a second RAT; and perform one of: assuming a preferred resource split ratio of 1 to n between the first RAT and the second RAT when both RATs have enough demand, n being an integer greater than 1, and determining a subframe pattern of 1:1:1:2n−1, a subframe pattern of 1:1:1:2n−1 meaning that the first RAT has higher priority than the second RAT to obtain radio resources in one subframe, followed by a subframe for which the second RAT has higher priority than the first RAT to obtain radio resources, followed by a subframe for which the first RAT has higher priority than the second RAT to obtain radio resources, followed by 2n−1 consecutive subframes for which the second RAT has higher priority than the first RAT to obtain radio resources; assuming a preferred resource split ratio of n to 1 between the first RAT and the second RAT when both RATs have enough demand, then determining a subframe pattern of n:1, a subframe pattern of n:1 meaning that the first RAT has higher priority to obtain radio resources in n consecutive subframes, followed by a subframe for which the second RAT has higher priority to obtain radio resources; and assuming a preferred resource split ratio of 1 to 1 between the first RAT and the second RAT when both RATs have enough demand, then determining a subframe pattern of 1:1, a subframe pattern of 1:1 meaning that the first RAT has higher priority to obtain radio resources in a subframe, followed by a subframe for which the second RAT has higher priority to obtain radio resources.
 
 **[0097]** According to this aspect, in some embodiments, the first RAT is New Radio, NR, and the second RAT is Long Term Evolution, LTE. In some embodiments, resource blocks of a subframe are assigned to communications of the higher priority RAT before remaining resource blocks of the subframe are assigned to communications of the lower priority RAT. In some embodiments, a subframe pattern repeats with some exceptions. In some embodiments, a subframe patterns can change dynamically. In some embodiments, the demand for resources for the first RAT is estimated for each of a plurality of first traffic priority groups and the demand for resources for the second RAT is estimated for each of a plurality of second traffic priority groups. In some embodiments, of a subframe pattern is performed separately for downlink transmissions and uplink transmissions. In some embodiments, a first number of time slots between a time of a downlink assignment for a downlink transmission and a time of the downlink transmission is zero and a second number of time slots between a time of an uplink assignment for an uplink transmission and a time of the uplink transmission is one of 2 and 4. In some embodiments, the processing circuitry **68** is further configured to determine a subframe pattern for uplink transmissions followed by determining a subframe pattern for downlink transmissions. In some embodiments, a time between a subframe pattern for uplink transmissions and a subframe pattern for downlink transmissions is based at least in part on at least one of: a delay between resource arbitration and downlink or uplink transmission scheduling; a delay between scheduling and transmission of a downlink assignment or uplink grant on a physical downlink control channel, PDCCH; a delay between transmission of a downlink assignment and a corresponding physical downlink shared channel, PDSCH transmission; a delay between transmission of an uplink grant and a corresponding physical uplink shared channel, PUSCH, transmission; and a time when uplink radio resources are arbitrated when multiple k2 values are supported.
+
+### Implementation and scope
 
 **[0098]** As will be appreciated by one of skill in the art, the concepts described herein may be embodied as a method, data processing system, and/or computer program product. Accordingly, the concepts described herein may take the form of an entirely hardware embodiment, an entirely software embodiment or an embodiment combining software and hardware aspects all generally referred to herein as a "circuit" or "module." Furthermore, the disclosure may take the form of a computer program product on a tangible computer usable storage medium having computer program code embodied in the medium that can be executed by a computer. Any suitable tangible computer readable medium may be utilized including hard disks, CD-ROMs, electronic storage devices, optical storage devices, or magnetic storage devices.
 

@@ -12,7 +12,7 @@
   <b>Overview.</b> Details: <a href="#background">1. Spectrum sharing</a> · <a href="#subframe-priority-patterns">2. Priority patterns</a> · <a href="#timing-and-uldl-coordination">3. Timing</a> · <a href="#slot-offsets-k0-k1-and-k2">4. Slot offsets</a>
 </p>
 
-This repository documents a method for sharing one radio spectrum between LTE and 5G NR. It contains the full text of the patent with its 13 figures redrawn, and an added explanation of the slot offsets K<sub>0</sub>, K<sub>1</sub> and K<sub>2</sub> for FDD and TDD. It holds documentation only and has no program code.
+This repository documents a method for sharing one radio spectrum between LTE and 5G NR. It contains the full text of the patent with its 13 figures redrawn, and added explanations of the resource arbitrator and of the slot offsets K<sub>0</sub>, K<sub>1</sub> and K<sub>2</sub> for FDD and TDD. It holds documentation only and has no program code.
 
 ## Project structure
 
@@ -25,6 +25,8 @@ PRB-Arbitration-for-Spectrum-sharing/
     ├── overview.svg               Overview image at the top
     ├── fig-01.svg … fig-13.svg    Patent figures, redrawn
     ├── fig-01.png … fig-13.png    Patent figures, original scans
+    ├── arbitrator.svg             Where the resource arbitrator sits
+    ├── arbitrator-decision.svg    How it divides the RBs
     ├── slot-offsets.svg           K0, K1 and K2 on a timeline
     ├── slot-structure.svg         Symbols inside D, S and U slots
     ├── fdd-frame.svg              FDD frame, 15 kHz
@@ -39,6 +41,7 @@ PRB-Arbitration-for-Spectrum-sharing/
 | Part of this document | Source |
 |---|---|
 | [Abstract](#abstract), and [Technical field](#technical-field) to [Claims](#claims) | Patent text, with added notes marked as such |
+| [Resource arbitrator](#resource-arbitrator) | Added explanation, not part of the patent |
 | [Slot offsets K0, K1 and K2](#slot-offsets-k0-k1-and-k2) | Added explanation, not part of the patent |
 | [Transcription notes](#transcription-notes) | Added list of likely errors in the original |
 
@@ -47,6 +50,9 @@ PRB-Arbitration-for-Spectrum-sharing/
 - [Project structure](#project-structure)
 - [Abstract](#abstract)
 - [Figures](#figures) (FIGS. 1–13)
+- [Resource arbitrator](#resource-arbitrator)
+  - [Where the arbitrator is](#where-the-arbitrator-is)
+  - [How it works between LTE and NR](#how-it-works-between-lte-and-nr)
 - [Slot offsets K0, K1 and K2](#slot-offsets-k0-k1-and-k2)
   - [Slot structure](#slot-structure)
   - [FDD frame](#fdd-frame)
@@ -102,6 +108,49 @@ Each figure appears next to the paragraph that describes it. Select a figure num
 | [FIG. 13](#fig-13) | Seventh example: pattern 3:1 | [0091] |
 
 > **Note:** The figures are clean redraws of the patent drawings, with NR in blue and LTE in orange. Open "Original scanned drawing" under a figure to compare it with the original. Notes like this one, the table and Mermaid versions, and the subheadings in the Detailed Description were added during transcription.
+
+---
+
+## Resource Arbitrator
+
+> **Note:** This section was added as an explanation and is not part of the patent. The patent never uses the word "arbitrator". It describes a function called resource arbitration, and "resource arbitrator" is the name used here for the part of the network node that performs it.
+
+### Where the arbitrator is
+
+In the patent's example network ([FIG. 3](#fig-3)), the arbitrator is in the **network node**, meaning the base station (eNB or gNB), and not in the wireless device or the core network. It sits **before the LTE and NR schedulers**: it decides how many resource blocks (RBs) each RAT gets, and each scheduler then uses only its own share.
+
+<p align="center">
+  <img src="figures/arbitrator.svg" alt="Block diagram of network node 16. LTE demand, operator policy and NR demand feed the resource arbitrator in subframe n-1. It sets the pattern, checks which RAT has priority and divides the RBs. RBs for LTE go to the LTE scheduler and RBs for NR go to the NR scheduler, which work independently in subframe n. Both use radio interface 30 and one shared spectrum. PDCCH and PDSCH are sent in n+2 and the PUSCH in n+6" width="760">
+  <br>
+  <b>Position of the arbitrator between LTE and NR</b>
+</p>
+
+| What the patent says | Where |
+|---|---|
+| The network node (eNB or gNB) includes the subframe determiner unit that sets the pattern | [0053], [FIG. 3](#fig-3) |
+| That unit is number 24, inside processor 38 of processing circuitry 36 | [FIG. 4](#fig-4), [0057] |
+| The network node determines the demand of both RATs and then the pattern | [0065], [FIG. 5](#fig-5) |
+| Arbitration runs one subframe before scheduling, and the two schedulers then work independently | [0013] |
+| "Network node" is defined broadly, and its functions may be spread over several physical devices | [0045], [0049] |
+
+The patent has no single drawing of this. [FIG. 4](#fig-4) shows unit 24 but not the schedulers, and [FIG. 6](#fig-6) shows only the timing. The diagram above combines them. The patent also does not name a protocol layer for the arbitrator.
+
+### How it works between LTE and NR
+
+1. **Collect the demand.** The arbitrator estimates how many DL and UL resources LTE and NR each need ([0011], [0065]).
+2. **Set the pattern.** The operator's preferred NR:LTE split gives the subframe pattern, such as 1:1, 1:1:1:5 or 3:1 ([0085]–[0091]).
+3. **Check the priority.** The pattern says which RAT has higher priority in this subframe.
+4. **Divide the RBs.** The priority RAT gets what it needs, up to the whole subframe. The other RAT gets what is left ([0085]).
+5. **Coordinate UL and DL.** If NR gets UL RBs, the arbitrator also tries to give NR some DL RBs to carry the uplink grant. For K<sub>2</sub>=4 this is in the same subframe, and for K<sub>2</sub>=2 it is 2 subframes later ([0081], [0083]).
+6. **Hand over.** The LTE and NR schedulers receive their RBs and schedule their own devices ([0013]).
+
+<p align="center">
+  <img src="figures/arbitrator-decision.svg" alt="The priority RAT gets the RBs it needs first and the other RAT gets the rest. Examples with 100 RBs: NR priority with NR 120 and LTE 80 gives NR 100. NR priority with NR 30 and LTE 100 gives NR 30 and LTE 70. LTE priority with NR 100 and LTE 60 gives NR 40 and LTE 60. LTE priority with NR 50 and LTE 100 gives LTE 100" width="760">
+  <br>
+  <b>How the RBs of one subframe are divided.</b> The numbers are examples
+</p>
+
+Priority therefore does not mean the whole subframe is always taken. LTE can use NR's unused RBs, and NR can use LTE's. The examples leave out two special cases: the DL RBs kept for NR uplink grants in step 5, and the UL RBs that LTE needs for random access message 3 ([0075]).
 
 ---
 
@@ -1186,6 +1235,6 @@ These points in the original look like errors or inconsistencies. The transcript
 
 - **Purpose:** This document is for education and research only. It is not legal advice and not an official copy of the patent. For any legal or official use, rely on the version published by the United States Patent and Trademark Office (USPTO).
 - **Patent rights:** All rights in the patent belong to their respective owners. Nothing in this repository, including the MIT License, grants a license to use the patented method.
-- **Added content:** The redrawn figures, notes, slot offset section and TDD examples were added for explanation. They are not part of the patent and do not limit or interpret its claims.
+- **Added content:** The redrawn figures, notes, resource arbitrator section, slot offset section and TDD examples were added for explanation. They are not part of the patent and do not limit or interpret its claims.
 - **Technical accuracy:** The LTE and NR values are simplified examples. Check them against the current 3GPP specifications before using them in a network or product.
 - **No warranty:** The content is provided "as is", without warranty of any kind. It may contain errors.

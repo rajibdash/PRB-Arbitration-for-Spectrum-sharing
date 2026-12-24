@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 632" width="1000" height="632" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Where the resource arbitrator sits between LTE and NR</title>
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b2733"/></marker></defs>
+<rect width="1000" height="632" fill="#fff"/>
+<text x="75" y="34" font-size="16" fill="#5b6875" font-weight="700" text-anchor="middle">Subframe</text>
+<rect x="150" y="14" width="836" height="506" rx="12" fill="#fafbfc" stroke="#8a949e" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="170" y="42" font-size="17" fill="#1b2733" font-weight="700" text-anchor="start">Network node 16 (eNB or gNB), processing circuitry 36</text>
+<rect x="180" y="62" width="235" height="66" rx="6" fill="#f8cf95" stroke="#b8741a" stroke-width="1.8"/>
+<text x="297.5" y="90.5" font-size="17" fill="#7a4a08" font-weight="700" text-anchor="middle">LTE demand</text>
+<text x="297.5" y="111.5" font-size="16" fill="#1b2733" font-weight="400" text-anchor="middle">downlink and uplink</text>
+<rect x="451" y="62" width="235" height="66" rx="6" fill="#e9edf2" stroke="#5b6875" stroke-width="1.8"/>
+<text x="568.5" y="90.5" font-size="17" fill="#1b2733" font-weight="700" text-anchor="middle">Operator policy</text>
+<text x="568.5" y="111.5" font-size="16" fill="#1b2733" font-weight="400" text-anchor="middle">preferred NR:LTE split</text>
+<rect x="722" y="62" width="235" height="66" rx="6" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.8"/>
+<text x="839.5" y="90.5" font-size="17" fill="#1f5fa8" font-weight="700" text-anchor="middle">NR demand</text>
+<text x="839.5" y="111.5" font-size="16" fill="#1b2733" font-weight="400" text-anchor="middle">downlink and uplink</text>
+<path d="M297 128V164" stroke="#1b2733" stroke-width="2.2" fill="none" marker-end="url(#m)"/>
+<path d="M568 128V164" stroke="#1b2733" stroke-width="2.2" fill="none" marker-end="url(#m)"/>
+<path d="M839 128V164" stroke="#1b2733" stroke-width="2.2" fill="none" marker-end="url(#m)"/>
+<rect x="180" y="166" width="777" height="150" rx="8" fill="#fff" stroke="#1b2733" stroke-width="3"/>
+<text x="568" y="196" font-size="21" fill="#1b2733" font-weight="700" text-anchor="middle">Resource arbitrator</text>
+<rect x="196" y="212" width="237" height="90" rx="6" fill="#e9edf2" stroke="#5b6875" stroke-width="1.8"/>
+<text x="314.5" y="242" font-size="17" fill="#1b2733" font-weight="700" text-anchor="middle">1. Set the pattern</text>
+<text x="314.5" y="263" font-size="16" fill="#1b2733" font-weight="400" text-anchor="middle">subframe determiner</text>
+<text x="314.5" y="284" font-size="16" fill="#1b2733" font-weight="400" text-anchor="middle">unit 24</text>
+<rect x="450" y="212" width="237" height="90" rx="6" fill="#e9edf2" stroke="#5b6875" stroke-width="1.8"/>
+<text x="568.5" y="242" font-size="17" fill="#1b2733" font-weight="700" text-anchor="middle">2. Check priority</text>
+<text x="568.5" y="263" font-size="16" fill="#1b2733" font-weight="400" text-anchor="middle">LTE or NR in this</text>
+<text x="568.5" y="284" font-size="16" fill="#1b2733" font-weight="400" text-anchor="middle">subframe?</text>
+<rect x="704" y="212" width="237" height="90" rx="6" fill="#e9edf2" stroke="#5b6875" stroke-width="1.8"/>
+<text x="822.5" y="242" font-size="17" fill="#1b2733" font-weight="700" text-anchor="middle">3. Divide the RBs</text>
+<text x="822.5" y="263" font-size="16" fill="#1b2733" font-weight="400" text-anchor="middle">separately for DL</text>
+<text x="822.5" y="284" font-size="16" fill="#1b2733" font-weight="400" text-anchor="middle">and UL</text>
+<path d="M433 257H448" stroke="#1b2733" stroke-width="2.2" fill="none" marker-end="url(#m)"/>
+<path d="M687 257H702" stroke="#1b2733" stroke-width="2.2" fill="none" marker-end="url(#m)"/>
+<path d="M297 316V384" stroke="#1b2733" stroke-width="2.2" fill="none" marker-end="url(#m)"/>
+<path d="M839 316V384" stroke="#1b2733" stroke-width="2.2" fill="none" marker-end="url(#m)"/>
+<text x="311" y="356" font-size="16" fill="#7a4a08" font-weight="700" text-anchor="start">RBs for LTE</text>
+<text x="825" y="356" font-size="16" fill="#1f5fa8" font-weight="700" text-anchor="end">RBs for NR</text>
+<rect x="180" y="386" width="235" height="62" rx="6" fill="#f8cf95" stroke="#b8741a" stroke-width="1.8"/>
+<text x="297.5" y="412.5" font-size="17" fill="#7a4a08" font-weight="700" text-anchor="middle">LTE scheduler</text>
+<text x="297.5" y="433.5" font-size="16" fill="#1b2733" font-weight="400" text-anchor="middle">picks LTE devices</text>
+<rect x="722" y="386" width="235" height="62" rx="6" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.8"/>
+<text x="839.5" y="412.5" font-size="17" fill="#1f5fa8" font-weight="700" text-anchor="middle">NR scheduler</text>
+<text x="839.5" y="433.5" font-size="16" fill="#1b2733" font-weight="400" text-anchor="middle">picks NR devices</text>
+<text x="568" y="412" font-size="16" fill="#5b6875" font-weight="400" text-anchor="middle">The schedulers work</text>
+<text x="568" y="433" font-size="16" fill="#5b6875" font-weight="400" text-anchor="middle">independently</text>
+<path d="M297 448V474" stroke="#1b2733" stroke-width="2.2" fill="none" marker-end="url(#m)"/>
+<path d="M839 448V474" stroke="#1b2733" stroke-width="2.2" fill="none" marker-end="url(#m)"/>
+<rect x="180" y="476" width="777" height="34" rx="6" fill="#e9edf2" stroke="#5b6875" stroke-width="1.8"/>
+<text x="568.5" y="499" font-size="17" fill="#1b2733" font-weight="700" text-anchor="middle">Radio interface 30: one shared spectrum</text>
+<path d="M297 510V560" stroke="#1b2733" stroke-width="2.2" fill="none" marker-end="url(#m)"/>
+<path d="M839 510V560" stroke="#1b2733" stroke-width="2.2" fill="none" marker-end="url(#m)"/>
+<rect x="180" y="562" width="235" height="56" rx="6" fill="#f8cf95" stroke="#b8741a" stroke-width="1.8"/>
+<text x="297.5" y="596" font-size="17" fill="#7a4a08" font-weight="700" text-anchor="middle">LTE devices</text>
+<rect x="722" y="562" width="235" height="56" rx="6" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.8"/>
+<text x="839.5" y="596" font-size="17" fill="#1f5fa8" font-weight="700" text-anchor="middle">NR devices</text>
+<text x="75" y="236" font-size="18" fill="#1b2733" font-weight="700" text-anchor="middle">n−1</text>
+<text x="75" y="257" font-size="16" fill="#5b6875" font-weight="400" text-anchor="middle">arbitration</text>
+<text x="75" y="412" font-size="18" fill="#1b2733" font-weight="700" text-anchor="middle">n</text>
+<text x="75" y="433" font-size="16" fill="#5b6875" font-weight="400" text-anchor="middle">scheduling</text>
+<text x="75" y="536" font-size="18" fill="#1b2733" font-weight="700" text-anchor="middle">n+2</text>
+<text x="75" y="557" font-size="16" fill="#5b6875" font-weight="400" text-anchor="middle">PDCCH, PDSCH</text>
+<text x="75" y="590" font-size="18" fill="#1b2733" font-weight="700" text-anchor="middle">n+6</text>
+<text x="75" y="611" font-size="16" fill="#5b6875" font-weight="400" text-anchor="middle">PUSCH</text>
+<text x="568" y="586" font-size="16" fill="#5b6875" font-weight="400" text-anchor="middle">Timing shown for DL (K<tspan dy="4" font-size="12">0</tspan><tspan dy="-4"> = 0)</tspan></text>
+<text x="568" y="607" font-size="16" fill="#5b6875" font-weight="400" text-anchor="middle">and UL (K<tspan dy="4" font-size="12">2</tspan><tspan dy="-4"> = 4)</tspan></text>
+</svg>

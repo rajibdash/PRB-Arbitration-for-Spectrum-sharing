@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 414" width="1000" height="414" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>How the resource arbitrator divides the RBs of one subframe</title>
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b2733"/></marker></defs>
+<rect width="1000" height="414" fill="#fff"/>
+<rect x="20" y="16" width="300" height="64" rx="6" fill="#e9edf2" stroke="#5b6875" stroke-width="1.8"/>
+<text x="170" y="43.5" font-size="17" fill="#1b2733" font-weight="700" text-anchor="middle">Subframe starts</text>
+<text x="170" y="64.5" font-size="16" fill="#1b2733" font-weight="400" text-anchor="middle">which RAT has priority?</text>
+<rect x="350" y="16" width="300" height="64" rx="6" fill="#e9edf2" stroke="#5b6875" stroke-width="1.8"/>
+<text x="500" y="43.5" font-size="17" fill="#1b2733" font-weight="700" text-anchor="middle">Priority RAT first</text>
+<text x="500" y="64.5" font-size="16" fill="#1b2733" font-weight="400" text-anchor="middle">gets the RBs it needs</text>
+<rect x="680" y="16" width="300" height="64" rx="6" fill="#e9edf2" stroke="#5b6875" stroke-width="1.8"/>
+<text x="830" y="43.5" font-size="17" fill="#1b2733" font-weight="700" text-anchor="middle">Other RAT next</text>
+<text x="830" y="64.5" font-size="16" fill="#1b2733" font-weight="400" text-anchor="middle">gets the RBs that are left</text>
+<path d="M320 48H347" stroke="#1b2733" stroke-width="2.2" fill="none" marker-end="url(#m)"/>
+<path d="M650 48H677" stroke="#1b2733" stroke-width="2.2" fill="none" marker-end="url(#m)"/>
+<text x="20" y="120" font-size="16" fill="#5b6875" font-weight="700" text-anchor="start">Priority</text>
+<text x="150" y="120" font-size="16" fill="#5b6875" font-weight="700" text-anchor="start">Demand in RBs</text>
+<text x="380" y="120" font-size="16" fill="#5b6875" font-weight="700" text-anchor="start">Result: 100 RBs in the subframe</text>
+<rect x="20" y="134" width="100" height="44" rx="6" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.8"/>
+<text x="70" y="162" font-size="18" fill="#1f5fa8" font-weight="700" text-anchor="middle">NR</text>
+<text x="150" y="162" font-size="17" fill="#1b2733" font-weight="400" text-anchor="start">NR 120, LTE 80</text>
+<rect x="380" y="134" width="600" height="44" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.8"/>
+<text x="380" y="162" font-size="16" fill="#1b2733" font-weight="400" text-anchor="middle"></text>
+<text x="680" y="162" font-size="17" fill="#1f5fa8" font-weight="700" text-anchor="middle">NR 100</text>
+<rect x="20" y="194" width="100" height="44" rx="6" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.8"/>
+<text x="70" y="222" font-size="18" fill="#1f5fa8" font-weight="700" text-anchor="middle">NR</text>
+<text x="150" y="222" font-size="17" fill="#1b2733" font-weight="400" text-anchor="start">NR 30, LTE 100</text>
+<rect x="380" y="194" width="180" height="44" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.8"/>
+<text x="380" y="222" font-size="16" fill="#1b2733" font-weight="400" text-anchor="middle"></text>
+<text x="470" y="222" font-size="17" fill="#1f5fa8" font-weight="700" text-anchor="middle">NR 30</text>
+<rect x="560" y="194" width="420" height="44" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.8"/>
+<text x="770" y="222" font-size="17" fill="#7a4a08" font-weight="700" text-anchor="middle">LTE 70</text>
+<rect x="20" y="254" width="100" height="44" rx="6" fill="#f8cf95" stroke="#b8741a" stroke-width="1.8"/>
+<text x="70" y="282" font-size="18" fill="#7a4a08" font-weight="700" text-anchor="middle">LTE</text>
+<text x="150" y="282" font-size="17" fill="#1b2733" font-weight="400" text-anchor="start">NR 100, LTE 60</text>
+<rect x="380" y="254" width="240" height="44" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.8"/>
+<text x="380" y="282" font-size="16" fill="#1b2733" font-weight="400" text-anchor="middle"></text>
+<text x="500" y="282" font-size="17" fill="#1f5fa8" font-weight="700" text-anchor="middle">NR 40</text>
+<rect x="620" y="254" width="360" height="44" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.8"/>
+<text x="800" y="282" font-size="17" fill="#7a4a08" font-weight="700" text-anchor="middle">LTE 60</text>
+<rect x="20" y="314" width="100" height="44" rx="6" fill="#f8cf95" stroke="#b8741a" stroke-width="1.8"/>
+<text x="70" y="342" font-size="18" fill="#7a4a08" font-weight="700" text-anchor="middle">LTE</text>
+<text x="150" y="342" font-size="17" fill="#1b2733" font-weight="400" text-anchor="start">NR 50, LTE 100</text>
+<rect x="380" y="314" width="600" height="44" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.8"/>
+<text x="680" y="342" font-size="17" fill="#7a4a08" font-weight="700" text-anchor="middle">LTE 100</text>
+<text x="20" y="398" font-size="16" fill="#5b6875" font-weight="400" text-anchor="start">The RB numbers are examples. The rule follows paragraph [0085].</text>
+</svg>

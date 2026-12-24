@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 650" width="1100" height="650" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>FIG. 4: Wireless device 22 and network node 16</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b2733"/></marker></defs>
+<rect width="1100" height="650" fill="#fff"/>
+<text x="1085" y="28" font-size="18" fill="#5b6875" font-weight="600" text-anchor="end" >Communication system 10</text>
+<rect x="10" y="45" width="460" height="590" rx="4" fill="#fff" stroke="#1b2733" stroke-width="2.2" />
+<text x="240" y="76" font-size="22" fill="#1b2733" font-weight="700" text-anchor="middle" >Wireless device 22</text>
+<rect x="630" y="45" width="460" height="590" rx="4" fill="#fff" stroke="#1b2733" stroke-width="2.2" />
+<text x="860" y="76" font-size="22" fill="#1b2733" font-weight="700" text-anchor="middle" >Network node 16</text>
+<rect x="35" y="92" width="410" height="96" rx="14" fill="#f4f6f8" stroke="#1b2733" stroke-width="1.6" />
+<text x="240" y="119" font-size="19" fill="#1b2733" font-weight="600" text-anchor="middle" >SW 56</text>
+<rect x="85" y="130" width="310" height="44" rx="6" fill="#fff" stroke="#1b2733" stroke-width="1.6" />
+<text x="240" y="158" font-size="19" fill="#1b2733" font-weight="600" text-anchor="middle" >Client application 58</text>
+<rect x="35" y="202" width="410" height="415" rx="14" fill="#f4f6f8" stroke="#1b2733" stroke-width="1.6" />
+<text x="240" y="229" font-size="19" fill="#1b2733" font-weight="600" text-anchor="middle" >HW 44</text>
+<rect x="60" y="245" width="360" height="110" rx="6" fill="#dbe8f6" stroke="#1b2733" stroke-width="1.6" />
+<text x="240" y="272" font-size="19" fill="#1b2733" font-weight="600" text-anchor="middle" >Radio interface 46</text>
+<rect x="110" y="290" width="260" height="46" rx="6" fill="#fff" stroke="#1b2733" stroke-width="1.6" />
+<text x="240" y="319" font-size="19" fill="#1b2733" font-weight="600" text-anchor="middle" >Antennas 48</text>
+<rect x="60" y="375" width="360" height="225" rx="6" fill="#dbe8f6" stroke="#1b2733" stroke-width="1.6" />
+<text x="240" y="402" font-size="19" fill="#1b2733" font-weight="600" text-anchor="middle" >Processing circuitry 50</text>
+<rect x="85" y="417" width="310" height="44" rx="6" fill="#fff" stroke="#1b2733" stroke-width="1.6" />
+<text x="240" y="445" font-size="19" fill="#1b2733" font-weight="600" text-anchor="middle" >Memory 54</text>
+<rect x="85" y="475" width="310" height="108" rx="6" fill="#fff" stroke="#1b2733" stroke-width="1.6" />
+<text x="240" y="535" font-size="19" fill="#1b2733" font-weight="600" text-anchor="middle" >Processor 52</text>
+<rect x="655" y="92" width="410" height="96" rx="14" fill="#f4f6f8" stroke="#1b2733" stroke-width="1.6" />
+<text x="860" y="146" font-size="19" fill="#1b2733" font-weight="600" text-anchor="middle" >SW 42</text>
+<rect x="655" y="202" width="410" height="415" rx="14" fill="#f4f6f8" stroke="#1b2733" stroke-width="1.6" />
+<text x="860" y="229" font-size="19" fill="#1b2733" font-weight="600" text-anchor="middle" >HW 28</text>
+<rect x="680" y="245" width="360" height="110" rx="6" fill="#dbe8f6" stroke="#1b2733" stroke-width="1.6" />
+<text x="860" y="272" font-size="19" fill="#1b2733" font-weight="600" text-anchor="middle" >Radio interface 30</text>
+<rect x="730" y="290" width="260" height="46" rx="6" fill="#fff" stroke="#1b2733" stroke-width="1.6" />
+<text x="860" y="319" font-size="19" fill="#1b2733" font-weight="600" text-anchor="middle" >Antennas 34</text>
+<rect x="680" y="375" width="360" height="225" rx="6" fill="#dbe8f6" stroke="#1b2733" stroke-width="1.6" />
+<text x="860" y="402" font-size="19" fill="#1b2733" font-weight="600" text-anchor="middle" >Processing circuitry 36</text>
+<rect x="705" y="417" width="310" height="44" rx="6" fill="#fff" stroke="#1b2733" stroke-width="1.6" />
+<text x="860" y="445" font-size="19" fill="#1b2733" font-weight="600" text-anchor="middle" >Memory 40</text>
+<rect x="705" y="475" width="310" height="108" rx="6" fill="#fff" stroke="#1b2733" stroke-width="1.6" />
+<text x="860" y="502" font-size="19" fill="#1b2733" font-weight="600" text-anchor="middle" >Processor 38</text>
+<rect x="725" y="517" width="270" height="50" rx="6" fill="#f8cf95" stroke="#1b2733" stroke-width="1.6" />
+<text x="860" y="548" font-size="18" fill="#1b2733" font-weight="600" text-anchor="middle" >Subframe determiner unit 24</text>
+<line x1="422" y1="300" x2="678" y2="300" stroke="#1b2733" stroke-width="2.2" stroke-dasharray="9 6" marker-start="url(#a)" marker-end="url(#a)"/>
+<rect x="490" y="260" width="120" height="0" rx="0" fill="none" stroke="none" stroke-width="0" />
+<text x="550" y="257.05" font-size="18" fill="#1b2733" font-weight="600" text-anchor="middle" >Wireless</text>
+<text x="550" y="279.55" font-size="18" fill="#1b2733" font-weight="600" text-anchor="middle" >connection 32</text>
+</svg>

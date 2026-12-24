@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 935" width="1100" height="935" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>FIG. 5: Process for radio resource arbitration</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b2733"/></marker></defs>
+<rect width="1100" height="935" fill="#fff"/>
+<rect x="470" y="12" width="160" height="48" rx="24" fill="#e9edf2" stroke="#1b2733" stroke-width="2" />
+<text x="550" y="43" font-size="20" fill="#1b2733" font-weight="700" text-anchor="middle" >BEGIN</text>
+<line x1="550" y1="60" x2="550" y2="96" stroke="#1b2733" stroke-width="2" marker-end="url(#a)"/>
+<rect x="20" y="96" width="1060" height="57" rx="4" fill="#fff" stroke="#1b2733" stroke-width="2" />
+<rect x="20" y="96" width="100" height="57" rx="4" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="2" />
+<text x="70" y="132.5" font-size="22" fill="#fff" font-weight="700" text-anchor="middle" >S100</text>
+<text x="142" y="132" font-size="20" fill="#1b2733" font-weight="400" text-anchor="start" >Determine a demand for resources for a first RAT and for a second RAT; and perform one of:</text>
+<line x1="550" y1="153" x2="550" y2="189" stroke="#1b2733" stroke-width="2" marker-end="url(#a)"/>
+<rect x="20" y="189" width="1060" height="246" rx="4" fill="#fff" stroke="#1b2733" stroke-width="2" />
+<rect x="20" y="189" width="100" height="246" rx="4" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="2" />
+<text x="70" y="320" font-size="22" fill="#fff" font-weight="700" text-anchor="middle" >S102</text>
+<text x="142" y="225" font-size="20" fill="#1b2733" font-weight="400" text-anchor="start" >Assuming a preferred resource split ratio of 1 to n between the first RAT and the second RAT</text>
+<text x="142" y="252" font-size="20" fill="#1b2733" font-weight="400" text-anchor="start" >when both RATs have enough demand, n being an integer greater than 1, then determine a</text>
+<text x="142" y="279" font-size="20" fill="#1b2733" font-weight="400" text-anchor="start" >subframe pattern of 1:1:1:2n−1, a subframe pattern of 1:1:1:2n−1 meaning that the first RAT</text>
+<text x="142" y="306" font-size="20" fill="#1b2733" font-weight="400" text-anchor="start" >has higher priority than the second RAT to obtain radio resources in one subframe, followed</text>
+<text x="142" y="333" font-size="20" fill="#1b2733" font-weight="400" text-anchor="start" >by a subframe for which the second RAT has higher priority than the first RAT to obtain radio</text>
+<text x="142" y="360" font-size="20" fill="#1b2733" font-weight="400" text-anchor="start" >resources, followed by a subframe for which the first RAT has higher priority than the second</text>
+<text x="142" y="387" font-size="20" fill="#1b2733" font-weight="400" text-anchor="start" >RAT to obtain radio resources, followed by 2n−1 consecutive subframes for which the second</text>
+<text x="142" y="414" font-size="20" fill="#1b2733" font-weight="400" text-anchor="start" >RAT has higher priority that the first RAT to obtain radio resources</text>
+<line x1="550" y1="435" x2="550" y2="471" stroke="#1b2733" stroke-width="2" marker-end="url(#a)"/>
+<rect x="20" y="471" width="1060" height="165" rx="4" fill="#fff" stroke="#1b2733" stroke-width="2" />
+<rect x="20" y="471" width="100" height="165" rx="4" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="2" />
+<text x="70" y="561.5" font-size="22" fill="#fff" font-weight="700" text-anchor="middle" >S104</text>
+<text x="142" y="507" font-size="20" fill="#1b2733" font-weight="400" text-anchor="start" >Assuming a preferred resource split ratio of n to 1 between the first RAT and the second RAT</text>
+<text x="142" y="534" font-size="20" fill="#1b2733" font-weight="400" text-anchor="start" >when both RATs have enough demand, then determine a subframe pattern of n:1, a subframe</text>
+<text x="142" y="561" font-size="20" fill="#1b2733" font-weight="400" text-anchor="start" >pattern of n:1 meaning that the first RAT has higher priority to obtain radio resources in n</text>
+<text x="142" y="588" font-size="20" fill="#1b2733" font-weight="400" text-anchor="start" >consecutive subframes, followed by a subframe for which the second RAT has higher priority to</text>
+<text x="142" y="615" font-size="20" fill="#1b2733" font-weight="400" text-anchor="start" >obtain radio resources</text>
+<line x1="550" y1="636" x2="550" y2="672" stroke="#1b2733" stroke-width="2" marker-end="url(#a)"/>
+<rect x="20" y="672" width="1060" height="165" rx="4" fill="#fff" stroke="#1b2733" stroke-width="2" />
+<rect x="20" y="672" width="100" height="165" rx="4" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="2" />
+<text x="70" y="762.5" font-size="22" fill="#fff" font-weight="700" text-anchor="middle" >S106</text>
+<text x="142" y="708" font-size="20" fill="#1b2733" font-weight="400" text-anchor="start" >Assuming a preferred resource split ratio of 1 to 1 between the first RAT and the second RAT</text>
+<text x="142" y="735" font-size="20" fill="#1b2733" font-weight="400" text-anchor="start" >when both RATs have enough demand, then determine a subframe pattern of 1:1, a subframe</text>
+<text x="142" y="762" font-size="20" fill="#1b2733" font-weight="400" text-anchor="start" >pattern of 1:1 meaning that the first RAT has higher priority to obtain radio resources in a</text>
+<text x="142" y="789" font-size="20" fill="#1b2733" font-weight="400" text-anchor="start" >subframe, followed by a subframe for which the second RAT has higher priority to obtain radio</text>
+<text x="142" y="816" font-size="20" fill="#1b2733" font-weight="400" text-anchor="start" >resources</text>
+<line x1="550" y1="837" x2="550" y2="873" stroke="#1b2733" stroke-width="2" marker-end="url(#a)"/>
+<rect x="470" y="873" width="160" height="48" rx="24" fill="#e9edf2" stroke="#1b2733" stroke-width="2" />
+<text x="550" y="904" font-size="20" fill="#1b2733" font-weight="700" text-anchor="middle" >END</text>
+</svg>

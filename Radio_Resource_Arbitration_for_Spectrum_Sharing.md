@@ -24,17 +24,33 @@ A method and network node for radio resource arbitration for spectrum sharing ar
 
 ## Drawings
 
+*Transcription note:* each figure is a clean redraw of the patent drawing. Expand "Original scanned drawing" under a figure to compare it with the original. NR is blue and LTE is orange throughout.
+
 <a id="fig-1"></a>
 ### FIG. 1: Known spectrum sharing between LTE and NR
 
-![FIG. 1: Dynamic spectrum sharing. Frequency versus time in 1 ms subframes, with resources divided between LTE (hatched) and NR (white)](figures/fig-01.png)
+<img src="figures/fig-01.svg" alt="FIG. 1: Dynamic spectrum sharing. Frequency versus time in 1 ms subframes, with resources divided between LTE (orange) and NR (blue)" width="800">
 
-*Transcription note:* the chart is titled "Dynamic Spectrum Sharing". The vertical axis is frequency and the horizontal axis is time, divided into 1 ms subframes. Hatched areas are LTE and white areas are NR. Some subframes go entirely to one RAT, and others are split in frequency between LTE and NR.
+<details>
+<summary>Original scanned drawing</summary>
+
+<img src="figures/fig-01.png" alt="FIG. 1 as printed in the patent" width="600">
+
+</details>
+
+*Transcription note:* the chart is titled "Dynamic Spectrum Sharing". The vertical axis is frequency and the horizontal axis is time, divided into 1 ms subframes. Orange areas are LTE and blue areas are NR (hatched and white in the original), with bar positions measured from the scan. Some subframes go entirely to one RAT, and others are split in frequency between LTE and NR.
 
 <a id="fig-2"></a>
 ### FIG. 2: Spectrum sharing between LTE and NR (UL scheduling and transmission timing)
 
-![FIG. 2: Timing of LTE and NR UL scheduling, PDCCH/PDSCH and PUSCH over subframes n to n+8](figures/fig-02.png)
+<img src="figures/fig-02.svg" alt="FIG. 2: Timing of LTE and NR UL scheduling, PDCCH/PDSCH and PUSCH over subframes n to n+8" width="800">
+
+<details>
+<summary>Original scanned drawing</summary>
+
+<img src="figures/fig-02.png" alt="FIG. 2 as printed in the patent" width="600">
+
+</details>
 
 | RAT | n | n+1 | n+2 | n+3 | n+4 | n+5 | n+6 | n+7 | n+8 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -48,30 +64,60 @@ A method and network node for radio resource arbitration for spectrum sharing ar
 <a id="fig-3"></a>
 ### FIG. 3: Example network architecture
 
-![FIG. 3: Communication system 10 with access network 12, core network 14, network nodes 16a to 16c, coverage areas 18a to 18c, connection 20, wireless devices 22a and 22b, and subframe determiner unit 24](figures/fig-03.png)
+<img src="figures/fig-03.svg" alt="FIG. 3: Communication system 10 with access network 12, core network 14, network nodes 16a to 16c, coverage areas 18a to 18c, connection 20, wireless devices 22a and 22b, and subframe determiner unit 24" width="800">
+
+<details>
+<summary>Original scanned drawing</summary>
+
+<img src="figures/fig-03.png" alt="FIG. 3 as printed in the patent" width="600">
+
+</details>
 
 ```mermaid
-flowchart LR
+%%{init: {"flowchart": {"nodeSpacing": 25, "rankSpacing": 40, "subGraphTitleMargin": {"top": 4, "bottom": 10}}}}%%
+flowchart TB
     subgraph SYS["Communication system 10"]
+        direction TB
         subgraph AN["Access network 12"]
-            subgraph CA["Coverage area 18a"]
-                NA["Network node 16a"]
-                WA["Wireless device 22a"]
+            subgraph CC["Coverage area 18c"]
+                direction TB
+                NC["Network node 16c"]
+                SDU["Subframe determiner<br/>unit 24"]
             end
             subgraph CB["Coverage area 18b"]
+                direction TB
                 NB["Network node 16b"]
                 WB["Wireless device 22b"]
             end
-            subgraph CC["Coverage area 18c"]
-                NC["Network node 16c<br/>Subframe determiner unit 24"]
+            subgraph CA["Coverage area 18a"]
+                direction TB
+                NA["Network node 16a"]
+                WA["Wireless device 22a"]
             end
         end
-        CN(("Core network 14"))
+        CN(["Core network 14"])
     end
-    WA -. wireless .- NA
-    WB -. wireless .- NB
+    NA -. wireless .- WA
+    NB -. wireless .- WB
+    SDU --- NC
     NC -- "Connection 20" --- CN
+    classDef node16 fill:#1f5fa8,stroke:#1f5fa8,color:#ffffff
+    classDef device fill:#dbe8f6,stroke:#1f5fa8,color:#1b2733
+    classDef unit fill:#f8cf95,stroke:#b8741a,color:#1b2733
+    classDef core fill:#e9edf2,stroke:#5b6875,color:#1b2733
+    class NA,NB,NC node16
+    class WA,WB device
+    class SDU unit
+    class CN core
+    classDef outer fill:#ffffff,stroke:#5b6875,color:#1b2733
+    classDef access fill:#f4f8fc,stroke:#1f5fa8,color:#1b2733
+    classDef area fill:#ffffff,stroke:#8fb2d8,color:#1b2733
+    class SYS outer
+    class AN access
+    class CA,CB,CC area
 ```
+
+*Transcription note:* the original draws the core network 14 inside the outline of the access network 12. The redraw places them side by side, because [0051] describes them as separate parts of the communication system 10.
 
 | Numeral | Element |
 |---|---|
@@ -87,57 +133,97 @@ flowchart LR
 <a id="fig-4"></a>
 ### FIG. 4: Network node in communication with a wireless device
 
-![FIG. 4: Block diagram of wireless device 22 and network node 16 connected by wireless connection 32](figures/fig-04.png)
+<img src="figures/fig-04.svg" alt="FIG. 4: Block diagram of wireless device 22 and network node 16 connected by wireless connection 32" width="800">
+
+<details>
+<summary>Original scanned drawing</summary>
+
+<img src="figures/fig-04.png" alt="FIG. 4 as printed in the patent" width="600">
+
+</details>
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 15, "rankSpacing": 28, "padding": 8, "subGraphTitleMargin": {"top": 2, "bottom": 6}}}}%%
 flowchart LR
     subgraph WD["Wireless device 22"]
+        direction TB
         subgraph WSW["SW 56"]
             APP["Client application 58"]
         end
         subgraph WHW["HW 44"]
+            direction TB
             subgraph WRI["Radio interface 46"]
                 WANT["Antennas 48"]
             end
             subgraph WPC["Processing circuitry 50"]
-                WMEM["Memory 54"]
-                WPROC["Processor 52"]
+                direction TB
+                WMEM["Memory 54"] ~~~ WPROC["Processor 52"]
             end
+            WRI ~~~ WPC
         end
+        WSW ~~~ WHW
     end
     subgraph NN["Network node 16"]
+        direction TB
         NSW["SW 42"]
         subgraph NHW["HW 28"]
+            direction TB
             subgraph NRI["Radio interface 30"]
                 NANT["Antennas 34"]
             end
             subgraph NPC["Processing circuitry 36"]
+                direction TB
                 NMEM["Memory 40"]
                 subgraph NPROC["Processor 38"]
-                    SDU["Subframe determiner unit 24"]
+                    SDU["Subframe determiner<br/>unit 24"]
                 end
+                NMEM ~~~ NPROC
             end
+            NRI ~~~ NPC
         end
+        NSW ~~~ NHW
     end
-    WANT <-. "Wireless connection 32" .-> NANT
+    WD <-. "Wireless<br/>connection 32" .-> NN
+    classDef part fill:#dbe8f6,stroke:#1f5fa8,color:#1b2733
+    classDef unit fill:#f8cf95,stroke:#b8741a,color:#1b2733
+    class APP,WANT,WMEM,WPROC,NSW,NANT,NMEM part
+    class SDU unit
+    classDef outer fill:#ffffff,stroke:#1b2733,color:#1b2733
+    classDef group fill:#f4f6f8,stroke:#5b6875,color:#1b2733
+    classDef inner fill:#ffffff,stroke:#8fb2d8,color:#1b2733
+    class WD,NN outer
+    class WSW,WHW,NHW group
+    class WRI,WPC,NRI,NPC,NPROC inner
 ```
 
 <a id="fig-5"></a>
 ### FIG. 5: Example process in a network node for radio resource arbitration
 
-![FIG. 5: Flowchart with blocks S100, S102, S104 and S106](figures/fig-05.png)
+<img src="figures/fig-05.svg" alt="FIG. 5: Flowchart with blocks S100, S102, S104 and S106" width="800">
+
+<details>
+<summary>Original scanned drawing</summary>
+
+<img src="figures/fig-05.png" alt="FIG. 5 as printed in the patent" width="600">
+
+</details>
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 620}}}%%
 flowchart TD
     B(["BEGIN"]) --> S100
-    S100["Determine a demand for resources for a first RAT and for a second RAT; and perform one of: <b>S100</b>"]
+    S100["<b>S100</b><br/>Determine a demand for resources for a first RAT and for a second RAT; and perform one of:"]
     S100 --> S102
-    S102["Assuming a preferred resource split ratio of 1 to n between the first RAT and the second RAT when both RATs have enough demand, n being an integer greater than 1, then determine a subframe pattern of 1:1:1:2n−1, a subframe pattern of 1:1:1:2n−1 meaning that the first RAT has higher priority than the second RAT to obtain radio resources in one subframe, followed by a subframe for which the second RAT has higher priority than the first RAT to obtain radio resources, followed by a subframe for which the first RAT has higher priority than the second RAT to obtain radio resources, followed by 2n−1 consecutive subframes for which the second RAT has higher priority that the first RAT to obtain radio resources <b>S102</b>"]
+    S102["<b>S102</b><br/>Assuming a preferred resource split ratio of 1 to n between the first RAT and the second RAT when both RATs have enough demand, n being an integer greater than 1, then determine a subframe pattern of 1:1:1:2n−1, a subframe pattern of 1:1:1:2n−1 meaning that the first RAT has higher priority than the second RAT to obtain radio resources in one subframe, followed by a subframe for which the second RAT has higher priority than the first RAT to obtain radio resources, followed by a subframe for which the first RAT has higher priority than the second RAT to obtain radio resources, followed by 2n−1 consecutive subframes for which the second RAT has higher priority that the first RAT to obtain radio resources"]
     S102 --> S104
-    S104["Assuming a preferred resource split ratio of n to 1 between the first RAT and the second RAT when both RATs have enough demand, then determine a subframe pattern of n:1, a subframe pattern of n:1 meaning that the first RAT has higher priority to obtain radio resources in n consecutive subframes, followed by a subframe for which the second RAT has higher priority to obtain radio resources <b>S104</b>"]
+    S104["<b>S104</b><br/>Assuming a preferred resource split ratio of n to 1 between the first RAT and the second RAT when both RATs have enough demand, then determine a subframe pattern of n:1, a subframe pattern of n:1 meaning that the first RAT has higher priority to obtain radio resources in n consecutive subframes, followed by a subframe for which the second RAT has higher priority to obtain radio resources"]
     S104 --> S106
-    S106["Assuming a preferred resource split ratio of 1 to 1 between the first RAT and the second RAT when both RATs have enough demand, then determine a subframe pattern of 1:1, a subframe pattern of 1:1 meaning that the first RAT has higher priority to obtain radio resources in a subframe, followed by a subframe for which the second RAT has higher priority to obtain radio resources <b>S106</b>"]
+    S106["<b>S106</b><br/>Assuming a preferred resource split ratio of 1 to 1 between the first RAT and the second RAT when both RATs have enough demand, then determine a subframe pattern of 1:1, a subframe pattern of 1:1 meaning that the first RAT has higher priority to obtain radio resources in a subframe, followed by a subframe for which the second RAT has higher priority to obtain radio resources"]
     S106 --> E(["END"])
+    classDef step fill:#dbe8f6,stroke:#1f5fa8,color:#1b2733
+    classDef term fill:#e9edf2,stroke:#5b6875,color:#1b2733
+    class S100,S102,S104,S106 step
+    class B,E term
 ```
 
 *Transcription note:* the blocks are drawn in sequence, but S100 reads "perform one of", so S102, S104 and S106 are alternatives.
@@ -145,7 +231,14 @@ flowchart TD
 <a id="fig-6"></a>
 ### FIG. 6: Spectrum sharing between LTE and NR (arbitration timing for K<sub>2</sub>=4 and K<sub>2</sub>=2)
 
-![FIG. 6: Timing of DL and UL resource arbitration, scheduling and transmission over subframes n-1 to n+6](figures/fig-06.png)
+<img src="figures/fig-06.svg" alt="FIG. 6: Timing of DL and UL resource arbitration, scheduling and transmission over subframes n-1 to n+6" width="800">
+
+<details>
+<summary>Original scanned drawing</summary>
+
+<img src="figures/fig-06.png" alt="FIG. 6 as printed in the patent" width="600">
+
+</details>
 
 | | n−1 | n | n+1 | n+2 | n+3 | n+4 | n+5 | n+6 |
 |---|---|---|---|---|---|---|---|---|
@@ -155,7 +248,7 @@ flowchart TD
 
 ### FIGS. 7–13: Subframe priority patterns
 
-*Transcription note:* each cell in the tables names the RAT that has **higher priority** in that subframe. The subframe numbers 1–10 were added for reference, because the drawings do not number the columns. In every drawing the DL pattern follows the UL pattern with a delay of 2 subframes.
+*Transcription note:* each cell in the tables names the RAT that has **higher priority** in that subframe. The subframe numbers 1–10 were added for reference, because the drawings do not number the columns. The unlabeled arrow above the grid in the original FIG. 7 is left out of the redraw. In every drawing the DL pattern follows the UL pattern with a delay of 2 subframes.
 
 | Figure | NR:LTE ratio | Pattern | Coordination within the same subframe and between different subframes |
 |---|---|---|---|
@@ -170,7 +263,14 @@ flowchart TD
 <a id="fig-7"></a>
 #### FIG. 7: First example of LTE/NR scheduling (1:1, "fair" policy)
 
-![FIG. 7: Alternating NR and LTE priority in UL, with DL following 2 subframes later](figures/fig-07.png)
+<img src="figures/fig-07.svg" alt="FIG. 7: Alternating NR and LTE priority in UL, with DL following 2 subframes later" width="800">
+
+<details>
+<summary>Original scanned drawing</summary>
+
+<img src="figures/fig-07.png" alt="FIG. 7 as printed in the patent" width="600">
+
+</details>
 
 | | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -180,7 +280,14 @@ flowchart TD
 <a id="fig-8"></a>
 #### FIG. 8: Second example of LTE/NR scheduling (1:3)
 
-![FIG. 8: One NR subframe followed by three LTE subframes](figures/fig-08.png)
+<img src="figures/fig-08.svg" alt="FIG. 8: One NR subframe followed by three LTE subframes" width="800">
+
+<details>
+<summary>Original scanned drawing</summary>
+
+<img src="figures/fig-08.png" alt="FIG. 8 as printed in the patent" width="600">
+
+</details>
 
 | | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -190,7 +297,14 @@ flowchart TD
 <a id="fig-9"></a>
 #### FIG. 9: Third example of LTE/NR scheduling (1:1:1:5)
 
-![FIG. 9: Pattern of 1 NR, 1 LTE, 1 NR and 5 LTE subframes](figures/fig-09.png)
+<img src="figures/fig-09.svg" alt="FIG. 9: Pattern of 1 NR, 1 LTE, 1 NR and 5 LTE subframes" width="800">
+
+<details>
+<summary>Original scanned drawing</summary>
+
+<img src="figures/fig-09.png" alt="FIG. 9 as printed in the patent" width="600">
+
+</details>
 
 | | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -200,7 +314,14 @@ flowchart TD
 <a id="fig-10"></a>
 #### FIG. 10: Fourth example of LTE/NR scheduling (1:2)
 
-![FIG. 10: One NR subframe followed by two LTE subframes](figures/fig-10.png)
+<img src="figures/fig-10.svg" alt="FIG. 10: One NR subframe followed by two LTE subframes" width="800">
+
+<details>
+<summary>Original scanned drawing</summary>
+
+<img src="figures/fig-10.png" alt="FIG. 10 as printed in the patent" width="600">
+
+</details>
 
 | | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -210,7 +331,14 @@ flowchart TD
 <a id="fig-11"></a>
 #### FIG. 11: Fifth example of LTE/NR scheduling (1:1:1:3)
 
-![FIG. 11: Pattern of 1 NR, 1 LTE, 1 NR and 3 LTE subframes](figures/fig-11.png)
+<img src="figures/fig-11.svg" alt="FIG. 11: Pattern of 1 NR, 1 LTE, 1 NR and 3 LTE subframes" width="800">
+
+<details>
+<summary>Original scanned drawing</summary>
+
+<img src="figures/fig-11.png" alt="FIG. 11 as printed in the patent" width="600">
+
+</details>
 
 | | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -220,7 +348,14 @@ flowchart TD
 <a id="fig-12"></a>
 #### FIG. 12: Sixth example of LTE/NR scheduling (2:1)
 
-![FIG. 12: Two NR subframes followed by one LTE subframe](figures/fig-12.png)
+<img src="figures/fig-12.svg" alt="FIG. 12: Two NR subframes followed by one LTE subframe" width="800">
+
+<details>
+<summary>Original scanned drawing</summary>
+
+<img src="figures/fig-12.png" alt="FIG. 12 as printed in the patent" width="600">
+
+</details>
 
 | | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -230,7 +365,14 @@ flowchart TD
 <a id="fig-13"></a>
 #### FIG. 13: Seventh example of LTE/NR scheduling (3:1)
 
-![FIG. 13: Three NR subframes followed by one LTE subframe](figures/fig-13.png)
+<img src="figures/fig-13.svg" alt="FIG. 13: Three NR subframes followed by one LTE subframe" width="800">
+
+<details>
+<summary>Original scanned drawing</summary>
+
+<img src="figures/fig-13.png" alt="FIG. 13 as printed in the patent" width="600">
+
+</details>
 
 | | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -515,7 +657,7 @@ These points in the original look like errors or inconsistencies. The transcript
 |---|---|---|
 | FIG. 2, subframe n+6 | "NR PDCCH" | Likely "NR PUSCH", from the K<sub>2</sub>=4 timing in [0015] |
 | FIG. 2, subframe n+2 | "NR PDCCH" twice | One may have been meant as "NR PDSCH", because [0015] says the grant for NR message 3 is carried on the PDSCH |
-| FIG. 4 | "PROCESOR 38" | Processor 38; spelled correctly in the Mermaid version |
+| FIG. 4 | "PROCESOR 38" | Processor 38; spelled correctly in the redrawn versions |
 | FIG. 5, block S102 | "higher priority that the first RAT" | Likely "than" |
 | [0094], [0096], [0097] | "processing circuitry 68" | FIG. 4 and [0056] number the network node's processing circuitry 36; 68 appears in no drawing |
 | [0065] | "subframe determining unit 24" | Called "subframe determiner unit 24" elsewhere |

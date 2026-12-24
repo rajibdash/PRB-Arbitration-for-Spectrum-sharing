@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="1100" height="520" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>FIG. 1: Dynamic spectrum sharing between LTE and NR</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b2733"/></marker></defs>
+<rect width="1100" height="520" fill="#fff"/>
+<text x="550" y="38" font-size="24" fill="#1b2733" font-weight="700" text-anchor="middle" >Dynamic spectrum sharing</text>
+<rect x="70" y="110" width="990" height="305" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.5" />
+<line x1="99.2742" y1="110" x2="99.2742" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="118.968" y1="110" x2="118.968" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="135.468" y1="110" x2="135.468" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="198.008" y1="110" x2="198.008" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="216.371" y1="110" x2="216.371" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="235.798" y1="110" x2="235.798" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="254.161" y1="110" x2="254.161" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="273.589" y1="110" x2="273.589" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="333.202" y1="110" x2="333.202" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="352.629" y1="110" x2="352.629" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="370.992" y1="110" x2="370.992" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="390.286" y1="110" x2="390.286" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="439.121" y1="110" x2="439.121" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="460.145" y1="110" x2="460.145" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="477.71" y1="110" x2="477.71" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="497.137" y1="110" x2="497.137" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="560.476" y1="110" x2="560.476" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="576.177" y1="110" x2="576.177" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="597.202" y1="110" x2="597.202" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="614.766" y1="110" x2="614.766" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="668.125" y1="110" x2="668.125" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="686.488" y1="110" x2="686.488" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="704.851" y1="110" x2="704.851" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="767.391" y1="110" x2="767.391" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="785.887" y1="110" x2="785.887" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="805.181" y1="110" x2="805.181" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="819.819" y1="110" x2="819.819" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="838.181" y1="110" x2="838.181" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="857.609" y1="110" x2="857.609" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="875.972" y1="110" x2="875.972" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="893.403" y1="110" x2="893.403" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="911.766" y1="110" x2="911.766" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="966.056" y1="110" x2="966.056" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<line x1="985.484" y1="110" x2="985.484" y2="415" stroke="#8fb2d8" stroke-width="1" />
+<rect x="99.9395" y="265" width="35.9274" height="150" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.2" />
+<rect x="199.073" y="265" width="16.6331" height="150" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.2" />
+<rect x="236.996" y="265" width="52.5605" height="150" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.2" />
+<rect x="334.798" y="265" width="36.5927" height="150" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.2" />
+<rect x="440.585" y="265" width="75.1815" height="150" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.2" />
+<rect x="559.677" y="265" width="16.6331" height="150" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.2" />
+<rect x="596.935" y="265" width="37.2581" height="150" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.2" />
+<rect x="688.75" y="265" width="79.8387" height="150" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.2" />
+<rect x="786.552" y="265" width="31.9355" height="150" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.2" />
+<rect x="877.435" y="265" width="16.2339" height="150" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.2" />
+<rect x="929.597" y="265" width="55.8871" height="150" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.2" />
+<rect x="70" y="110" width="15.9677" height="305" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.2" />
+<rect x="154.895" y="110" width="25.5484" height="305" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.2" />
+<rect x="289.556" y="110" width="25.2823" height="305" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.2" />
+<rect x="406.653" y="110" width="15.9677" height="305" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.2" />
+<rect x="515.766" y="110" width="25.2823" height="305" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.2" />
+<rect x="634.194" y="110" width="13.9718" height="305" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.2" />
+<rect x="722.016" y="110" width="26.6129" height="305" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.2" />
+<rect x="929.597" y="110" width="19.2944" height="305" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.2" />
+<rect x="1005.44" y="110" width="20.625" height="305" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.2" />
+<rect x="1044.03" y="110" width="15.9677" height="305" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.2" />
+<line x1="289.556" y1="266" x2="289.556" y2="414" stroke="#f8cf95" stroke-width="3" />
+<line x1="515.766" y1="266" x2="515.766" y2="414" stroke="#f8cf95" stroke-width="3" />
+<line x1="634.194" y1="266" x2="634.194" y2="414" stroke="#f8cf95" stroke-width="3" />
+<line x1="722.016" y1="266" x2="722.016" y2="414" stroke="#f8cf95" stroke-width="3" />
+<line x1="748.629" y1="266" x2="748.629" y2="414" stroke="#f8cf95" stroke-width="3" />
+<line x1="948.891" y1="266" x2="948.891" y2="414" stroke="#f8cf95" stroke-width="3" />
+<line x1="70" y1="415" x2="70" y2="70" stroke="#1b2733" stroke-width="2" marker-end="url(#a)"/>
+<line x1="70" y1="415" x2="1085" y2="415" stroke="#1b2733" stroke-width="2" marker-end="url(#a)"/>
+<text x="36" y="262.5" font-size="20" fill="#1b2733" font-weight="600" text-anchor="middle" transform="rotate(-90 36 262.5)">Frequency</text>
+<text x="1060" y="447" font-size="20" fill="#1b2733" font-weight="600" text-anchor="middle" >Time</text>
+<line x1="459.48" y1="96" x2="459.48" y2="110" stroke="#1b2733" stroke-width="1.2" />
+<line x1="477.71" y1="96" x2="477.71" y2="110" stroke="#1b2733" stroke-width="1.2" />
+<text x="468.595" y="88" font-size="18" fill="#1b2733" font-weight="600" text-anchor="middle" >1 ms</text>
+<rect x="420" y="465" width="34" height="24" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.5" />
+<text x="464" y="483" font-size="18" fill="#1b2733" font-weight="600" text-anchor="start" >LTE</text>
+<rect x="560" y="465" width="34" height="24" rx="0" fill="#dbe8f6" stroke="#1f5fa8" stroke-width="1.5" />
+<text x="604" y="483" font-size="18" fill="#1b2733" font-weight="600" text-anchor="start" >NR</text>
+</svg>

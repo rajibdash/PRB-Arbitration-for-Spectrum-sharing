@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 250" width="1100" height="250" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>FIG. 8: NR/LTE subframe priority pattern 1:3</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b2733"/></marker></defs>
+<rect width="1100" height="250" fill="#fff"/>
+<text x="20" y="36" font-size="21" fill="#1b2733" font-weight="700" text-anchor="start" >Pattern NR:LTE = 1:3</text>
+<rect x="890" y="18" width="34" height="24" rx="0" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="1.5" />
+<text x="934" y="36" font-size="18" fill="#1b2733" font-weight="600" text-anchor="start" >NR</text>
+<rect x="1000" y="18" width="34" height="24" rx="0" fill="#f8cf95" stroke="#b8741a" stroke-width="1.5" />
+<text x="1044" y="36" font-size="18" fill="#1b2733" font-weight="600" text-anchor="start" >LTE</text>
+<text x="50" y="83" font-size="16" fill="#5b6875" font-weight="600" text-anchor="middle" >Subframe</text>
+<text x="149.5" y="83" font-size="17" fill="#5b6875" font-weight="600" text-anchor="middle" >1</text>
+<text x="248.5" y="83" font-size="17" fill="#5b6875" font-weight="600" text-anchor="middle" >2</text>
+<text x="347.5" y="83" font-size="17" fill="#5b6875" font-weight="600" text-anchor="middle" >3</text>
+<text x="446.5" y="83" font-size="17" fill="#5b6875" font-weight="600" text-anchor="middle" >4</text>
+<text x="545.5" y="83" font-size="17" fill="#5b6875" font-weight="600" text-anchor="middle" >5</text>
+<text x="644.5" y="83" font-size="17" fill="#5b6875" font-weight="600" text-anchor="middle" >6</text>
+<text x="743.5" y="83" font-size="17" fill="#5b6875" font-weight="600" text-anchor="middle" >7</text>
+<text x="842.5" y="83" font-size="17" fill="#5b6875" font-weight="600" text-anchor="middle" >8</text>
+<text x="941.5" y="83" font-size="17" fill="#5b6875" font-weight="600" text-anchor="middle" >9</text>
+<text x="1040.5" y="83" font-size="17" fill="#5b6875" font-weight="600" text-anchor="middle" >10</text>
+<text x="50" y="136" font-size="24" fill="#1b2733" font-weight="700" text-anchor="middle" >UL</text>
+<rect x="100" y="98" width="99" height="58" rx="0" fill="#1f5fa8" stroke="#fff" stroke-width="3" />
+<text x="149.5" y="135" font-size="21" fill="#fff" font-weight="700" text-anchor="middle" >NR</text>
+<rect x="199" y="98" width="99" height="58" rx="0" fill="#f8cf95" stroke="#fff" stroke-width="3" />
+<text x="248.5" y="135" font-size="21" fill="#1b2733" font-weight="700" text-anchor="middle" >LTE</text>
+<rect x="298" y="98" width="99" height="58" rx="0" fill="#f8cf95" stroke="#fff" stroke-width="3" />
+<text x="347.5" y="135" font-size="21" fill="#1b2733" font-weight="700" text-anchor="middle" >LTE</text>
+<rect x="397" y="98" width="99" height="58" rx="0" fill="#f8cf95" stroke="#fff" stroke-width="3" />
+<text x="446.5" y="135" font-size="21" fill="#1b2733" font-weight="700" text-anchor="middle" >LTE</text>
+<rect x="496" y="98" width="99" height="58" rx="0" fill="#1f5fa8" stroke="#fff" stroke-width="3" />
+<text x="545.5" y="135" font-size="21" fill="#fff" font-weight="700" text-anchor="middle" >NR</text>
+<rect x="595" y="98" width="99" height="58" rx="0" fill="#f8cf95" stroke="#fff" stroke-width="3" />
+<text x="644.5" y="135" font-size="21" fill="#1b2733" font-weight="700" text-anchor="middle" >LTE</text>
+<rect x="694" y="98" width="99" height="58" rx="0" fill="#f8cf95" stroke="#fff" stroke-width="3" />
+<text x="743.5" y="135" font-size="21" fill="#1b2733" font-weight="700" text-anchor="middle" >LTE</text>
+<rect x="793" y="98" width="99" height="58" rx="0" fill="#f8cf95" stroke="#fff" stroke-width="3" />
+<text x="842.5" y="135" font-size="21" fill="#1b2733" font-weight="700" text-anchor="middle" >LTE</text>
+<rect x="892" y="98" width="99" height="58" rx="0" fill="#1f5fa8" stroke="#fff" stroke-width="3" />
+<text x="941.5" y="135" font-size="21" fill="#fff" font-weight="700" text-anchor="middle" >NR</text>
+<rect x="991" y="98" width="99" height="58" rx="0" fill="#f8cf95" stroke="#fff" stroke-width="3" />
+<text x="1040.5" y="135" font-size="21" fill="#1b2733" font-weight="700" text-anchor="middle" >LTE</text>
+<text x="50" y="210" font-size="24" fill="#1b2733" font-weight="700" text-anchor="middle" >DL</text>
+<rect x="100" y="172" width="99" height="58" rx="0" fill="#fff" stroke="#c3ccd5" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="199" y="172" width="99" height="58" rx="0" fill="#fff" stroke="#c3ccd5" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="298" y="172" width="99" height="58" rx="0" fill="#1f5fa8" stroke="#fff" stroke-width="3" />
+<text x="347.5" y="209" font-size="21" fill="#fff" font-weight="700" text-anchor="middle" >NR</text>
+<rect x="397" y="172" width="99" height="58" rx="0" fill="#f8cf95" stroke="#fff" stroke-width="3" />
+<text x="446.5" y="209" font-size="21" fill="#1b2733" font-weight="700" text-anchor="middle" >LTE</text>
+<rect x="496" y="172" width="99" height="58" rx="0" fill="#f8cf95" stroke="#fff" stroke-width="3" />
+<text x="545.5" y="209" font-size="21" fill="#1b2733" font-weight="700" text-anchor="middle" >LTE</text>
+<rect x="595" y="172" width="99" height="58" rx="0" fill="#f8cf95" stroke="#fff" stroke-width="3" />
+<text x="644.5" y="209" font-size="21" fill="#1b2733" font-weight="700" text-anchor="middle" >LTE</text>
+<rect x="694" y="172" width="99" height="58" rx="0" fill="#1f5fa8" stroke="#fff" stroke-width="3" />
+<text x="743.5" y="209" font-size="21" fill="#fff" font-weight="700" text-anchor="middle" >NR</text>
+<rect x="793" y="172" width="99" height="58" rx="0" fill="#f8cf95" stroke="#fff" stroke-width="3" />
+<text x="842.5" y="209" font-size="21" fill="#1b2733" font-weight="700" text-anchor="middle" >LTE</text>
+<rect x="892" y="172" width="99" height="58" rx="0" fill="#f8cf95" stroke="#fff" stroke-width="3" />
+<text x="941.5" y="209" font-size="21" fill="#1b2733" font-weight="700" text-anchor="middle" >LTE</text>
+<rect x="991" y="172" width="99" height="58" rx="0" fill="#f8cf95" stroke="#fff" stroke-width="3" />
+<text x="1040.5" y="209" font-size="21" fill="#1b2733" font-weight="700" text-anchor="middle" >LTE</text>
+</svg>

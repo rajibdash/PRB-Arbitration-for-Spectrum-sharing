@@ -1,10 +1,12 @@
-# Radio Resource Arbitration for Spectrum Sharing
+<h1 align="center">Radio Resource Arbitration for Spectrum Sharing</h1>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-2a7d55)](LICENSE)
-[![Radio access: LTE and 5G NR](https://img.shields.io/badge/Radio_access-LTE_%7C_5G_NR-1f5fa8)](#background)
-[![Duplex: FDD and TDD](https://img.shields.io/badge/Duplex-FDD_%7C_TDD-8a2f8f)](#fdd-frame)
-[![Subcarrier spacing: 15 and 30 kHz](https://img.shields.io/badge/Subcarrier_spacing-15_%7C_30_kHz-b8741a)](#slot-structure)
-[![Patent figures: 13](https://img.shields.io/badge/Patent_figures-13-5b6875)](#figures)
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2a7d55" alt="License: MIT"></a>
+  <a href="#background"><img src="https://img.shields.io/badge/Radio_access-LTE_%7C_5G_NR-1f5fa8" alt="Radio access: LTE and 5G NR"></a>
+  <a href="#fdd-frame"><img src="https://img.shields.io/badge/Duplex-FDD_%7C_TDD-8a2f8f" alt="Duplex: FDD and TDD"></a>
+  <a href="#slot-structure"><img src="https://img.shields.io/badge/Subcarrier_spacing-15_%7C_30_kHz-b8741a" alt="Subcarrier spacing: 15 and 30 kHz"></a>
+  <a href="#figures"><img src="https://img.shields.io/badge/Patent_figures-13-5b6875" alt="Patent figures: 13"></a>
+</p>
 
 <p align="center">
   <img src="figures/overview.svg" alt="Overview in four panels. 1: LTE and NR share one spectrum, split again in every 1 ms subframe. 2: The preferred NR to LTE split sets the priority pattern: 1:1 uses 1:1, 1:3 uses 1:1:1:5 and 3:1 uses 3:1. 3: Timing for a PUSCH in subframe n+6. With K2 = 4, DL and UL arbitration are in n-1, the scheduler in n and the PDCCH in n+2. With K2 = 2, UL arbitration is in n-1, DL arbitration in n+1, the scheduler in n+2 and the PDCCH in n+4. 4: Slots in a 10 ms frame for FDD at 15 kHz, TDD 02 (DDDSU) and TDD 04 (DDDSUUDDDD) at 30 kHz, with their K0, K1 and K2 values" width="100%">
